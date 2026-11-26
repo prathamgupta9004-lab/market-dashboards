@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["NPST"]={"s":"NPST","n":"Network People Services Technologies Limited","so":20863500.0,"px":1600.0,"a":[["Tata","2026-10",0,[["TATA SMALL CAP FUND","A","Small",1532500,245.2,2.07,0,"S",1532500],["TATA LARGE & MID CAP FUND","A","Large & Mid",430000,68.8,1.0,0,"S",430000]]]]};

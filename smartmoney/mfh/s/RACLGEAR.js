@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["RACLGEAR"]={"s":"RACLGEAR","n":"RACL Geartech Limited","so":11788080.0,"px":1367.9,"a":[["WhiteOak Capital","2026-10",0,[["WhiteOak Capital Special Opportunities Fund","A","Thematic",42871,5.86,0.29,-41367,"T",84238]]]]};

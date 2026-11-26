@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["EFCIL"]={"s":"EFCIL","n":"EFC (I) Limited","so":147946162.0,"px":171.0,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",5323222,91.04,0.26,241824,"A",5081398]]]]};

@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ZIMLAB"]={"s":"ZIMLAB","n":"Zim Laboratories Limited","so":53658488.0,"px":136.3,"a":[["Tata","2026-10",0,[["TATA INDIA PHARMA & HEALTHCARE FUND","A","Thematic",631193,8.6,0.57,0,"S",631193]]]]};

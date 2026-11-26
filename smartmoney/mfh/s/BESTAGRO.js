@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["BESTAGRO"]={"s":"BESTAGRO","n":"Best Agrolife Limited","so":354671100.0,"px":14.0,"a":[["Quant","2026-10",0,[["quant Small Cap Fund","A","Small",7500000,10.48,0.03,0,"S",7500000]]]]};

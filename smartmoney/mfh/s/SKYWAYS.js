@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["SKYWAYS"]={"s":"SKYWAYS","n":"Skyways Air Services Limited","so":145343544.0,"px":92.45,"a":[["Quantum","2026-10",0,[["Quantum Diversified Equity All Cap Active FOF","P","Passive",3992,0.04,0.03,-320,"T",4311]]]]};

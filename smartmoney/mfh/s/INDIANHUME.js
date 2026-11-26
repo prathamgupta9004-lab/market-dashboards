@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["INDIANHUME"]={"s":"INDIANHUME","n":"Indian Hume Pipe Company Limited","so":52681770.0,"px":296.75,"a":[["HSBC","2026-10",0,[["HSBC Business Cycles Fund","A","Thematic",164757,4.89,0.44,0,"S",164757]]]]};

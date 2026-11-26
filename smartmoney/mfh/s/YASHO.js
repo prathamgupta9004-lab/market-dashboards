@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["YASHO"]={"s":"YASHO","n":"Yasho Industries Limited","so":12057095.0,"px":3224.5,"a":[["WhiteOak Capital","2026-10",0,[["WhiteOak Capital Special Opportunities Fund","A","Thematic",20877,6.73,0.33,-37197,"T",58074],["WhiteOak Capital ELSS Tax Saver Fund","A","Flexi/Multi",4795,1.55,0.32,-10115,"T",14910]]]]};

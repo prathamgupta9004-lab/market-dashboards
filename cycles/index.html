@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Market Cycles · Pratham Gupta</title>
+<meta name="description" content="Every Nifty 50 bull run, bust and shakeout since 1990 by a fixed rule, which NSE sector indices led early and late in each run, sector returns by year, base rates, valuation versus forward returns and mean reversion. By Pratham Gupta · Finance enthusiast &amp; creator. Educational only.">
+<meta name="theme-color" content="#030806">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css?v=202612100108">
+<style>
+:root{--bg:#030806;--card:#0A1713;--card2:#0E1F19;--line:#16302A;--line2:#21443A;
+--text:#EEF5F2;--muted:rgba(238,245,242,.62);--dim:rgba(238,245,242,.42);
+--acc:#2FE3B5;--acc2:#6EE7B7;--deep:#1E4D3D;--up:#2FE3B5;--dn:#FF5C6C;--amber:#E0A64A;--sage:#8EC3A9;
+--sky:#5AA9F0;--lav:#A78BFA;--slate:#8A9690;--teal:#3E6B5E;--font:Inter,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font:14px/1.5 var(--font);font-feature-settings:"tnum" 1,"cv11" 1;background:var(--bg);min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(900px 520px at 12% 108%,rgba(5,150,105,.32),transparent 70%),radial-gradient(700px 420px at 100% -10%,rgba(47,227,181,.10),transparent 70%),
+ linear-gradient(rgba(47,227,181,.035) 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,rgba(47,227,181,.035) 1px,transparent 1px) 0 0/72px 72px,var(--bg)}
+::selection{background:rgba(47,227,181,.3)}
+a{color:var(--acc2)}
+header{display:flex;align-items:center;gap:16px;padding:10px 24px;border-bottom:1px solid var(--line);background:rgba(3,8,6,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+.back{color:var(--muted);text-decoration:none;font-size:13px;border:1px solid var(--line2);border-radius:999px;padding:8px 13px;transition:all .2s;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+.back:hover{color:var(--acc);border-color:var(--acc)}
+.me{display:flex;align-items:center;gap:10px;min-width:0}
+.me img{width:36px;height:36px;border-radius:50%;border:2px solid var(--acc);object-fit:cover;flex:none}
+.me .t{font-weight:700;font-size:16px;letter-spacing:-.2px}.me .h{font-size:12px;color:var(--acc)}
+.capf:empty{display:none}.capf{margin-left:auto}.capf+nav.tb{margin-left:0}
+nav.tb{margin-left:auto;display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+nav.tb::-webkit-scrollbar{display:none}
+nav.tb button{border:0;border-radius:999px;background:transparent;color:var(--muted);padding:8px 14px;min-height:40px;font:600 13px var(--font);cursor:pointer;white-space:nowrap;transition:all .18s}
+nav.tb button:hover{color:var(--text)}
+nav.tb button.on{background:linear-gradient(135deg,#2FE3B5,#10B981);color:#03140E;box-shadow:0 4px 16px rgba(47,227,181,.22)}
+main{padding:22px 24px 48px;max-width:1360px;margin:0 auto}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:6px 0 18px;animation:rise .6s ease both}
+.hero .eb{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.hero h1{margin:6px 0 4px;font-size:clamp(26px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;font-weight:700}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#2FE3B5,#6EE7B7 60%,#C8FFE9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .asof{color:var(--muted);font-size:12.5px}.hero .asof b{color:var(--text)}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;background:var(--card)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.pk{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:14px 16px;animation:rise .6s cubic-bezier(.2,.8,.2,1) both;min-width:0}
+.pk::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(47,227,181,.16),transparent 70%)}
+.pk .l{font-size:11.5px;color:var(--muted)}
+.pk .v{font-size:25px;font-weight:700;letter-spacing:-.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk .s{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.up{color:var(--up)}.dn{color:var(--dn)}.am{color:var(--amber)}.mut{color:var(--muted)}.dimc{color:var(--dim)}
+.sec{margin-top:18px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.box{background:linear-gradient(170deg,var(--card2),var(--card) 60%);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;position:relative;
+ animation:rise .55s cubic-bezier(.2,.8,.2,1) both;transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,box-shadow .22s}
+.box.hov:hover{transform:translateY(-4px);border-color:rgba(47,227,181,.55);box-shadow:0 18px 40px -18px rgba(47,227,181,.35)}
+.box h3{margin:0 0 2px;font-size:15px;font-weight:650;line-height:1.35}
+.box .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.verdict{font-size:15px;font-weight:650;line-height:1.4;margin:0 0 8px}
+.verdict b{color:var(--acc)}
+.chart{height:380px;margin-top:6px;touch-action:pan-y}
+.chart.sm{height:260px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-right:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--card);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:8px 13px;min-height:40px;font:500 13px var(--font);cursor:pointer;transition:all .18s;white-space:nowrap}
+.chip:hover{color:var(--text);border-color:#2f5c4f;transform:translateY(-1px)}
+.chip.on{background:linear-gradient(135deg,#2FE3B5,#10B981);border-color:transparent;color:#03140E;font-weight:650;box-shadow:0 4px 16px rgba(47,227,181,.22)}
+select.sel{background:var(--card);color:var(--text);border:1px solid var(--line2);border-radius:999px;padding:8px 14px;min-height:40px;font:500 13px var(--font);max-width:100%}
+details.how{margin-top:10px;border-top:1px dashed var(--line2);padding-top:8px;color:var(--muted);font-size:12.5px}
+details.how summary{cursor:pointer;color:var(--acc2);font-weight:600;min-height:40px;display:flex;align-items:center;list-style:none}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::before{content:"+";display:inline-block;width:16px;font-weight:700}
+details.how[open] summary::before{content:"−"}
+details.how p{margin:6px 0}
+.src{color:var(--dim);font-size:11.5px;margin-top:8px}
+.rule{border:1px solid rgba(47,227,181,.3);background:rgba(47,227,181,.05);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--muted)}
+.rule b{color:var(--text)}
+.warn{border:1px dashed rgba(224,166,74,.5);background:rgba(224,166,74,.06);border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--muted)}
+.warn b{color:var(--amber)}
+.legend2{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:4px 0}
+.legend2 i{display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:middle;margin-right:5px}
+/* cycle cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.cc{border-radius:14px;border:1px solid var(--line);padding:14px;background:linear-gradient(170deg,var(--card2),var(--card) 60%);animation:rise .5s cubic-bezier(.2,.8,.2,1) both;min-width:0;transition:transform .2s,border-color .2s}
+.cc:hover{transform:translateY(-3px);border-color:rgba(47,227,181,.45)}
+.cc.bust{border-left:3px solid var(--dn)}.cc.bull{border-left:3px solid var(--acc)}
+.cc .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cc .ty{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.cc .big{font-size:26px;font-weight:750;letter-spacing:-.02em}
+.cc .dt{font-size:12.5px;color:var(--muted)}
+.cc .ld{margin-top:8px;font-size:12.5px}
+.cc .ld span{display:inline-block;border:1px solid var(--line2);border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0;white-space:nowrap}
+.cc .cause{margin-top:8px;font-size:12.5px;color:var(--text)}
+.cc .so{margin-top:6px;font-size:12px;color:var(--amber)}
+/* tables */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table.mini{width:100%;border-collapse:collapse;font-size:13px}
+table.mini th,table.mini td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.mini th{color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.05em;position:sticky;top:0;background:#08130F}
+table.mini th:first-child,table.mini td:first-child{text-align:left;position:sticky;left:0;background:#0A1713;z-index:1}
+table.mini th:first-child{z-index:2;background:#08130F}
+table.mini tbody tr:hover td{background:rgba(47,227,181,.06)}
+table.mini tr.now td{background:rgba(47,227,181,.08)}
+table.mini th.s{cursor:pointer}table.mini th.s:hover{color:var(--acc)}
+.heat td{font-size:12px;padding:6px 7px;text-align:center}
+.heat td.best{outline:2px solid var(--acc);outline-offset:-2px;font-weight:700}
+.heat td.worst{outline:2px solid var(--dn);outline-offset:-2px;font-weight:700}
+.quilt{display:flex;gap:4px;padding-bottom:4px}
+.quilt .col{display:flex;flex-direction:column;gap:3px;min-width:74px}
+.quilt .yh{font-size:11.5px;color:var(--muted);text-align:center;font-weight:600;padding:2px 0}
+.quilt .q{border-radius:6px;padding:4px 5px;font-size:10.5px;line-height:1.2;color:#03140E;font-weight:650;cursor:default;min-height:34px}
+.quilt .q small{display:block;font-weight:500;opacity:.85}
+.quilt .q.dim{opacity:.18}
+.yrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.yr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);animation:rise .45s ease both;min-width:0}
+.yr .y{font-weight:750;font-size:16px}.yr .y span{font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}
+.yr .w{font-size:13px;margin-top:2px}.yr .w b{color:var(--acc)}
+.yr .n{font-size:12px;color:var(--muted);margin-top:4px}
+.dots{display:inline-flex;gap:3px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line2);display:inline-block}.dots i.on{background:var(--acc);box-shadow:0 0 6px rgba(47,227,181,.6)}
+.eng{display:inline-block;min-width:44px;text-align:center;border-radius:6px;padding:2px 6px;font-size:12px;font-weight:650}
+.eng.on{background:rgba(47,227,181,.16);color:var(--acc)}.eng.off{background:rgba(138,150,144,.14);color:#C9D6D0}.eng.na{color:var(--dim)}
+.hb{display:grid;grid-template-columns:120px 1fr 70px;gap:8px;align-items:center;font-size:12.5px;margin:4px 0}
+.hb .t{background:rgba(47,227,181,.06);height:14px;border-radius:999px;overflow:hidden;position:relative}
+.hb .f{height:100%;border-radius:999px;background:linear-gradient(90deg,#10B981,#2FE3B5);transform-origin:left;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+.hb .f.cur{background:linear-gradient(90deg,#E0A64A,#F4C77A)}
+.runs{display:grid;gap:10px}
+.run{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.run .rh{font-weight:650;font-size:13.5px;margin-bottom:6px}.run .rh span{color:var(--muted);font-weight:500}
+.run .ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.run .ph>div{font-size:12px;min-width:0}.run .ph .pl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.run .ph .it{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;overflow:hidden}
+.run .ph .it span:first-child{overflow:hidden;text-overflow:ellipsis}
+.bk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.bk .b{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);text-align:center;min-width:0;cursor:pointer}
+.bk .b.now{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.bk .b .bl{font-size:11px;color:var(--muted)}.bk .b .bm{font-size:19px;font-weight:750;margin:2px 0}.bk .b .bs{font-size:11px;color:var(--dim)}
+.bk .b .tag{display:inline-block;font-size:10px;color:#03140E;background:var(--amber);border-radius:999px;padding:1px 7px;font-weight:700;margin-top:4px}
+.sym b{font-weight:650}.sym .nm2{display:block;color:var(--dim);font-size:11.5px;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.sym a{color:var(--text);text-decoration:none}.sym a:hover{color:var(--acc)}
+.skel{height:220px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(100deg,var(--card) 30%,#12291F 50%,var(--card) 70%) 0 0/300% 100%;animation:shimmer 1.4s linear infinite}
+.skel.s{height:96px}
+.unavail{border:1px dashed var(--line2);border-radius:12px;padding:14px;color:var(--muted);font-size:13px;background:rgba(10,23,19,.5)}
+footer.ft{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer.ft b{color:var(--text);font-weight:600}
+[data-panel][hidden]{display:none!important}
+#w-recent{min-width:0;overflow:hidden}#w-recent svg{max-width:100%;height:auto}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,227,181,.55)}70%{box-shadow:0 0 0 9px rgba(47,227,181,0)}100%{box-shadow:0 0 0 0 rgba(47,227,181,0)}}
+@keyframes shimmer{to{background-position:-300% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){header{flex-wrap:wrap;padding:8px 16px;gap:8px 10px}.back span{display:none}.back{padding:0 13px}.capf{margin-left:auto;flex:none}.me{flex:1 1 0;min-width:0}.me>div{min-width:0}.me .h{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.me img{width:32px;height:32px}nav.tb{margin-left:0;width:100%}nav.tb button{flex:1 0 auto;padding:8px 12px}
+ main{padding:16px 16px 40px}.g2,.g3{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .pk:last-child{grid-column:span 2}.pk .v{font-size:21px}.chart{height:300px}.hb{grid-template-columns:92px 1fr 62px}
+ .box{padding:14px}.verdict{font-size:14px}.bk{grid-template-columns:repeat(3,minmax(0,1fr))}.run .ph{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse),(max-width:760px){.pk-chip,.pk-btn,.pk-capbtn{min-height:40px;padding-top:8px;padding-bottom:8px}}
+@media (max-width:420px){.back{padding:6px 10px;font-size:12px}.me .t{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="https://prathamgupta9004-lab.github.io/market-dashboards/" aria-label="All dashboards">←<span>&nbsp;All dashboards</span></a>
+  <div class="me"><img src="https://prathamgupta9004-lab.github.io/market-dashboards/assets/pratham.webp" alt="" onerror="this.remove()"><div><div class="t">Market Cycles</div><div class="h">Pratham Gupta · @imprathamgupta</div></div></div>
+  <div id="capf" class="capf"></div>
+  <nav class="tb" id="tabs" aria-label="Sections">
+    <button data-tab="runs" class="on">Bull Runs</button><button data-tab="rotation">Rotation Playbook</button><button data-tab="years">Sector Returns by Year</button><button data-tab="prob">Probability</button><button data-tab="value">Valuation → Returns</button><button data-tab="mr">Mean Reversion</button>
+  </nav>
+</header>
+<main>
+<div class="hero">
+  <div><div class="eb">Nifty 50 &amp; NSE sector indices · since 1990 · one fixed rule</div>
+  <h1>Bull runs, busts and <em>who leads when</em></h1>
+  <div class="asof" id="asof">Loading…</div></div>
+  <span class="live"><i></i>Historical tendencies, not forecasts</span>
+</div>
+<div class="kpis" id="kpis"><div class="skel s"></div><div class="skel s"></div><div class="skel s"></div><div class="skel s"></div><div class="skel s"></div></div>
+
+<!-- ============================== BULL RUNS -->
+<section data-panel="runs">
+  <div class="box">
+    <div class="k">Nifty 50 · weekly · log scale</div>
+    <p class="verdict" id="r-verdict"></p>
+    <div class="row"><div class="chips" id="r-series"><button class="chip on" data-v="px">Price index (from 1990)</button><button class="chip" data-v="tri">Total return (from 1999)</button></div><div id="r-range"></div></div>
+    <div class="legend2"><span><i style="background:rgba(47,227,181,.35)"></i>Bull run</span><span><i style="background:rgba(255,92,108,.35)"></i>Bust (20%+ fall)</span><span><i style="background:rgba(224,166,74,.45)"></i>Shakeout (10–20% fall)</span></div>
+    <div class="chart" id="r-chart"><div class="skel" style="height:100%"></div></div>
+    <div class="rule sec" id="r-rule"></div>
+    <details class="how"><summary>How to read this</summary>
+      <p>The line is the weekly close of the Nifty 50 on a log scale, so equal heights mean equal percentage moves. Green bands are bull runs, red bands are busts, amber bands are shakeouts inside a bull run. Pinch or scroll to zoom; long-press on a phone to read values.</p>
+      <p>Phases are found on <b>daily closing prices</b> by the rule above, so a fall that happened only intraday does not count. The price index excludes dividends; the total-return series (published from 1999) includes them. Leader sectors use the NSE sector price indices that existed at the start of each run.</p>
+    </details>
+    <div class="src">Source: niftyindices.com (NSE Indices Ltd) historical index closes, 1990 onwards. Bust causes are short historical context, not a complete explanation.</div>
+  </div>
+  <div class="row sec"><span class="lbl">Show</span><div class="chips" id="r-filter"><button class="chip on" data-v="all">All phases</button><button class="chip" data-v="bull">Bull runs</button><button class="chip" data-v="bust">Busts</button><button class="chip" data-v="1999">Since 1999</button></div></div>
+  <div class="cards" id="r-cards"></div>
+</section>
+
+<!-- ============================== ROTATION -->
+<section data-panel="rotation" hidden>
+  <div class="box">
+    <div class="k">Where are we now</div>
+    <p class="verdict" id="w-verdict"></p>
+    <div class="grid g2">
+      <div><div class="lbl" style="margin-bottom:6px">Length of every bull run (days)</div><div id="w-bars"></div></div>
+      <div><div class="lbl" style="margin-bottom:6px" id="w-rec-l">Sector indices vs Nifty 50, last 6 months</div><div id="w-recent"></div></div>
+    </div>
+    <div class="src" id="w-src"></div>
+  </div>
+  <div class="box sec">
+    <div class="k">Early, mid and late leaders</div>
+    <p class="verdict" id="ro-verdict"></p>
+    <div class="row"><span class="lbl">Sort by</span><div class="chips" id="ro-sort"><button class="chip on" data-v="0">Early</button><button class="chip" data-v="1">Mid</button><button class="chip" data-v="2">Late</button></div></div>
+    <div class="scroll"><table class="mini" id="ro-table"></table></div>
+    <details class="how"><summary>How to read this</summary>
+      <p>Each finished bull run (from a bust low to the peak before the next bust) is split into three equal stretches of time: <b>early</b>, <b>mid</b> and <b>late</b>. In each stretch every sector index is compared with the Nifty 50: relative return = (1 + sector return) ÷ (1 + Nifty return) − 1.</p>
+      <p><b>Top 3</b> counts how many runs the sector was among the three best performers in that stretch, out of the runs it existed for. <b>Beat</b> counts runs where it simply did better than the Nifty. The coloured number is the median relative return. Runs are included only when at least <span id="ro-min"></span> sector indices already existed, and the current run is left out because its end is unknown.</p>
+      <p>Many NSE sector indices start around 2004–2005 and some were back-calculated by NSE Indices before their launch date, so older runs have fewer sectors. With 5–7 runs, one run can swing a count. Treat these as tendencies, not rules.</p>
+    </details>
+    <div class="src">Source: niftyindices.com sector index closes (price indices).</div>
+  </div>
+  <div class="box sec">
+    <div class="k">Every run, phase by phase</div>
+    <p class="verdict">Top three sector indices vs the Nifty 50 in each third of each bull run</p>
+    <div class="runs" id="ro-runs"></div>
+  </div>
+  <div class="box sec">
+    <div class="k">Four engines scorecard · today</div>
+    <p class="verdict" id="e-verdict"></p>
+    <div class="scroll"><table class="mini" id="e-table"></table></div>
+    <details class="how"><summary>How to read this</summary>
+      <p><b>RS</b>: share of the index's member stocks with a relative-strength rating of 75 or more (1–99 rating from the Stage 2 scanner); on at 40%+. <b>Valuation</b>: today's index P/E as a percentile of its own history (NSE Indices data); on when below the 70th percentile, i.e. not stretched. <b>Earnings</b>: share of member companies whose trailing-12-month profit is higher than a year earlier (quarterly filings); on at 60%+. <b>Momentum</b>: index 6-month return better than the Nifty 50's and the index above its 200-day average.</p>
+      <p>A high score describes the present, not the future. Engines that cannot be measured (no member list or no P/E history) are shown as “–” and not counted.</p>
+    </details>
+    <div class="src" id="e-src"></div>
+  </div>
+</section>
+
+<!-- ============================== YEARS -->
+<section data-panel="years" hidden>
+  <div class="box">
+    <div class="k">Year-by-year leader</div>
+    <p class="verdict" id="y-verdict"></p>
+    <div class="yrs" id="y-strip"></div>
+    <div class="src">Calendar-year price returns of NSE sector and thematic indices. Notes are generated from the numbers, not opinions.</div>
+  </div>
+  <div class="box sec">
+    <div class="k">Heatmap</div>
+    <p class="verdict" id="h-verdict"></p>
+    <div class="row"><span class="lbl">Rows</span><div class="chips" id="h-rows"><button class="chip on" data-v="sec">Sectors &amp; themes</button><button class="chip" data-v="all">+ Broad indices</button></div>
+      <span class="lbl" style="margin-left:6px">Years</span><div class="chips" id="h-years"><button class="chip on" data-v="15">Last 15</button><button class="chip" data-v="all">All</button></div></div>
+    <div class="scroll" style="max-height:640px"><table class="mini heat" id="h-table"></table></div>
+    <details class="how"><summary>How to read this</summary>
+      <p>Each cell is the index's price return for that calendar year (current year is year-to-date). Green is up, red is down; the brighter the colour, the bigger the move. A mint outline marks the best sector of the year, a red outline the worst. Click a year heading (or the Sector heading) to sort. Blank cells: the index had no history yet. Indices back-calculated by NSE Indices before launch are included as published.</p>
+    </details>
+  </div>
+  <div class="box sec">
+    <div class="k">Quilt · rank each year</div>
+    <p class="verdict">Sectors ranked from best (top) to worst (bottom) in every year: tap a sector to follow it</p>
+    <div class="scroll"><div class="quilt" id="q-quilt"></div></div>
+  </div>
+</section>
+
+<!-- ============================== PROBABILITY -->
+<section data-panel="prob" hidden>
+  <div class="box">
+    <div class="k">Base rates · Nifty 50</div>
+    <p class="verdict" id="p-verdict"></p>
+    <div class="row"><span class="lbl">Horizon</span><div class="chips" id="p-h"><button class="chip" data-v="3M">3 months</button><button class="chip" data-v="6M">6 months</button><button class="chip on" data-v="12M">12 months</button><button class="chip" data-v="24M">24 months</button></div></div>
+    <div class="scroll"><table class="mini" id="p-table"></table></div>
+    <div class="warn sec"><b>Small samples.</b> Starting points are month-ends, so windows overlap: twelve monthly starts inside one year share most of their path. The “≈ independent” column divides the count by the horizon in months, a rough number of non-overlapping episodes. Anything under ~10 is thin evidence.</div>
+    <details class="how"><summary>How to read this</summary>
+      <p>For every month-end since <span id="p-span"></span> that met the starting condition, we look at the Nifty 50 price index that many months later. <b>P(up)</b> is the share of those windows that ended higher. Rows marked <b>now</b> are conditions that hold at the latest month-end. P/E buckets use the Nifty 50 trailing P/E published by NSE Indices (from 1999; earnings basis changed to consolidated in 2021).</p>
+    </details>
+    <div class="src">Source: niftyindices.com Nifty 50 closes and P/E history. Price index, dividends excluded.</div>
+  </div>
+  <div class="grid g2 sec">
+    <div class="box"><div class="k">Calendar years</div><p class="verdict" id="c-verdict"></p><div id="c-bars"></div><div class="src">Nifty 50 calendar-year price returns.</div></div>
+    <div class="box"><div class="k">Sector after its best or worst year</div><p class="verdict" id="s-verdict"></p><div id="s-bars"></div>
+      <details class="how"><summary>How to read this</summary><p>Every year, sector indices are ranked by return. We then look at where the best (and worst) sector of that year ranked the following year. “Top half next year” is the share that finished in the better half. A coin flip would be about 50%.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== VALUATION -> RETURNS -->
+<section data-panel="value" hidden>
+  <div class="box">
+    <div class="k">Starting valuation vs forward returns</div>
+    <p class="verdict" id="v-verdict"></p>
+    <div class="row"><span class="lbl">Index</span><select class="sel" id="v-sel" aria-label="Index"></select>
+      <span class="lbl" style="margin-left:6px">Measure</span><div class="chips" id="v-m"><button class="chip on" data-v="pe">P/E</button><button class="chip" data-v="pb">P/B</button></div>
+      <span class="lbl" style="margin-left:6px">Horizon</span><div class="chips" id="v-h"><button class="chip" data-v="1Y">1Y</button><button class="chip" data-v="2Y">2Y</button><button class="chip on" data-v="3Y">3Y</button></div></div>
+    <div class="bk" id="v-bk"></div>
+    <p class="mut" style="font-size:12.5px;margin:10px 0 0" id="v-corr"></p>
+    <div class="warn sec"><b>Historical evidence, not a forecast.</b> Windows overlap (every week is a starting point), so a bucket with 200 weeks of 3-year windows may hold only one or two truly separate episodes. The effective independent sample is shown as ≈ years ÷ horizon.</div>
+    <details class="how"><summary>How to read this</summary>
+      <p>Every week since the index's P/E (or P/B) history begins, its value is ranked against the index's <b>whole</b> history, giving a percentile (0 = cheapest ever, 100 = most expensive). Weeks are grouped into five buckets, and for each bucket we show what the index price did over the next 1, 2 or 3 years: the median return, the hit rate (share of windows that ended higher) and the count. The amber bucket is where the index sits today.</p>
+      <p>Using the whole history to rank is a hindsight choice: at the time, nobody knew where the full range would end. Valuations are the standalone trailing figures NSE Indices publishes; the switch to consolidated earnings in 2021 and changes in index membership are not adjusted. Sub-sector P/E and P/B in the Sector Rotation dashboard start in 2024, too short for a 1–3 year study.</p>
+    </details>
+  </div>
+  <div class="box sec">
+    <div class="k">Every index · today's bucket and what it led to</div>
+    <p class="verdict" id="vt-verdict"></p>
+    <div class="scroll"><table class="mini" id="v-table"></table></div>
+    <div class="src">Source: niftyindices.com P/E, P/B and dividend-yield history (via Market Pulse) and index closes. ρ = Spearman rank correlation between starting value and forward return; negative means cheaper starts were followed by better returns.</div>
+  </div>
+</section>
+
+<!-- ============================== MEAN REVERSION -->
+<section data-panel="mr" hidden>
+  <div class="box">
+    <div class="k">Sector indices vs their 200-week average</div>
+    <p class="verdict" id="m-verdict"></p>
+    <div class="grid g2">
+      <div><div class="scroll" style="max-height:520px"><table class="mini" id="m-table"></table></div></div>
+      <div><div class="row"><span class="lbl">History</span><select class="sel" id="m-sel" aria-label="Sector"></select></div><div class="chart sm" id="m-chart"><div class="skel" style="height:100%"></div></div><p class="mut" style="font-size:12.5px" id="m-chk"></p></div>
+    </div>
+    <details class="how"><summary>How to read this</summary>
+      <p><b>Gap</b> = weekly close ÷ 200-week average − 1. <b>Pctile</b> ranks today's gap against the index's own history. <b>z 1Y / z 3Y</b> = how many standard deviations the 1- and 3-year returns are from the index's average 1- and 3-year return. The check below the chart pools every sector index, takes a sample every four weeks, and asks how often the index beat the Nifty 50 over the next 12 months when its gap was in the lowest or highest 10% of all readings.</p>
+    </details>
+    <div class="src">Source: niftyindices.com index closes.</div>
+  </div>
+  <div class="box sec">
+    <div class="k">Stocks farthest from their 200-day average</div>
+    <p class="verdict" id="ms-verdict"></p>
+    <div id="ms-chk" class="row"></div>
+    <div id="ms-table"><div class="skel"></div></div>
+    <details class="how"><summary>How to read this</summary>
+      <p>Liquid NSE stocks only: median traded value of ₹5 Cr or more over the last 60 sessions. Prices are adjusted for splits and bonuses using exchange share counts (same method as the Sector Rotation dashboard). <b>Gap</b> = close ÷ 200-day average − 1. The historical check takes every month-end since 2021, puts liquid stocks in the lowest and highest 10% by gap, and measures the next 6 months. Stock data starts in January 2021, so this check covers one market regime only.</p>
+    </details>
+    <div class="src" id="ms-src"></div>
+  </div>
+</section>
+
+<footer class="ft"><span><b>Pratham Gupta · Finance enthusiast &amp; creator</b> &nbsp;|&nbsp; For educational purposes only · Not investment advice</span><span>Source: niftyindices.com (NSE Indices Ltd) index closes, total-return index and P/E·P/B history · NSE end-of-day prices · company filings (NSE XBRL) · RS ratings from the Stage 2 scanner. Past patterns do not guarantee future results.</span></footer>
+</main>
+<script src="../assets/universe.js?v=202612100108"></script>
+<script src="../assets/badges.js?v=202612100108"></script>
+<script src="../assets/kit.js?v=202612100108"></script>
+<script src="data.js?v=202612100108"></script>
+<script src="app.js?v=202612100108"></script>
+</body>
+</html>

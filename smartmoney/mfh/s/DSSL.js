@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["DSSL"]={"s":"DSSL","n":"Dynacons Systems & Solutions Limited","so":12737080.0,"px":948.65,"a":[["Mirae Asset","2026-10",0,[["Mirae Asset BSE Information Technology Index Fund","P","Passive",51,0.0,0.03,8,"A",43]]]]};

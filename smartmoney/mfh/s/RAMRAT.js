@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["RAMRAT"]={"s":"RAMRAT","n":"Ram Ratna Wires Limited","so":93349072.0,"px":507.1,"a":[["Aditya Birla Sun Life","2026-10",0,[["ADITYA BIRLA SUN LIFE RETIREMENT FUND - THE 30S PLAN","A","Hybrid",79752,4.04,0.89,9752,"A",70000]]]]};

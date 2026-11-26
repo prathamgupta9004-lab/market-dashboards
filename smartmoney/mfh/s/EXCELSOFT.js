@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["EXCELSOFT"]={"s":"EXCELSOFT","n":"Excelsoft Technologies Limited","so":115084164.0,"px":78.0,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",1684275,13.14,0.04,1684275,"N",0]]],["Mirae Asset","2026-10",0,[["Mirae Asset BSE Information Technology Index Fund","P","Passive",487,0.0,0.03,80,"A",407]]]]};

@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["HIRECT"]={"s":"HIRECT","n":"Hirect Limited","so":35458605.0,"px":953.7,"a":[["Tata","2026-10",0,[["TATA SMALL CAP FUND","A","Small",1086366,103.61,0.88,0,"S",1086366]]]]};

@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ACEVECTOR"]={"s":"ACEVECTOR","n":"AceVector Limited","so":544186770.0,"px":17.95,"a":[["Helios","2026-10",0,[["Helios Mid Cap Fund","A","Mid",4777688,8.57,0.35,1277984,"A",3499704],["Helios Small Cap Fund","A","Small",4767335,8.55,0.45,2017367,"A",2749968]]]]};

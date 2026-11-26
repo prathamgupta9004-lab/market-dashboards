@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ALLCARGO"]={"s":"ALLCARGO","n":"Allcargo Logistics Limited","so":1497778469.0,"px":9.25,"a":[["Tata","2026-10",0,[["TATA SMALL CAP FUND","A","Small",17112968,15.85,0.13,0,"S",17112968]]]]};

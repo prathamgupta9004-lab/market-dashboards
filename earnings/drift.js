@@ -1,0 +1,1 @@
+window.EC_DRIFT={"asof":"2026-12-09","built":"2026-12-09 10:54","priceDay":null,"events":0,"quarters":{},"horizons":["x0","x1","x5","x20","x60"],"groups":{"label":[],"cap":[],"gap":[],"all":[]},"cross20":{}};

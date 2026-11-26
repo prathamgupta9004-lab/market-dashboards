@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["SIMPLEXINF"]={"s":"SIMPLEXINF","n":"Simplex Infrastructures Limited","so":79095346.0,"px":253.65,"a":[["Quant","2026-10",0,[["quant Infrastructure Fund","A","Thematic",3507707,88.98,3.03,0,"S",3507707]]]]};

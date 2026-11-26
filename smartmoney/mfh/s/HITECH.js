@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["HITECH"]={"s":"HITECH","n":"Hi-Tech Pipes Limited","so":203107734.0,"px":68.45,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",11897623,81.43,0.23,0,"S",11897623],["Bandhan Large and Mid Cap Fund","A","Large & Mid",7147638,48.92,0.23,0,"S",7147638]]]]};

@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["HUHTAMAKI"]={"s":"HUHTAMAKI","n":"Huhtamaki India Limited","so":75521934.0,"px":207.05,"a":[["HDFC","2026-10",0,[["HDFC Retirement Fund - Hybrid-Equity Plan","A","Hybrid",382557,7.92,0.52,382557,"N",0]]]]};

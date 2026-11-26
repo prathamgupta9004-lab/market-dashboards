@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["SYNCOMF"]={"s":"SYNCOMF","n":"Syncom Formulations (India) Limited","so":940000000.0,"px":19.25,"a":[["Bandhan","2026-10",0,[["Bandhan BSE Healthcare Index Fund","P","Passive",6126,0.01,0.06,76,"A",6050]]],["Motilal Oswal","2026-10",0,[["Motilal OswalBSE Healthcare ETF","P","Passive",12784,0.02,0.06,-49,"S",12833]]]]};

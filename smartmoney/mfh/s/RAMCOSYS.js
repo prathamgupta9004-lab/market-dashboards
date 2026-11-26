@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["RAMCOSYS"]={"s":"RAMCOSYS","n":"Ramco Systems Limited","so":37596664.0,"px":506.0,"a":[["HDFC","2026-10",0,[["HDFC Balanced Advantage Fund","A","Hybrid",569833,28.83,0.03,0,"S",569833]]],["Mirae Asset","2026-10",0,[["Mirae Asset BSE Information Technology Index Fund","P","Passive",171,0.01,0.06,28,"A",143]]]]};

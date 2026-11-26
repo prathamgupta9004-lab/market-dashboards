@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concall Tracker · Pratham Gupta</title>
+<meta name="description" content="Indian earnings-call transcripts and recordings from NSE filings: guidance lines, keyword hits, a published-lexicon tone score, a guidance ledger checked against reported results, and full-text transcript search. By Pratham Gupta · Finance enthusiast &amp; creator.">
+<meta name="theme-color" content="#030806">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css?v=202612100108">
+<style>
+:root{--bg:#030806;--panel:rgba(10,23,19,.78);--card:#0A1713;--card2:#0E1F19;--line:#16302A;--line2:#21443A;
+--text:#EEF5F2;--muted:rgba(238,245,242,.62);--dim:rgba(238,245,242,.42);
+--acc:#2FE3B5;--acc2:#6EE7B7;--deep:#1E4D3D;--up:#2FE3B5;--dn:#FF5C6C;--amber:#E0A64A;--sage:#8EC3A9;
+--sky:#5AA9F0;--lav:#A78BFA;--slate:#8A9690;--teal:#3E6B5E;--font:Inter,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font:14px/1.5 var(--font);font-feature-settings:"tnum" 1,"cv11" 1;background:var(--bg);min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(900px 520px at 12% 108%,rgba(5,150,105,.32),transparent 70%),radial-gradient(700px 420px at 100% -10%,rgba(47,227,181,.10),transparent 70%),
+ linear-gradient(rgba(47,227,181,.035) 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,rgba(47,227,181,.035) 1px,transparent 1px) 0 0/72px 72px,var(--bg)}
+::selection{background:rgba(47,227,181,.3)}
+a{color:var(--acc2)}
+header{display:flex;align-items:center;gap:16px;padding:10px 24px;border-bottom:1px solid var(--line);background:rgba(3,8,6,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+.back{color:var(--muted);text-decoration:none;font-size:13px;border:1px solid var(--line2);border-radius:999px;padding:8px 13px;transition:all .2s;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+.back:hover{color:var(--acc);border-color:var(--acc)}
+.me{display:flex;align-items:center;gap:10px;min-width:0}
+.me img{width:36px;height:36px;border-radius:50%;border:2px solid var(--acc);object-fit:cover;flex:none}
+.me .t{font-weight:700;font-size:16px;letter-spacing:-.2px}.me .h{font-size:12px;color:var(--acc)}
+.capf:empty{display:none}.capf{margin-left:auto}.capf+nav.tb{margin-left:0}
+nav.tb{margin-left:auto;display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+nav.tb::-webkit-scrollbar{display:none}
+nav.tb button{border:0;border-radius:999px;background:transparent;color:var(--muted);padding:8px 14px;min-height:40px;font:600 13px var(--font);cursor:pointer;white-space:nowrap;transition:all .18s}
+nav.tb button:hover{color:var(--text)}
+nav.tb button.on{background:linear-gradient(135deg,#2FE3B5,#10B981);color:#03140E;box-shadow:0 4px 16px rgba(47,227,181,.22)}
+main{padding:22px 24px 48px;max-width:1360px;margin:0 auto}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:6px 0 18px;animation:rise .6s ease both}
+.hero .eb{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.hero h1{margin:6px 0 4px;font-size:clamp(26px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;font-weight:700}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#2FE3B5,#6EE7B7 60%,#C8FFE9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .asof{color:var(--muted);font-size:12.5px}.hero .asof b{color:var(--text)}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;background:var(--card)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.pk{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:14px 16px;animation:rise .6s cubic-bezier(.2,.8,.2,1) both;min-width:0}
+.pk::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(47,227,181,.16),transparent 70%)}
+.pk .l{font-size:11.5px;color:var(--muted)}
+.pk .v{font-size:25px;font-weight:700;letter-spacing:-.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk .s{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.up{color:var(--up)}.dn{color:var(--dn)}.am{color:var(--amber)}.mut{color:var(--muted)}.dimc{color:var(--dim)}
+.sec{margin-top:16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.box{background:linear-gradient(170deg,var(--card2),var(--card) 60%);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;position:relative;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.box .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.verdict{font-size:15.5px;font-weight:650;line-height:1.35;margin:0 0 8px}
+.verdict b{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-right:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--card);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:8px 13px;min-height:40px;font:500 13px var(--font);cursor:pointer;transition:all .18s;white-space:nowrap}
+.chip:hover{color:var(--text);border-color:#2f5c4f;transform:translateY(-1px)}
+.chip.on{background:linear-gradient(135deg,#2FE3B5,#10B981);border-color:transparent;color:#03140E;font-weight:650;box-shadow:0 4px 16px rgba(47,227,181,.22)}
+select,input[type=search]{background:var(--card);color:var(--text);border:1px solid var(--line2);border-radius:999px;padding:8px 13px;min-height:40px;font:500 13px var(--font);max-width:100%}
+input[type=search]:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(47,227,181,.15)}
+details.how{margin-top:10px;border-top:1px dashed var(--line2);padding-top:4px;color:var(--muted);font-size:12.5px}
+details.how summary{cursor:pointer;color:var(--acc2);font-weight:600;min-height:40px;display:flex;align-items:center;list-style:none}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::before{content:"+";display:inline-block;width:16px;font-weight:700}
+details.how[open] summary::before{content:"−"}
+details.how p,details.how li{margin:5px 0}
+.lexw{font-size:11.5px;color:var(--dim);line-height:1.6}
+.src{color:var(--dim);font-size:11.5px;margin-top:8px}
+.skel{height:220px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(100deg,var(--card) 30%,#12291F 50%,var(--card) 70%) 0 0/300% 100%;animation:shimmer 1.4s linear infinite;margin-bottom:12px}
+.skel.s{height:96px;margin:0}
+.unavail{border:1px dashed var(--line2);border-radius:12px;padding:14px;color:var(--muted);font-size:13px;background:rgba(10,23,19,.5)}
+.capnote{font-size:12.5px;color:var(--muted);margin:4px 0 8px}.capnote:empty{display:none}
+.linkbtn{background:none;border:0;color:var(--acc2);cursor:pointer;font:inherit;text-decoration:underline;padding:0 2px;min-height:0}
+/* call cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;margin-top:12px}
+.cc{background:linear-gradient(170deg,var(--card2),var(--card) 60%);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0;animation:rise .5s cubic-bezier(.2,.8,.2,1) both;
+ transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,box-shadow .22s}
+.cc:hover{transform:translateY(-4px);border-color:rgba(47,227,181,.55);box-shadow:0 18px 40px -18px rgba(47,227,181,.35)}
+.cc .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cc .nm{font-weight:700;font-size:15px;line-height:1.25}.cc .meta{font-size:11.5px;color:var(--dim);margin-top:2px}
+.tone{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid;white-space:nowrap;cursor:pointer}
+.tone.p{color:#2FE3B5;border-color:rgba(47,227,181,.5);background:rgba(47,227,181,.08)}.tone.n{color:#FF5C6C;border-color:rgba(255,92,108,.5);background:rgba(255,92,108,.06)}.tone.z{color:var(--amber);border-color:rgba(224,166,74,.5)}
+.kwr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 6px}
+.kwr div{background:rgba(10,23,19,.6);border:1px solid var(--line);border-radius:10px;padding:5px 7px;font-size:11px;color:var(--dim);cursor:pointer;min-width:0}
+.kwr b{display:block;font-size:15px;color:var(--text)}
+.kwr i{display:block;height:3px;border-radius:9px;background:linear-gradient(90deg,#10B981,#2FE3B5);margin-top:3px;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.gl{margin:6px 0 0;padding:0;list-style:none}
+.gl li{font-size:12.5px;padding:6px 0;border-top:1px solid var(--line);color:var(--muted);cursor:pointer}
+.gl li b{color:var(--text);font-weight:600}
+.gl .v{color:var(--acc);font-weight:700}
+.lk{margin-top:8px;font-size:12px;display:flex;gap:6px 14px;flex-wrap:wrap}
+.lk a{min-height:32px;display:inline-flex;align-items:center}
+.st{display:inline-block;font-size:11px;font-weight:650;padding:1px 8px;border-radius:999px;border:1px solid;white-space:nowrap}
+.st.D{color:#2FE3B5;border-color:rgba(47,227,181,.5)}.st.M{color:#FF5C6C;border-color:rgba(255,92,108,.5)}.st.P{color:var(--amber);border-color:rgba(224,166,74,.5)}
+.more{display:block;margin:16px auto 0}
+.pk-btn.more{min-height:40px}
+/* tone histogram */
+.hist{display:flex;align-items:flex-end;gap:4px;height:110px;margin:6px 0 2px}
+.hist div{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#2FE3B5,#10B981);box-shadow:0 0 12px rgba(47,227,181,.25);cursor:pointer;transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;min-height:2px}
+.hist div.neg{background:linear-gradient(180deg,#FF5C6C,#a33945);box-shadow:none}
+.histx{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim)}
+/* search */
+.sbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sbar input{flex:1 1 260px;min-width:0}
+.hit{border-top:1px solid var(--line);padding:10px 0}
+.hit .h1{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}
+.hit .sn{font-size:13px;color:var(--muted);margin:4px 0}
+.hit mark{background:rgba(47,227,181,.22);color:var(--text);border-radius:3px;padding:0 2px}
+.hit .pg{font-size:11.5px;color:var(--dim)}
+/* calendar */
+.cday{border-top:1px solid var(--line);padding:10px 0}
+.cday h4{margin:0 0 6px;font-size:13px;color:var(--acc2)}
+.ce{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0;flex-wrap:wrap}
+.ce .x{color:var(--dim);font-size:12px;flex:1 1 100%}
+table.mini{width:100%;border-collapse:collapse;font-size:13px}
+table.mini th,table.mini td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.mini th{color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.05em;background:#08130F;position:sticky;top:0}
+table.mini tbody tr:hover{background:rgba(47,227,181,.06)}
+table.mini td.r{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;max-height:520px;overflow-y:auto}
+.qt{font-size:12px;color:var(--muted);display:block;margin-top:2px;white-space:normal}
+.pk-table td .sub.qt{max-width:520px}
+footer.ft{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer.ft b{color:var(--text);font-weight:600}
+[data-panel][hidden]{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,227,181,.55)}70%{box-shadow:0 0 0 9px rgba(47,227,181,0)}100%{box-shadow:0 0 0 0 rgba(47,227,181,0)}}
+@keyframes shimmer{to{background-position:-300% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.g3{grid-template-columns:1fr}}
+@media (max-width:760px){header{flex-wrap:wrap;padding:8px 16px;gap:8px 10px}.back span{display:none}.back{padding:0 13px}.capf{margin-left:auto;flex:none}.me{flex:1 1 0;min-width:0}.me>div{min-width:0}.me .h{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.me img{width:32px;height:32px}nav.tb{margin-left:0;width:100%}nav.tb button{flex:1 0 auto;padding:8px 12px}
+ main{padding:16px 16px 40px}.g2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .pk:last-child{grid-column:span 2}.pk .v{font-size:21px}
+ .box{padding:14px}.verdict{font-size:14.5px}.cards{grid-template-columns:1fr}.kwr{gap:4px}.kwr div{padding:4px 5px;font-size:10px}}
+@media (pointer:coarse),(max-width:760px){.pk-chip,.pk-btn,.pk-capbtn{min-height:40px;padding-top:8px;padding-bottom:8px}}
+.gs{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid;white-space:nowrap}
+.gs.s0{color:#39FF88;border-color:rgba(57,255,136,.55);text-shadow:0 0 8px rgba(57,255,136,.45)}.gs.s1{color:#C8FF2E;border-color:rgba(200,255,46,.5)}
+.gs.s2{color:#FF9A2E;border-color:rgba(255,154,46,.55)}.gs.s3{color:#FF3D5E;border-color:rgba(255,61,94,.6);text-shadow:0 0 8px rgba(255,61,94,.4)}
+.gs.pc{opacity:.75;border-style:dashed}.gg0{color:#39FF88}.gg1{color:#C8FF2E}.gg2{color:#FFE23D}.gg3{color:#FF9A2E}.gg4{color:#FF3D5E}
+.gtbar{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:8px 0 4px;background:rgba(255,255,255,.06)}.gtbar i{display:block;height:100%}
+.gtkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut,#9aa)}.gtkey b{font-weight:700}
+.smgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-top:12px}
+.smc{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;transition:border-color .18s,transform .18s;display:flex;flex-direction:column;gap:8px;min-width:0}
+.smc:hover{border-color:var(--line2);transform:translateY(-1px)}.smc .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.smc .nm{font-weight:700;font-size:14.5px;line-height:1.25}.smc .meta{font-size:11.5px;color:var(--dim)}
+.kpl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:12.5px;line-height:1.42;color:var(--muted)}
+.kpl li{display:flex;gap:7px}.kpl li i{font-style:normal;flex:0 0 auto;width:12px;text-align:center}.kpl .u i{color:#39FF88}.kpl .d i{color:#FF3D5E}.kpl .n i{color:var(--dim)}
+.kpl li span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.smf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+.smf div{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}.smf b{display:block;font-size:12.5px;text-transform:none;letter-spacing:0}
+.se0{color:#39FF88}.se1{color:#C8FF2E}.se2{color:#FFE23D}.se3{color:#FF9A2E}
+.smtags{display:flex;flex-wrap:wrap;gap:4px}.smtags span{font-size:10.5px;color:var(--sage);border:1px solid var(--line2);border-radius:999px;padding:0 7px}
+.smov{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
+.smov[hidden]{display:none}.smbox{background:var(--card);border:1px solid var(--line2);border-radius:16px;max-width:820px;width:100%;padding:18px 20px 22px;position:relative}
+.smbox h3{margin:0 0 2px;font-size:19px}.smbox h4{margin:16px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+.smbox .x{position:absolute;right:12px;top:10px;border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer}
+.smbox .kpl{font-size:13.5px;color:var(--text)}.smbox .kpl li span{-webkit-line-clamp:unset;display:block}.smbox .pg{color:var(--dim);font-size:11.5px;white-space:nowrap}
+.hlc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.hlc span{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.3;background:rgba(255,255,255,.03)}
+.hlc span b{display:block;font-size:14.5px;color:var(--text);font-variant-numeric:tabular-nums}.hlc span.u b{color:#39FF88}.hlc span.d b{color:#FF3D5E}.hlc span em{font-style:normal;color:var(--dim)}
+.smc .hlc{margin:2px 0 8px}.smc .hlc span{padding:4px 8px;font-size:11px}.smc .hlc span b{font-size:12.5px}
+.smbox .tkl b.lead{color:var(--text);font-weight:650}.smbox table.sx{width:100%;border-collapse:collapse;font-size:12.8px;margin:4px 0 6px}
+.smbox table.sx td,.smbox table.sx th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.smbox table.sx th{color:var(--dim);font-weight:500;font-size:11.5px}
+.smbox table.sx td.v{font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap}.smbox table.sx td.v.u{color:#39FF88}.smbox table.sx td.v.d{color:#FF3D5E}
+.smbox h5{margin:10px 0 4px;font-size:13px;color:var(--accent,#F5B82E)}
+.smbox .qa{font-size:13px;margin:4px 0 8px}.smbox .qa b{color:var(--text)}.smbox .qa .sub{display:block;color:var(--muted)}
+@media (max-width:760px){.smgrid{grid-template-columns:1fr}.smbox{padding:16px 14px 20px}}
+.moodstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:10px 0}
+.mchip{border:1px solid var(--line2);border-radius:12px;padding:8px 11px;background:var(--card2);cursor:pointer;min-width:0}
+.mchip b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mchip span{font-size:11.5px;color:var(--dim)}
+.md0{color:#39FF88;text-shadow:0 0 8px rgba(57,255,136,.4)}.md1{color:#C8FF2E}.md2{color:#FFE23D}.md3{color:#FF3D5E;text-shadow:0 0 8px rgba(255,61,94,.35)}
+.mchip.m0{border-color:rgba(57,255,136,.45)}.mchip.m1{border-color:rgba(200,255,46,.35)}.mchip.m2{border-color:rgba(255,226,61,.3)}.mchip.m3{border-color:rgba(255,61,94,.45)}
+.moodgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;margin-top:12px}
+.mcard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.mcard .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.mcard .nm{font-weight:700;font-size:15px}.mcard .rt{font-weight:800;font-size:13px;white-space:nowrap}
+.mcard .why{font-size:12.8px;color:var(--muted);line-height:1.5}.mcard .why b{color:var(--text)}
+.mbar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06)}.mbar i{display:block;height:100%}
+.mcard .q{font-size:12.3px;color:var(--muted);border-left:2px solid var(--line2);padding-left:9px}.mcard .q.u{border-color:rgba(57,255,136,.6)}.mcard .q.d{border-color:rgba(255,61,94,.6)}
+.mcard .cos{font-size:11.8px;color:var(--dim)}.mcard .cos a{color:var(--sage);cursor:pointer;text-decoration:none}
+.mini tr{cursor:pointer}
+@media (max-width:760px){.moodgrid{grid-template-columns:1fr}.moodstrip{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../" aria-label="All dashboards">←<span>&nbsp;All dashboards</span></a>
+  <div class="me"><img src="../assets/pratham.webp" alt="" onerror="this.remove()"><div><div class="t">Concall Tracker</div><div class="h">Pratham Gupta · @imprathamgupta</div></div></div>
+  <div id="capf" class="capf"></div>
+  <nav class="tb pk-tabs" id="tabs" aria-label="Sections">
+    <button data-tab="calls" class="on">Overview</button><button data-tab="summ">Calls</button><button data-tab="sect">Sectors</button><button data-tab="gtrack">Guidance</button><button data-tab="search">Search</button><button data-tab="upcoming">Upcoming</button>
+  </nav>
+</header>
+<main>
+<div class="hero">
+  <div><div class="eb">NSE con-call filings · transcripts · recordings</div>
+  <h1>What managements said, <em>and whether it came true.</em></h1>
+  <div class="asof" id="asof">Loading…</div></div>
+  <span class="live"><i></i>Refreshed every night · rules only, no AI</span>
+</div>
+
+<!-- ============================== LATEST CALLS -->
+<section data-panel="calls">
+  <div class="kpis" id="kpis"><div class="skel s"></div><div class="skel s"></div><div class="skel s"></div><div class="skel s"></div><div class="skel s"></div></div>
+  <div class="box sec">
+    <div class="k">Sector mood · <span id="ov-q"></span></div>
+    <p class="verdict" id="ov-mood-v">Loading…</p>
+    <div class="moodstrip" id="ov-mood"></div>
+    <button class="linkbtn" data-goto="sect">All sectors with explanations →</button>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="box"><div class="k">Guidance raised</div><p class="verdict" id="rs-verdict"></p><div class="scroll" id="rs-list"></div></div>
+    <div class="box"><div class="k">Guidance cut</div><p class="verdict" id="ct-verdict"></p><div class="scroll" id="ct-list"></div></div>
+    <div class="box"><div class="k">Big capex announced</div><p class="verdict" id="cx-verdict"></p><div class="scroll" id="cx-list"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="box"><div class="k">Most congratulated by analysts</div><p class="verdict" id="cg-verdict"></p><div class="scroll" id="cg-list"></div></div>
+    <div class="box"><div class="k">Biggest change in management tone</div><p class="verdict" id="td-verdict"></p><div class="scroll" id="td-list"></div></div>
+  </div>
+  <details class="how box sec" style="margin-top:14px"><summary>How these lists are made</summary>
+    <p><b>Raised / cut:</b> the same company, metric, period and unit (e.g. FY27 revenue growth in %) stated on two consecutive calls; the median value on the newer call is compared with the older one. A change of at least 1 point (0.5 point for margins, 25 bps, or 5% for ₹ amounts) counts. Higher credit-cost guidance counts as a cut.</p>
+    <p><b>Big capex:</b> capex or investment amounts in ₹ Cr stated with a plan/target on the latest two quarters' calls, at least ₹500 Cr or 5% of market cap, ranked by amount ÷ market cap.</p>
+    <p><b>Congratulated:</b> times analysts said "congratulations" in the Q&amp;A. <b>Tone change:</b> management tone score on this call vs the company's previous call (scale −100…+100, word lists in the Calls tab notes). Tap a row for the quote or the summary.</p></details>
+</section>
+
+<!-- ============================== GUIDANCE LEDGER -->
+
+
+<!-- ============================== SECTORS -->
+<section data-panel="sect" hidden>
+  <div class="box sec">
+    <div class="k">Sector mood from con-calls</div>
+    <p class="verdict" id="sc-verdict">Loading…</p>
+    <div class="row"><span class="chips" id="sc-q"></span>
+      <span class="lbl">Level</span><select id="sc-lv" aria-label="Level"><option value="b">Sub-sector</option><option value="p">Sector</option></select>
+      <span class="lbl">Mood</span><select id="sc-m" aria-label="Mood"><option value="">All</option><option value="0">Bullish</option><option value="1">Constructive</option><option value="2">Mixed</option><option value="3">Cautious</option></select>
+      <span class="lbl">Min calls</span><select id="sc-n" aria-label="Minimum calls"><option>3</option><option>5</option><option>8</option></select></div>
+    <div class="capnote" id="sc-cap"></div>
+    <div class="moodgrid" id="sc-grid"><div class="skel"></div></div>
+    <details class="how"><summary>How the mood rating works</summary>
+      <p>Built only from the calls in the group (₹1,000 Cr+ companies with a parsed transcript), no AI. <b>Average management tone</b> (−100…+100, negation-aware word lists) sets the base: Bullish 68+, Constructive 55+, Mixed 42+, Cautious below.</p>
+      <p>It is then moved by what managements did: more guidance <b>cuts than raises</b> <b>30%+ of calls sounding cautious</b>, or <b>half or more of the results graded Bad / Terrible</b> each pull the rating down one step; <b>raises with no cuts</b> and no cautious calls pushes it up one step, as does half or more of the results graded Blockbuster / Great with none Bad / Terrible. Bullish also needs fewer than 15% cautious calls and no guidance cut.</p>
+      <p>The explanation lists the counts behind the rating, the themes management talked about most, the headwinds flagged most often, and the most upbeat / most cautious sentence (verbatim, with page). Result grades come from Result Stars. Educational only, not investment advice.</p></details>
+    <div class="src" id="sc-src"></div>
+  </div>
+</section>
+
+<!-- ============================== CALL SUMMARIES -->
+<section data-panel="summ" hidden>
+  <div class="box sec">
+    <div class="k">Call summaries</div>
+    <p class="verdict" id="sm-verdict">Loading…</p>
+    <div class="row"><span class="chips" id="sm-q"></span>
+      <input id="sm-find" type="search" placeholder="Search company or words in the summary…" aria-label="Search summaries" style="flex:1;min-width:180px">
+    </div>
+    <div class="row">
+      <span class="lbl">Result</span><select id="sm-g" aria-label="Result grade"><option value="">Any result</option></select>
+      <span class="lbl">Sentiment</span><select id="sm-se" aria-label="Sentiment"><option value="">Any sentiment</option></select>
+      <span class="lbl">Theme</span><select id="sm-t" aria-label="Theme"><option value="">Any theme</option></select>
+      <span class="lbl">Sector</span><select id="sm-p" aria-label="Sector"><option value="">All sectors</option></select>
+      <span class="lbl">Sort</span><select id="sm-sort" aria-label="Sort"><option value="d">Latest call</option><option value="cg">Most congratulated</option><option value="tp">Most positive tone</option><option value="tn">Most cautious tone</option><option value="mc">Largest company</option><option value="chg">Biggest tone change</option></select>
+    </div>
+    <div class="capnote" id="sm-cap"></div>
+    <div class="smgrid" id="sm-grid"><div class="skel"></div></div>
+    <div style="text-align:center;margin-top:12px"><button class="pk-btn" id="sm-more" hidden>Show more</button></div>
+    <details class="how" id="sm-await"><summary>Calls without a parsed transcript yet (<span id="sm-await-n">0</span>)</summary><div id="sm-await-list"></div></details>
+    <details class="how"><summary>How these summaries are made</summary>
+      <p>No AI: every line is management's own sentence from the transcript filed on NSE, with its page number, picked by rules and lightly tidied (filler like "so", "I think", "you know" removed; INR/crores written as ₹/cr).</p>
+      <p><b>Headline numbers &amp; key numbers:</b> metrics (revenue, EBITDA, margins, PAT, volumes, order book, AUM, NIM, GNPA, loss per unit, market share, net cash…) read from management's sentences as "from X to Y", "X vs Y" or "grew N%". Green = better, red = worse (for losses, NPAs and debt, lower is better). <b>Segment by segment:</b> segments management names in its opening remarks, with the numbered sentences that follow each one. <b>Guidance &amp; commitments:</b> forward-looking targets from the Guidance ledger for this call.</p>
+      <p><b>Key takeaways:</b> management sentences that carry a number (%, ₹, bps, tonnes, MW…) and a business theme (demand, margins, pricing, raw materials, capacity, orders, guidance, exports, new products, M&amp;A, cash &amp; debt, asset quality, loans, AI, policy, people). At most one per theme; prepared remarks preferred; hedged answers ("I think", "maybe") pushed down. <span style="color:#39FF88">▲</span> / <span style="color:#FF3D5E">▼</span> = the sentence has more positive / negative words (negation-aware).</p>
+      <p><b>Outlook:</b> forward-looking management sentences with a number (will, expect, guidance, target, next year…), past-tense results excluded. <b>Risks:</b> management sentences naming a headwind, pressure, delay, slowdown, competition, tariff or volatility, with a negative tone. <b>Analysts asked about:</b> themes counted over analyst questions, with one example question.</p>
+      <p><b>Congrats:</b> how many times analysts said "congratulations" in the Q&amp;A. <b>Sentiment:</b> management tone score = (positive − negative words) ÷ (positive + negative): Optimistic 72+, Positive 45+, Neutral 20+, Cautious below; blank when there are too few tone words. <b>Result:</b> Result Stars grade for the quarter. <b>What changed:</b> tone and top themes vs the company's previous call, plus guidance raised / cut.</p>
+      <p>Calls of companies with ₹1,000 Cr+ market cap whose transcripts have been read. Educational only, not investment advice.</p></details>
+    <div class="src" id="sm-src"></div>
+  </div>
+  <div class="smov" id="sm-ov" hidden><div class="smbox" id="sm-box" role="dialog" aria-modal="true"></div></div>
+</section>
+
+<!-- ============================== GUIDANCE VS DELIVERY -->
+<section data-panel="gtrack" hidden>
+  <div class="chips" id="gt-view" style="margin-top:4px"><button class="chip on" data-v="d">Headline guidance vs delivery</button><button class="chip" data-v="l">Every guidance line (ledger)</button></div>
+  <div class="box sec" id="gt-main">
+    <div class="k">Guidance vs Delivery · FY27</div>
+    <p class="verdict" id="gt-verdict">Loading…</p>
+    <div class="gtbar" id="gt-bar"></div><div class="gtkey" id="gt-key"></div>
+    <div class="row" style="margin-top:10px">
+      <span class="lbl">Lines</span><select id="gt-hq" aria-label="Guidance lines"><option value="1">Headline guidance only</option><option value="">All matched lines</option></select>
+      <span class="lbl">Status</span><select id="gt-st" aria-label="Status"><option value="">Any status</option><option value="0">Ahead</option><option value="1">On track</option><option value="2">Behind</option><option value="3">Way behind</option></select>
+      <span class="lbl">Guided growth</span><select id="gt-g" aria-label="Guided growth"><option value="">Any</option><option value="10">10%+</option><option value="20">20%+</option><option value="30">30%+</option></select>
+      <span class="lbl">Sector</span><select id="gt-p" aria-label="Sector"><option value="">All sectors</option></select>
+    </div>
+    <div class="capnote" id="gt-cap"></div>
+    <div id="gt-table"><div class="skel"></div></div>
+    <details class="how"><summary>How this is worked out</summary>
+      <p><b>Headline guidance:</b> for each company, one revenue-growth line from its con-call transcripts (Q4FY26, Q1FY27, Q2FY27 calls), picked by rules: FY27 lines first, the latest call first, words like "revenue guidance", "top line", "consolidated revenue" preferred. Lines about a segment, product, region, volume, industry, a past quarter, or "we don't give guidance" are dropped. A ₹ revenue target for FY27 is turned into growth vs FY26 reported sales. "Headline guidance only" keeps FY27 (or undated) lines that use explicit revenue / top-line / guidance wording; "All matched lines" adds the rest (long-term CAGR, FY28, aspirations).</p>
+      <p><b>Delivered so far:</b> H1FY27 (Jun + Sep quarters) sales vs H1FY26, from the companies' NSE XBRL results. <span class="gs s0">Ahead</span> = at least 3 points above the top of the range; <span class="gs s1">On track</span> = at or above the low end; <span class="gs s2">Behind</span> = up to 5 points below; <span class="gs s3">Way behind</span> = more than 5 points below. For long-term, FY28 or CAGR lines the badge is dashed: a pace check only, not a verdict.</p>
+      <p><b>Needs in H2:</b> the growth over H2FY26 sales that the Dec + Mar quarters must deliver for full-year FY27 to reach the low end of the guidance. Much higher than the H1 pace = back-ended guidance, worth watching.</p>
+      <p><b>EBITDA margin:</b> the margin guidance line (if any) vs H1FY27 EBITDA ÷ sales (1 pp / 1.5 pp bands). Not shown for lenders and insurers. <b>Raised / cut:</b> the same metric and period moved between two consecutive calls. Result grade and reaction come from Result Stars (Q2FY27). Stage from Stage 2.</p>
+      <p>Rules, not judgement: always read the quote. A track record per company builds up as full guided periods (FY27) get reported.</p></details>
+    <div class="src" id="gt-src"></div>
+  </div>
+<div class="box sec" id="gt-ledger" hidden>
+    <div class="k">Guidance ledger</div>
+    <p class="verdict" id="lg-verdict"></p>
+    <div class="row"><span class="lbl">Metric</span><select id="lg-m" aria-label="Metric"><option value="">All metrics</option></select>
+      <span class="lbl">Call</span><select id="lg-q" aria-label="Call quarter"><option value="">All calls</option></select></div>
+    <div class="capnote" id="lg-cap"></div>
+    <div id="lg-table"><div class="skel"></div></div>
+    <details class="how"><summary>How to read this</summary>
+      <p>Every guidance statement found in the transcripts, as <b>metric · period · value</b>, with the verbatim sentence and the transcript page.</p>
+      <p><b>Status</b> compares the statement with reported quarterly results (NSE XBRL filings, via the Earnings Centre store): revenue / PAT / EBITDA growth = the period's total vs the same quarters a year earlier; margins = the period's EBITDA (or PAT) ÷ revenue; ₹ revenue targets = the period's total revenue.
+        <span class="st D">Delivered</span> when the period is fully reported and the actual is at or above the low end of the guidance (1 point tolerance for growth, 0.5 for margins, 3% for ₹ amounts); <span class="st M">Missed</span> when below; <span class="st P">Pending</span> while the period is still running (the note shows the figure so far and whether it is on track) or when the metric is not in the results filing (order inflow, loan growth, capex…).</p>
+      <p>Rules, not judgement: a sentence about one segment ("exports will grow 15–20%") is read as company revenue. Always read the quote.</p></details>
+    <div class="src" id="lg-src"></div>
+  </div>
+</section>
+
+<!-- ============================== SEARCH -->
+<section data-panel="search" hidden>
+  <div class="box">
+    <div class="k">Transcript search</div>
+    <p class="verdict" id="sr-verdict">Search what managements said on their calls.</p>
+    <div class="sbar"><input type="search" id="sr-q" placeholder='Try: price hike, "order inflow", data centre, monsoon' aria-label="Search transcripts"><div class="chips" id="sr-qs"></div></div>
+    <div class="row"><span class="lbl">Try</span><div class="chips" id="sr-try"></div></div>
+    <div class="capnote" id="sr-cap"></div>
+    <div id="sr-out"></div>
+    <button class="chip more" id="sr-more" hidden>Show more</button>
+    <details class="how"><summary>How to read this</summary>
+      <p>Searches a compact index of each parsed transcript: up to ~5 KB per call of sentences, management remarks and sentences with numbers or business words first (opening disclaimers and moderator lines removed). Each quarter's index loads only when you search it.</p>
+      <p>All words must appear in the same sentence; put a phrase in "quotes" to match it exactly. Results are ranked by the number of matching sentences in the call. The page number links into the PDF (most browsers jump to the page).</p></details>
+    <div class="src" id="sr-src"></div>
+  </div>
+</section>
+
+<!-- ============================== UPCOMING -->
+<section data-panel="upcoming" hidden>
+  <div class="box">
+    <div class="k">Upcoming calls</div>
+    <p class="verdict" id="up-verdict"></p>
+    <div class="row"><div class="chips" id="up-k"><button class="chip on" data-v="e">Earnings calls</button><button class="chip" data-v="">All analyst / investor meets</button></div>
+      <input type="search" id="up-find" placeholder="Search company…" aria-label="Search company"></div>
+    <div class="capnote" id="up-cap"></div>
+    <div id="up-list"></div>
+    <details class="how"><summary>How to read this</summary>
+      <p>From "Schedule of meet" intimations filed with NSE: the first date in the filing's subject line or NSE's summary that falls on or after the filing date. "Earnings call" = the text mentions results, earnings, a quarter or a conference call; the rest are investor conferences, roadshows and one-on-ones.</p>
+      <p>Dates come from the companies' own text and can be wrong if the filing is ambiguous. Open the filing to confirm the dial-in details.</p></details>
+    <div class="src" id="up-src"></div>
+  </div>
+</section>
+
+<footer class="ft"><span><b>Pratham Gupta · Finance enthusiast &amp; creator</b> &nbsp;|&nbsp; For educational purposes only · Not investment advice</span><span>Source: NSE corporate announcements (Analysts / Institutional Investor Meet / Con. Call Updates) and the transcript PDFs they link; vault transcripts ingested from BSE filings; reported results from NSE XBRL filings (Earnings Centre)</span></footer>
+</main>
+
+<script src="../assets/universe.js?v=202612100108"></script>
+<script src="../assets/badges.js?v=202612100108"></script>
+<script src="../assets/kit.js?v=202612100108"></script>
+<script src="data.js?v=202612100108"></script>
+<script>
+(function () {
+'use strict';
+var PK = window.PK = window.PK || {};
+function esc(s) { return s == null ? '' : String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function num(v) { return typeof v === 'number' && isFinite(v); }
+function $(id) { return document.getElementById(id); }
+PK.haptic = PK.haptic || function () {};
+PK.press = PK.press || function () {};
+PK.badges = PK.badges || function () { return ''; };
+PK.countUp = PK.countUp || function (el, v, o) { el.textContent = (o && o.fmt) ? o.fmt(v) : v; };
+PK.tip = PK.tip || { show: function () {}, hide: function () {} };
+var hasCap = typeof PK.capOK === 'function';
+function capOK(s) { try { return !hasCap || PK.capOK(s) !== false; } catch (e) { return true; } }
+function capOn() { try { return hasCap && typeof PK.capIsDefault === 'function' && !PK.capIsDefault(); } catch (e) { return false; } }
+function capNote(el, hidden) { if (!el) return; el.innerHTML = capOn() ? 'Filtered to <b>' + esc(PK.capSummary()) + '</b>' + (hidden != null ? ' · ' + hidden + ' hidden' : '') + ' · <button class="linkbtn" data-capreset>reset</button>' : ''; }
+document.addEventListener('click', function (e) { if (e.target.closest('[data-capreset]')) { try { PK.capSet(null); } catch (x) {} } });
+PK.tabs = PK.tabs || function (el, o) {
+  var btns = [].slice.call(el.querySelectorAll('[data-tab]'));
+  function set(n) { btns.forEach(function (b) { b.classList.toggle('on', b.dataset.tab === n); }); [].forEach.call(document.querySelectorAll('[data-panel]'), function (p) { p.hidden = p.dataset.panel !== n; }); if (o.onChange) o.onChange(n); }
+  el.addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b) set(b.dataset.tab); });
+  var st = (/tab=(\w+)/.exec(location.hash) || [])[1]; set(btns.some(function (b) { return b.dataset.tab === st; }) ? st : btns[0].dataset.tab);
+  return { set: set, get: function () { var b = el.querySelector('.on'); return b && b.dataset.tab; } };
+};
+PK.table = PK.table || function (el, cfg) {
+  var rows = cfg.rows || [];
+  function paint() { var v = rows.filter(function (r) { return !cfg.capKey || capOK(r[cfg.capKey]); });
+    el.innerHTML = '<div class="scroll"><table class="mini"><thead><tr>' + cfg.columns.map(function (c) { return '<th>' + esc(c.label || c.key) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      v.slice(0, 300).map(function (r) { return '<tr>' + cfg.columns.map(function (c) { var x = r[c.key]; return '<td>' + (c.fmt ? c.fmt(x, r) : esc(x == null ? '–' : x)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; }
+  paint(); return { update: function (r) { rows = r; paint(); }, destroy: function () {} };
+};
+var fmtN = function (v, d) { return num(v) ? v.toLocaleString('en-IN', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }) : '–'; };
+var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function pd(s) { return new Date(s + 'T00:00:00'); }
+function D(s) { if (!s) return '–'; var d = pd(s); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }
+function Ds(s) { if (!s) return '–'; var d = pd(s); return d.getDate() + ' ' + MON[d.getMonth()]; }
+function chips(id, fn) {
+  var el = $(id); if (!el) return;
+  el.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; PK.haptic('select');
+    [].forEach.call(el.children, function (x) { x.classList.toggle('on', x === b); }); fn(b.dataset.v, b); });
+}
+function onv(id) { var b = $(id).querySelector('.chip.on'); return b ? b.dataset.v : ''; }
+function unavailable(el, msg) { el.innerHTML = '<div class="unavail">' + esc(msg || 'Source unavailable for now. It fills in after the next successful nightly fetch.') + '</div>'; }
+function tipAt(e, html) { var p = e.touches ? e.touches[0] : e; PK.tip.show(html, p.clientX, p.clientY); }
+function loadScript(src, glob, key) { return new Promise(function (res) { var g = window[glob]; if (g && (!key || g[key])) return res(key ? g[key] : g); var s = document.createElement('script'); s.src = src + '?v=' + encodeURIComponent(CT.built || ''); s.onload = function () { var g2 = window[glob]; res(g2 ? (key ? g2[key] || null : g2) : null); }; s.onerror = function () { res(null); }; document.head.appendChild(s); }); }
+
+var CT = window.CT;
+if (!CT) { $('asof').textContent = 'Data file missing. Run ConcallTracker/run.bat.'; $('kpis').innerHTML = ''; return; }
+var ML = CT.mlabel || {}, KWK = Object.keys(CT.kw || {}), KWL = { capex: 'Capex', orderbook: 'Order book', demand: 'Demand', pricing: 'Pricing', margins: 'Margins' };
+var DOCS = CT.docs; // [s, name, q, date, url]
+var TODAY = CT.asof;
+function val(lo, hi, u) {
+  if (!num(lo)) return '–';
+  var f = function (x) { return u === 'Cr' ? fmtN(x, x < 100 ? 1 : 0) : (Math.round(x * 10) / 10).toString(); };
+  var s = hi == null ? f(lo) + '+' : hi !== lo ? f(lo) + '–' + f(hi) : f(lo);
+  return u === 'Cr' ? '₹' + s + ' Cr' : u === 'bps' ? s + ' bps' : s + '%';
+}
+function stHtml(st) { return '<span class="st ' + (st || 'P')[0] + '">' + esc(st || 'Pending') + '</span>'; }
+function pdfPage(u, pg) { return u ? esc(u) + (pg ? '#page=' + pg : '') : ''; }
+function nameCell(s, n) { return '<b>' + esc(n) + '</b>' + PK.badges(s) + '<span class="sub">' + esc(s) + '</span>'; }
+
+/* ---------- hero + KPIs */
+var src = CT.src || {};
+$('asof').innerHTML = 'Calls for <b>' + esc(CT.quarters.join(' & ')) + '</b> · NSE filings ' + D(src.annFrom) + ' – ' + D(src.annTo) + ' · built ' + esc(CT.built) + ' IST';
+function feedRows() { return CT.feed.filter(function (r) { return capOK(r.s); }); }
+function kpis() {
+  var f = feedRows(), parsed = f.filter(function (r) { return r.id != null; }), cq = f.filter(function (r) { return r.q === CT.quarters[0]; });
+  var tones = parsed.filter(function (r) { return r.q === CT.quarters[0] && r.tone != null; }).map(function (r) { return r.tone; }).sort(function (a, b) { return a - b; });
+  var medT = tones.length ? tones[tones.length >> 1] : null;
+  var ng = parsed.reduce(function (a, r) { return a + (r.ng || 0); }, 0);
+  var wk = new Date(pd(TODAY).getTime() + 7 * 864e5).toISOString().slice(0, 10);
+  var up = CT.cal.filter(function (c) { return c.e && c.d >= TODAY && c.d <= wk && capOK(c.s); }).length;
+  var kp = [
+    { l: 'Calls tracked', v: f.length, s: cq.length + ' for ' + CT.quarters[0] + ' · ' + (f.length - cq.length) + ' for ' + CT.quarters[1] },
+    { l: 'Transcripts parsed', v: parsed.length, s: 'companies ≥ ₹1,000 Cr' + (src.pending ? ' · ' + src.pending + ' queued' : '') },
+    { l: 'Guidance lines', v: ng, s: 'metric · period · value with the quote' },
+    { l: 'Median tone ' + CT.quarters[0], v: medT, f: function (x) { return (x > 0 ? '+' : '') + Math.round(x); }, c: medT > 0 ? 'up' : medT < 0 ? 'dn' : '', s: 'scale −100 … +100, published word lists' },
+    { l: 'Earnings calls next 7 days', v: up, s: 'from schedule-of-meet filings' }
+  ];
+  $('kpis').innerHTML = kp.map(function (k, i) { return '<div class="pk" style="animation-delay:' + i * 45 + 'ms"><div class="l">' + esc(k.l) + '</div><div class="v ' + (k.c || '') + '" data-i="' + i + '">–</div><div class="s">' + esc(k.s) + '</div></div>'; }).join('');
+  kp.forEach(function (k, i) { if (num(k.v)) PK.countUp(document.querySelector('.kpis .v[data-i="' + i + '"]'), k.v, { fmt: k.f || function (x) { return fmtN(Math.round(x)); }, dur: 900 }); });
+}
+kpis();
+
+/* ---------- tabs */
+var built = {}, redraw = {}, tabsReady = false;
+var tabs = PK.tabs($('tabs'), { storeKey: 'ct_tab', onChange: function (n) { if (tabsReady) render(n); } });
+function render(n) { if (built[n]) { if (redraw[n]) redraw[n](); return; } built[n] = true; try { ({ calls: buildCalls, summ: buildSumm, sect: buildSect, gtrack: buildGtrack, ledger: buildLedger, search: buildSearch, upcoming: buildUpcoming })[n](); } catch (e) { console.error(e); } }
+var cur0 = tabs && tabs.get ? tabs.get() : 'calls';
+setTimeout(function () { tabsReady = true; render(cur0 || 'calls'); }, 0);
+PK.press(document);
+if (typeof PK.capFilter === 'function') { try { PK.capFilter($('capf'), { compact: innerWidth < 760 }); } catch (e) { console.warn('capFilter', e); } }
+document.addEventListener('pk:cap', function () { kpis(); Object.keys(built).forEach(function (n) { if (redraw[n]) redraw[n](); }); });
+
+/* ============================================================ SHARED: raised / cut / capex lists */
+  function chg(r) { var a = val(r.from, r.from, r.u), b = val(r.to, r.to, r.u); return a + ' → <b>' + b + '</b>'; }
+function lst(id, vid, arr, kind) {
+  var rows = arr.filter(function (r) { return capOK(r.s); });
+  var el = $(id);
+  if (!rows.length) { el.innerHTML = '<div class="unavail">' + (arr.length ? 'Nothing for this market-cap filter.' : 'None found yet: needs two consecutive calls with the same metric and period.') + '</div>'; }
+  else el.innerHTML = '<table class="mini"><tbody>' + rows.slice(0, 60).map(function (r, i) {
+    var d = DOCS[r.doc] || [];
+    return '<tr data-i="' + i + '"><td><b>' + esc(d[1] || r.s) + '</b>' + PK.badges(r.s) + '<span class="qt">' + esc(ML[r.m] || r.m) + ' · ' + esc(r.p) + (kind === 'cx' ? '' : ' · ' + esc(r.qa) + ' → ' + esc(r.qb)) + '</span></td><td class="r">' +
+      (kind === 'cx' ? '<b class="up">₹' + fmtN(r.amt) + ' Cr</b><span class="qt">' + (num(r.pct) ? r.pct + '% of mcap' : '') + '</span>' : '<span class="' + (kind === 'rs' ? 'up' : 'dn') + '">' + chg(r) + '</span>') + '</td></tr>'; }).join('') + '</tbody></table>';
+  el.onclick = function (e) { var tr = e.target.closest('tr[data-i]'); if (!tr) return; var r = rows[+tr.dataset.i], d = DOCS[r.doc] || [];
+    tipAt(e, '“' + esc(r.q) + '”<br><span class="dimc">' + esc(d[1]) + ' · ' + esc(d[2]) + ' call · page ' + r.pg + '</span>' + (r.qa_q ? '<br><br>Earlier (' + esc(r.qa) + '): “' + esc(r.qa_q) + '”' : '') + (d[4] ? '<br><a href="' + pdfPage(d[4], r.pg) + '" target="_blank" rel="noopener">Open transcript page ' + r.pg + '</a>' : '')); PK.haptic('tap'); };
+  var top = rows[0];
+  $(vid).innerHTML = rows.length ? '<b>' + rows.length + '</b> ' + (kind === 'cx' ? 'companies, biggest vs size: <b>' + esc((DOCS[top.doc] || [])[1]) + '</b> (₹' + fmtN(top.amt) + ' Cr' + (num(top.pct) ? ', ' + top.pct + '% of mcap' : '') + ')' : (kind === 'rs' ? 'upgrades' : 'downgrades') + ', largest company: <b>' + esc((DOCS[top.doc] || [])[1]) + '</b>') + '.' : (kind === 'cx' ? 'No big capex line found yet.' : 'No ' + (kind === 'rs' ? 'upgrade' : 'downgrade') + ' found yet.');
+}
+function lists() { lst('rs-list', 'rs-verdict', CT.raised, 'rs'); lst('ct-list', 'ct-verdict', CT.cut, 'ct'); lst('cx-list', 'cx-verdict', CT.capex, 'cx'); }
+
+/* ============================================================ SHARED: summaries + sector mood */
+var SUMMP = {};
+function loadSumm(q) { if (!SUMMP[q]) SUMMP[q] = loadScript('summ_' + q + '.js', 'CT_SUMM', q); return SUMMP[q]; }
+var MOODN = ['Bullish', 'Constructive', 'Mixed', 'Cautious'], MOODC = ['#39FF88', '#C8FF2E', '#FFE23D', '#FF3D5E'];
+var SEN4 = ['Optimistic', 'Positive', 'Neutral', 'Cautious'], SENC = ['#39FF88', '#C8FF2E', '#FFE23D', '#FF9A2E'];
+function rcFor(q) { var m = {}; (CT.raised || []).forEach(function (x) { if (x.qb === q) (m[x.s] = m[x.s] || [0, 0])[0]++; }); (CT.cut || []).forEach(function (x) { if (x.qb === q) (m[x.s] = m[x.s] || [0, 0])[1]++; }); return m; }
+function sectorMood(data, level, minN) {
+  var rc = rcFor(data.q), G = {};
+  data.rows.forEach(function (r) { if (!capOK(r.s)) return; var k = (level === 'p' ? r.p : r.b) || 'Other'; (G[k] = G[k] || []).push(r); });
+  var out = [];
+  Object.keys(G).forEach(function (k) {
+    var a = G[k], t = a.filter(function (r) { return num(r.se); });
+    if (t.length < minN) return;
+    var avg = t.reduce(function (x, r) { return x + r.tn; }, 0) / t.length;
+    var se = [0, 0, 0, 0]; t.forEach(function (r) { se[r.se]++; });
+    var up = 0, dn = 0; a.forEach(function (r) { var x = rc[r.s]; if (x) { up += x[0] ? 1 : 0; dn += x[1] ? 1 : 0; } });
+    var gr = [0, 0, 0, 0, 0], ng = 0; a.forEach(function (r) { if (num(r.g)) { gr[r.g]++; ng++; } });
+    var cautShare = se[3] / t.length;
+    var m = avg >= 68 ? 0 : avg >= 55 ? 1 : avg >= 42 ? 2 : 3;
+    if (dn > up) m++;
+    if (cautShare >= 0.3) m++;
+    if (ng >= 3 && (gr[3] + gr[4]) / ng >= 0.5) m++;
+    if (ng >= 3 && (gr[0] + gr[1]) / ng >= 0.5 && (gr[3] + gr[4]) === 0 && m > 0) m--;
+    if (up > 0 && dn === 0 && se[3] === 0) m--;
+    if (m <= 0 && (cautShare >= 0.15 || dn > 0)) m = 1;
+    m = Math.max(0, Math.min(3, m));
+    var th = {}, rk = {}; a.forEach(function (r) { (r.tg || []).slice(0, 3).forEach(function (x) { th[x] = (th[x] || 0) + 1; }); (r.rk || []).length && (r.kp || []).forEach(function () {}); });
+    var RISKW = /headwind|pressure|slowdown|subdued|muted|weak|decline|delay|tariff|competiti|volatil|inflation|shortage|soft/i;
+    a.forEach(function (r) { (r.rk || []).forEach(function (q) { var mm = q[0].match(RISKW); if (mm) { var w = mm[0].toLowerCase().replace(/^competiti$/, 'competition').replace(/^volatil$/, 'volatility').replace(/^soft$/, 'softness'); rk[w] = (rk[w] || 0) + 1; } }); });
+    var topTh = Object.keys(th).sort(function (x, y) { return th[y] - th[x]; }).slice(0, 3), topRk = Object.keys(rk).sort(function (x, y) { return rk[y] - rk[x]; }).filter(function (w) { return rk[w] >= 2; }).slice(0, 3);
+    var best = null, worst = null;
+    t.forEach(function (r) { (r.kp || []).forEach(function (k) { if (k[0] > 0 && (!best || r.tn > best.r.tn)) best = { r: r, k: k }; }); (r.rk || []).forEach(function (q) { if (!worst || r.tn < worst.r.tn) worst = { r: r, q: q }; }); });
+    out.push({ k: k, n: a.length, nt: t.length, avg: Math.round(avg), se: se, up: up, dn: dn, gr: gr, ng: ng, m: m, th: topTh, thc: th, rk: topRk, rkc: rk, best: best, worst: worst,
+      cos: a.slice().sort(function (x, y) { return (y.mc || 0) - (x.mc || 0); }) });
+  });
+  out.sort(function (x, y) { return x.m - y.m || y.avg - x.avg; });
+  return out;
+}
+function moodWhy(g, TH) {
+  var pos = g.se[0] + g.se[1], parts = [];
+  parts.push('<b>' + g.nt + '</b> calls with a tone reading: <b>' + pos + '</b> optimistic/positive, ' + g.se[2] + ' neutral, <b>' + g.se[3] + '</b> cautious (average tone ' + (g.avg > 0 ? '+' : '') + g.avg + ').');
+  if (g.up || g.dn) parts.push('Guidance: <b class="up">' + g.up + ' raised</b>, <b class="dn">' + g.dn + ' cut</b>.');
+  if (g.ng) parts.push('Results: ' + (g.gr[0] + g.gr[1]) + ' Blockbuster/Great, ' + g.gr[2] + ' Good, ' + (g.gr[3] + g.gr[4]) + ' Bad/Terrible.');
+  if (g.th.length) parts.push('Talked about most: ' + g.th.map(function (x) { return esc(TH[x] || x); }).join(', ') + '.');
+  if (g.rk.length) parts.push('Headwinds flagged: ' + g.rk.map(function (w) { return esc(w) + ' (' + g.rkc[w] + ' calls)'; }).join(', ') + '.');
+  return parts.join(' ');
+}
+
+/* ============================================================ OVERVIEW */
+function buildCalls() {
+  var Q = CT.quarters[0], SD = null;
+  $('ov-q').textContent = Q;
+  function lists() { lst('rs-list', 'rs-verdict', CT.raised, 'rs'); lst('ct-list', 'ct-verdict', CT.cut, 'ct'); lst('cx-list', 'cx-verdict', CT.capex, 'cx'); }
+  function mini(id, rows, cell) {
+    $(id).innerHTML = rows.length ? '<table class="mini"><tbody>' + rows.map(function (r, i) { return '<tr data-i="' + i + '">' + cell(r) + '</tr>'; }).join('') + '</tbody></table>' : '<div class="unavail">Nothing for this filter.</div>';
+    $(id).onclick = function (e) { var tr = e.target.closest('tr[data-i]'); if (!tr) return; var r = rows[+tr.dataset.i]; window.CT_OPEN = { s: r.s, q: Q }; document.querySelector('[data-tab="summ"]').click(); };
+  }
+  function draw() {
+    lists();
+    if (!SD) return;
+    var mo = sectorMood(SD, 'b', 3), TH = SD.themes;
+    var c = [0, 0, 0, 0]; mo.forEach(function (g) { c[g.m]++; });
+    $('ov-mood-v').innerHTML = mo.length ? '<b>' + mo.length + '</b> sub-sectors with 3+ calls: ' + c.map(function (k, i) { return '<b style="color:' + MOODC[i] + '">' + k + ' ' + MOODN[i].toLowerCase() + '</b>'; }).join(', ') + '. Most upbeat first; tap for the explanation.' : 'Not enough calls for this filter.';
+    var show = mo.slice(0, 6).concat(mo.length > 6 ? mo.slice(-Math.min(6, mo.length - 6)) : []);
+    $('ov-mood').innerHTML = show.map(function (g) { return '<div class="mchip m' + g.m + '" data-k="' + esc(g.k) + '"><b>' + esc(g.k) + '</b><span><b class="md' + g.m + '" style="display:inline">' + MOODN[g.m] + '</b> · ' + g.nt + ' calls · tone ' + (g.avg > 0 ? '+' : '') + g.avg + '</span></div>'; }).join('');
+    var rows = SD.rows.filter(function (r) { return capOK(r.s); });
+    var cg = rows.filter(function (r) { return r.cg > 0; }).sort(function (a, b) { return b.cg - a.cg || (b.mc || 0) - (a.mc || 0); }).slice(0, 25);
+    $('cg-verdict').innerHTML = '<b>' + rows.filter(function (r) { return r.cg > 0; }).length + '</b> of ' + rows.length + ' ' + Q + ' calls had at least one "congratulations".';
+    mini('cg-list', cg, function (r) { return '<td><b>' + esc(r.n) + '</b>' + PK.badges(r.s) + '<span class="qt">' + esc(r.b || r.p) + '</span></td><td class="r"><b class="up">' + r.cg + '×</b><span class="qt">' + (num(r.g) ? '<span class="gg' + r.g + '">' + ['Blockbuster', 'Great', 'Good', 'Bad', 'Terrible'][r.g] + '</span>' : '') + '</span></td>'; });
+    var td = rows.filter(function (r) { return r.ch && num(r.se) && num(r.ch.s0); }).sort(function (a, b) { return Math.abs(b.tn - b.ch.t0) - Math.abs(a.tn - a.ch.t0); }).slice(0, 25);
+    var dn = rows.filter(function (r) { return r.ch && num(r.se) && num(r.ch.s0) && r.tn - r.ch.t0 <= -20; }).length, upn = rows.filter(function (r) { return r.ch && num(r.se) && num(r.ch.s0) && r.tn - r.ch.t0 >= 20; }).length;
+    $('td-verdict').innerHTML = 'Tone up 20+ points on <b class="up">' + upn + '</b> calls, down 20+ on <b class="dn">' + dn + '</b> (vs each company\'s previous call).';
+    mini('td-list', td, function (r) { var d = r.tn - r.ch.t0; return '<td><b>' + esc(r.n) + '</b>' + PK.badges(r.s) + '<span class="qt">' + esc(r.b || r.p) + '</span></td><td class="r"><b class="' + (d >= 0 ? 'up' : 'dn') + '">' + (d > 0 ? '+' : '') + d + '</b><span class="qt">' + r.ch.t0 + ' → ' + r.tn + '</span></td>'; });
+  }
+  $('ov-mood').addEventListener('click', function (e) { var c = e.target.closest('[data-k]'); if (!c) return; window.CT_SECT = c.dataset.k; document.querySelector('[data-tab="sect"]').click(); });
+  document.querySelector('[data-goto="sect"]').addEventListener('click', function () { document.querySelector('[data-tab="sect"]').click(); });
+  draw();
+  loadSumm(Q).then(function (d) { if (d) { SD = d; draw(); } else unavailable($('ov-mood'), 'Summary file did not load.'); });
+  redraw.calls = draw;
+}
+
+/* ============================================================ SECTORS */
+function buildSect() {
+  var Q = CT.quarters[0];
+  $('sc-q').innerHTML = CT.quarters.map(function (q, i) { return '<button class="chip' + (i ? '' : ' on') + '" data-v="' + q + '">' + q + '</button>'; }).join('');
+  function draw() {
+    loadSumm(Q).then(function (d) {
+      if (!d) { unavailable($('sc-grid'), 'Summary file did not load.'); return; }
+      var lv = $('sc-lv').value, mf = $('sc-m').value, mo = sectorMood(d, lv, +$('sc-n').value), TH = d.themes;
+      var tot = d.rows.length, vis = d.rows.filter(function (r) { return capOK(r.s); }).length; capNote($('sc-cap'), tot - vis);
+      var c = [0, 0, 0, 0]; mo.forEach(function (g) { c[g.m]++; });
+      $('sc-verdict').innerHTML = '<b>' + mo.length + '</b> ' + (lv === 'p' ? 'sectors' : 'sub-sectors') + ' rated from ' + Q + ' calls: ' + c.map(function (k, i) { return '<b style="color:' + MOODC[i] + '">' + k + ' ' + MOODN[i].toLowerCase() + '</b>'; }).join(', ') + '.';
+      var list = mf === '' ? mo : mo.filter(function (g) { return g.m === +mf; });
+      var foc = window.CT_SECT; window.CT_SECT = null;
+      $('sc-grid').innerHTML = list.length ? list.map(function (g, i) {
+        var bar = g.se.map(function (k, j) { return k ? '<i style="width:' + (k / g.nt * 100) + '%;background:' + SENC[j] + '" title="' + SEN4[j] + ' ' + k + '"></i>' : ''; }).join('');
+        return '<div class="mcard" id="sc-' + i + '" data-k="' + esc(g.k) + '"><div class="hd"><div class="nm">' + esc(g.k) + '</div><div class="rt md' + g.m + '">' + MOODN[g.m] + '</div></div>' +
+          '<div class="mbar">' + bar + '</div><div class="why">' + moodWhy(g, TH) + '</div>' +
+          (g.best ? '<div class="q u">▲ “' + esc(g.best.k[1]) + '” <span class="pg">' + esc(g.best.r.n) + ', p.' + g.best.k[2] + '</span></div>' : '') +
+          (g.worst ? '<div class="q d">▼ “' + esc(g.worst.q[0]) + '” <span class="pg">' + esc(g.worst.r.n) + ', p.' + g.worst.q[1] + '</span></div>' : '') +
+          '<div class="cos">' + g.cos.slice(0, 12).map(function (r) { return '<a data-s="' + esc(r.s) + '" title="' + (num(r.se) ? SEN4[r.se] : '') + '">' + esc(r.n) + '</a>' + (num(r.se) ? '<span style="color:' + SENC[r.se] + '"> ●</span>' : ''); }).join(' · ') + (g.cos.length > 12 ? ' · +' + (g.cos.length - 12) + ' more' : '') + '</div></div>';
+      }).join('') : '<div class="unavail">No group for this selection.</div>';
+      if (foc) { var el = $('sc-grid').querySelector('[data-k="' + foc.replace(/"/g, '') + '"]'); if (el) { el.scrollIntoView({ block: 'center' }); el.style.borderColor = 'var(--acc)'; } }
+      $('sc-src').textContent = 'Source: con-call transcripts filed on NSE (tone, themes, quotes) · guidance raised/cut from the ledger · grades: Result Stars · built ' + d.built + ' · educational only, not investment advice';
+    });
+  }
+  $('sc-grid').addEventListener('click', function (e) { var a = e.target.closest('[data-s]'); if (!a) return; window.CT_OPEN = { s: a.dataset.s, q: Q }; document.querySelector('[data-tab="summ"]').click(); });
+  $('sc-q').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; [].forEach.call($('sc-q').children, function (x) { x.classList.toggle('on', x === b); }); Q = b.dataset.v; draw(); });
+  ['sc-lv', 'sc-m', 'sc-n'].forEach(function (id) { $(id).addEventListener('change', draw); });
+  redraw.sect = draw;
+  draw();
+}
+
+/* ============================================================ GUIDANCE LEDGER */
+function buildLedger() {
+  var tbl = null, L = null;
+  Object.keys(ML).forEach(function (k) { $('lg-m').insertAdjacentHTML('beforeend', '<option value="' + k + '">' + esc(ML[k]) + '</option>'); });
+  CT.ledgerQ.forEach(function (q) { $('lg-q').insertAdjacentHTML('beforeend', '<option>' + q + '</option>'); });
+  function data() {
+    var m = $('lg-m').value, q = $('lg-q').value;
+    return L.filter(function (x) { var d = DOCS[x[0]]; return (!m || x[1] === m) && (!q || d[2] === q); }).map(function (x) { var d = DOCS[x[0]];
+      return { s: d[0], n: d[1], cq: d[2], cd: d[3], u: d[4], m: x[1], ml: ML[x[1]] || x[1], p: x[2] || '', lo: x[3], hi: x[4], un: x[5], quote: x[6], pg: x[7], st: x[8], nt: x[9] }; });
+  }
+  function draw() {
+    var rows = data(), vis = rows.filter(function (r) { return capOK(r.s); });
+    capNote($('lg-cap'), rows.length - vis.length);
+    var c = { Delivered: 0, Missed: 0, Pending: 0 }; vis.forEach(function (r) { c[r.st] = (c[r.st] || 0) + 1; });
+    var done = c.Delivered + c.Missed, onT = vis.filter(function (r) { return / on track$/.test(r.nt); }).length, beh = vis.filter(function (r) { return / behind$/.test(r.nt); }).length;
+    $('lg-verdict').innerHTML = '<b>' + fmtN(vis.length) + '</b> guidance statements · ' + (done ? '<b>' + Math.round(c.Delivered / done * 100) + '%</b> of the ' + done + ' that can already be checked were delivered (' + c.Missed + ' missed)' : 'none can be checked against a full reported period yet') + ' · ' + fmtN(c.Pending) + ' pending' + (onT + beh ? ', of which <b>' + onT + '</b> on track and <b>' + beh + '</b> behind on the quarters reported so far.' : '.');
+    var cols = [
+      { key: 'n', label: 'Company', fmt: function (v, r) { return nameCell(r.s, v); }, csvVal: function (r) { return r.n; } },
+      { key: 'cd', label: 'Call', fmt: function (v, r) { return esc(r.cq) + '<span class="sub">' + D(v) + '</span>'; } },
+      { key: 'ml', label: 'Metric', fmt: function (v, r) { return '<b>' + esc(v) + '</b><span class="sub">' + esc(r.p || 'no period') + '</span>'; } },
+      { key: 'lo', label: 'Value', num: true, fmt: function (v, r) { return '<b class="up">' + val(r.lo, r.hi, r.un) + '</b>'; }, csvVal: function (r) { return val(r.lo, r.hi, r.un); } },
+      { key: 'st', label: 'Status', fmt: function (v, r) { return stHtml(v) + '<span class="sub">' + esc(r.nt) + '</span>'; } },
+      { key: 'quote', label: 'Quote (page)', sortable: false, fmt: function (v, r) { return '<span class="sub qt">“' + esc(v) + '” · ' + (r.u ? '<a href="' + pdfPage(r.u, r.pg) + '" target="_blank" rel="noopener">p.' + r.pg + '</a>' : 'p.' + r.pg) + '</span>'; } }
+    ];
+    if (tbl && tbl.update) tbl.update(rows); else tbl = PK.table($('lg-table'), { columns: cols, rows: rows, sortKey: 'cd', sortDir: 'desc', search: true, pageSize: 60, csvName: 'concall_guidance', tvExport: true, symbolKey: 's', capKey: 's', countLabel: 'statements', placeholder: 'Search company, metric or words…',
+      presets: [{ label: 'Delivered', filter: function (r) { return r.st === 'Delivered'; } }, { label: 'Missed', filter: function (r) { return r.st === 'Missed'; } }, { label: 'Pending', filter: function (r) { return r.st === 'Pending'; } }, { label: 'Has period', filter: function (r) { return !!r.p; } }],
+      empty: 'No guidance statement for this selection.' });
+    $('lg-src').textContent = 'Source: transcripts (NSE / vault) · actuals: NSE XBRL results via Earnings Centre' + (CT.resAsof ? ' (as of ' + D(CT.resAsof) + ')' : ' (unavailable: all statuses Pending)') + ' · built ' + CT.built;
+  }
+  loadScript('ledger.js', 'CT_LEDGER').then(function (l) { if (!l) { unavailable($('lg-table'), 'Ledger file did not load.'); return; } L = l; draw(); });
+  ['lg-m', 'lg-q'].forEach(function (id) { $(id).addEventListener('change', function () { if (L) { tbl && tbl.destroy && tbl.destroy(); tbl = null; draw(); } }); });
+  redraw.ledger = function () { if (L) draw(); };
+}
+
+/* ============================================================ CALL SUMMARIES */
+function buildSumm() {
+  var SM = {}, Q = CT.quarters[0], shown = 30, list = [], GN = ['Blockbuster', 'Great', 'Good', 'Bad', 'Terrible'], SEN = ['Optimistic', 'Positive', 'Neutral', 'Cautious'], RX = ['Rewarded', 'Ignored', 'Punished'];
+  var TH = null;
+  $('sm-q').innerHTML = CT.quarters.map(function (q, i) { return '<button class="chip' + (i ? '' : ' on') + '" data-v="' + q + '">' + q + '</button>'; }).join('');
+  GN.forEach(function (g, i) { $('sm-g').insertAdjacentHTML('beforeend', '<option value="' + i + '">' + g + '</option>'); });
+  SEN.forEach(function (g, i) { $('sm-se').insertAdjacentHTML('beforeend', '<option value="' + i + '">' + g + '</option>'); });
+  function load(q) { return loadSumm(q); }
+  function mk(p) { return p > 0 ? 'u' : p < 0 ? 'd' : 'n'; }
+  function ico(p) { return p > 0 ? '▲' : p < 0 ? '▼' : '•'; }
+  function pct(v) { return num(v) ? (v > 0 ? '+' : '') + (Math.round(v * 10) / 10) + '%' : '–'; }
+  function chips(a) { return a.length ? '<div class="hlc">' + a.map(function (f) { return '<span class="' + mk(f[2]) + '"><em>' + esc(f[0]) + '</em><b>' + esc(f[1]) + '</b></span>'; }).join('') + '</div>' : ''; }
+  function card(r, i) {
+    return '<article class="smc" data-i="' + i + '" tabindex="0"><div class="hd"><div><div class="nm">' + esc(r.n) + PK.badges(r.s) + '</div><div class="meta">' + esc(r.s) + ' · ' + esc(r.b || r.p) + ' · ' + D(r.d) + '</div></div></div>' +
+      chips((r.hl || []).slice(0, 2)) +
+      '<ul class="kpl">' + r.kp.slice(0, (r.hl || []).length ? 2 : 3).map(function (k) { return '<li class="' + mk(k[0]) + '"><i>' + ico(k[0]) + '</i><span>' + esc(k[1]) + '</span></li>'; }).join('') + '</ul>' +
+      (r.tg && r.tg.length ? '<div class="smtags">' + r.tg.slice(0, 4).map(function (t) { return '<span>' + esc(TH[t] || t) + '</span>'; }).join('') + '</div>' : '') +
+      '<div class="smf"><div>Result<b class="' + (num(r.g) ? 'gg' + r.g : '') + '">' + (num(r.g) ? GN[r.g] : '–') + '</b></div><div>Sentiment<b class="' + (num(r.se) ? 'se' + r.se : '') + '">' + (num(r.se) ? SEN[r.se] : '–') + '</b></div><div>Congrats<b>' + (r.cg || 0) + '</b></div></div></article>';
+  }
+  function detail(r) {
+    var h = '<button class="x" aria-label="Close">×</button><h3>' + esc(r.n) + PK.badges(r.s) + '</h3><div class="meta" style="color:var(--dim);font-size:12.5px">' + esc(r.s) + ' · ' + esc(r.b || r.p) + ' · ' + esc(Q) + ' call on ' + D(r.d) + (r.u ? ' · <a href="' + esc(r.u) + '" target="_blank" rel="noopener">Transcript PDF</a>' : '') + (function () { var f = CT.feed.filter(function (x) { return x.s === r.s && x.q === Q; })[0]; return f ? (f.au ? ' · <a href="' + esc(f.au) + '" target="_blank" rel="noopener">Recording filing</a>' : '') + (f.al && f.al[0] ? ' · <a href="' + esc(f.al[0]) + '" target="_blank" rel="noopener">Audio</a>' : '') : ''; })() + '</div>';
+    h += '<div class="smf" style="grid-template-columns:repeat(4,1fr);margin-top:12px"><div>Result<b class="' + (num(r.g) ? 'gg' + r.g : '') + '">' + (num(r.g) ? GN[r.g] : '–') + '</b>' + (num(r.sy) ? 'Sales ' + pct(r.sy) + (num(r.cy) ? ' · core ' + pct(r.cy) : '') : '') + '</div><div>Market reaction<b>' + (num(r.rx) ? RX[r.rx] + ' ' + pct(r.x0) : '–') + '</b>first session vs Nifty 500</div><div>Sentiment<b class="' + (num(r.se) ? 'se' + r.se : '') + '">' + (num(r.se) ? SEN[r.se] : '–') + '</b>tone ' + r.tn + '</div><div>Congrats<b>' + (r.cg || 0) + '</b>' + (r.nq || 0) + ' analyst questions</div></div>';
+    function pl(pg) { return pg ? (r.u ? '<a class="pg" href="' + pdfPage(r.u, pg) + '" target="_blank" rel="noopener">p.' + pg + '</a>' : '<span class="pg">p.' + pg + '</span>') : ''; }
+    function quotes(a, withIcon) { return '<ul class="kpl">' + a.map(function (k) { var t = withIcon ? k[1] : k[0], pg = withIcon ? k[2] : k[1]; return '<li class="' + (withIcon ? mk(k[0]) : 'n') + '"><i>' + (withIcon ? ico(k[0]) : '•') + '</i><span>' + esc(t) + ' ' + pl(pg) + '</span></li>'; }).join('') + '</ul>'; }
+    h += chips(r.hl || []);
+    h += '<h4>Key takeaways</h4><ul class="kpl tkl">' + r.kp.map(function (k) { return '<li class="' + mk(k[0]) + '"><i>' + ico(k[0]) + '</i><span><b class="lead">' + esc(TH[k[3]] || k[3]) + ':</b> ' + esc(k[1]) + ' ' + pl(k[2]) + '</span></li>'; }).join('') + '</ul>';
+    var nums = (r.hl || []).concat(r.nb || []);
+    if (nums.length > 3) h += '<h4>Key numbers</h4><table class="sx"><tr><th>Metric</th><th>Q2 / H1 figure</th><th></th></tr>' + nums.map(function (f) { return '<tr><td>' + esc(f[0]) + '</td><td class="v ' + mk(f[2]) + '">' + esc(f[1]) + '</td><td>' + pl(f[3]) + '</td></tr>'; }).join('') + '</table>';
+    if ((r.sg || []).length) h += '<h4>Segment by segment</h4>' + r.sg.map(function (g) { return '<h5>' + esc(g[0]) + '</h5>' + quotes(g[1]); }).join('');
+    if ((r.gd || []).length) h += '<h4>Guidance &amp; commitments</h4><table class="sx"><tr><th>What</th><th>Target</th><th>By when</th><th></th></tr>' + r.gd.map(function (g) { return '<tr title="' + esc(g[4]) + '"><td>' + esc(g[0]) + '</td><td class="v">' + esc(g[1]) + '</td><td>' + esc(g[2] || '–') + '</td><td>' + pl(g[3]) + '</td></tr>'; }).join('') + '</table>';
+    if (r.rc && r.rc.length || r.ch) {
+      h += '<h4>What changed since ' + esc(r.ch ? r.ch.pq : 'the last call') + '</h4><ul class="kpl">';
+      (r.rc || []).forEach(function (x) { h += '<li class="' + (x[0] > 0 ? 'u' : 'd') + '"><i>' + (x[0] > 0 ? '▲' : '▼') + '</i><span>' + esc(ML[x[1]] || x[1]) + ' guidance ' + (x[2] ? '(' + esc(x[2]) + ') ' : '') + (x[0] > 0 ? 'raised' : 'cut') + ' from ' + val(x[3], x[3], x[5]) + ' to <b>' + val(x[4], x[4], x[5]) + '</b></span></li>'; });
+      if (r.ch) {
+        var dt = r.tn - r.ch.t0;
+        h += '<li class="' + (dt >= 15 ? 'u' : dt <= -15 ? 'd' : 'n') + '"><i>' + (dt >= 15 ? '▲' : dt <= -15 ? '▼' : '•') + '</i><span>Management tone ' + r.ch.t0 + ' → <b>' + r.tn + '</b>' + (num(r.ch.s0) && num(r.se) && r.ch.s0 !== r.se ? ' (' + SEN[r.ch.s0] + ' → ' + SEN[r.se] + ')' : '') + '</span></li>';
+        if (r.ch.new.length) h += '<li class="n"><i>+</i><span>New among the top themes: ' + esc(r.ch.new.map(function (t) { return TH[t] || t; }).join(', ')) + '</span></li>';
+        if (r.ch.gone.length) h += '<li class="n"><i>−</i><span>Talked about less: ' + esc(r.ch.gone.map(function (t) { return TH[t] || t; }).join(', ')) + '</span></li>';
+      }
+      h += '</ul>';
+    }
+    if (r.ol.length) h += '<h4>' + ((r.gd || []).length ? 'Outlook in management&#39;s words' : 'Guidance &amp; outlook') + '</h4>' + quotes(r.ol);
+    if (r.rk.length) h += '<h4>Risks &amp; headwinds</h4>' + quotes(r.rk);
+    if (r.qa.length) h += '<h4>What analysts asked about</h4>' + r.qa.map(function (x) { return '<div class="qa"><b>' + esc(TH[x[0]] || x[0]) + '</b> · ' + x[1] + ' question' + (x[1] > 1 ? 's' : '') + (x[2] ? '<span class="sub">e.g. “' + esc(x[2]) + '” <span class="pg">p.' + x[3] + '</span></span>' : '') + '</div>'; }).join('');
+    h += '<p class="sub" style="margin-top:14px;color:var(--dim);font-size:11.5px">Built by rules from the company&#39;s NSE transcript, not AI: sentences are management&#39;s own, lightly tidied (filler words removed, ₹/cr formatting). Numbers are pulled automatically; click a page number to check the source. Educational only, not investment advice.</p>';
+    return h;
+  }
+  function open(r) { $('sm-box').innerHTML = detail(r); $('sm-ov').hidden = false; document.body.style.overflow = 'hidden'; PK.haptic && PK.haptic('tap'); }
+  function close() { $('sm-ov').hidden = true; document.body.style.overflow = ''; }
+  $('sm-ov').addEventListener('click', function (e) { if (e.target === $('sm-ov') || e.target.closest('.x')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('sm-ov').hidden) close(); });
+  $('sm-grid').addEventListener('click', function (e) { var c = e.target.closest('.smc'); if (c) open(list[+c.dataset.i]); });
+  $('sm-grid').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var c = e.target.closest('.smc'); if (c) open(list[+c.dataset.i]); } });
+  function draw(data) {
+    if (!TH) { TH = data.themes; Object.keys(TH).forEach(function (k) { $('sm-t').insertAdjacentHTML('beforeend', '<option value="' + k + '">' + esc(TH[k]) + '</option>'); }); }
+    if ($('sm-p').options.length < 2) { var ps = {}; data.rows.forEach(function (r) { ps[r.p] = 1; }); Object.keys(ps).sort().forEach(function (p) { $('sm-p').insertAdjacentHTML('beforeend', '<option>' + esc(p) + '</option>'); }); }
+    var f = $('sm-find').value.trim().toLowerCase(), g = $('sm-g').value, se = $('sm-se').value, t = $('sm-t').value, p = $('sm-p').value, so = $('sm-sort').value;
+    var all = data.rows.filter(function (r) {
+      if (g !== '' && r.g !== +g) return false;
+      if (se !== '' && r.se !== +se) return false;
+      if (t && r.tg.indexOf(t) < 0 && !r.kp.some(function (k) { return k[3] === t; })) return false;
+      if (p && r.p !== p) return false;
+      if (f && (r.n + ' ' + r.s + ' ' + r.b + ' ' + r.kp.map(function (k) { return k[1]; }).join(' ') + ' ' + r.ol.map(function (k) { return k[0]; }).join(' ')).toLowerCase().indexOf(f) < 0) return false;
+      return true;
+    });
+    list = all.filter(function (r) { return capOK(r.s); });
+    capNote($('sm-cap'), all.length - list.length);
+    var key = { d: function (r) { return r.d || ''; }, cg: function (r) { return r.cg || 0; }, tp: function (r) { return num(r.se) ? r.tn : -999; }, tn: function (r) { return num(r.se) ? -r.tn : -999; }, mc: function (r) { return r.mc || 0; }, chg: function (r) { return r.ch ? Math.abs(r.tn - r.ch.t0) : -1; } }[so];
+    list.sort(function (a, b) { var x = key(a), y = key(b); return x < y ? 1 : x > y ? -1 : (b.mc || 0) - (a.mc || 0); });
+    var c = [0, 0, 0, 0]; list.forEach(function (r) { if (num(r.se)) c[r.se]++; });
+    var cg = list.filter(function (r) { return r.cg > 0; }).length;
+    $('sm-verdict').innerHTML = '<b>' + fmtN(list.length) + '</b> ' + esc(data.q) + ' calls · tone: <b class="se0">' + c[0] + '</b> optimistic, <b class="se1">' + c[1] + '</b> positive, <b class="se2">' + c[2] + '</b> neutral, <b class="se3">' + c[3] + '</b> cautious · analysts congratulated management on <b>' + cg + '</b>.';
+    $('sm-grid').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="unavail">No call for this selection.</div>';
+    $('sm-more').hidden = list.length <= shown;
+    $('sm-src').textContent = 'Source: con-call transcripts filed on NSE · grade / reaction: Result Stars (NSE XBRL results, bhavcopy) · built ' + data.built;
+  }
+  function run() { $('sm-grid').innerHTML = '<div class="skel"></div>'; load(Q).then(function (d) { if (!d) { unavailable($('sm-grid'), 'Summary file did not load.'); return; } draw(d); openPending(d); awaiting(); }); }
+  function redo() { shown = 30; loadSumm(Q).then(function (d) { if (d) { draw(d); openPending(d); } }); }
+  $('sm-q').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; [].forEach.call($('sm-q').children, function (x) { x.classList.toggle('on', x === b); }); Q = b.dataset.v; shown = 30; PK.haptic && PK.haptic('select'); run(); });
+  ['sm-g', 'sm-se', 'sm-t', 'sm-p', 'sm-sort'].forEach(function (id) { $(id).addEventListener('change', redo); });
+  var tmr; $('sm-find').addEventListener('input', function () { clearTimeout(tmr); tmr = setTimeout(redo, 220); });
+  $('sm-more').addEventListener('click', function () { shown += 30; loadSumm(Q).then(function (d) { if (d) draw(d); }); });
+  function openPending(d) {
+    var o = window.CT_OPEN; if (!o) return; window.CT_OPEN = null;
+    if (o.q !== Q) { Q = o.q; [].forEach.call($('sm-q').children, function (x) { x.classList.toggle('on', x.dataset.v === Q); }); window.CT_OPEN = o; run(); return; }
+    var r = d.rows.filter(function (x) { return x.s === o.s; })[0]; if (r) open(r);
+  }
+  function awaiting() {
+    var have = {}; loadSumm(Q).then(function (d) {
+      if (d) d.rows.forEach(function (r) { have[r.s] = 1; });
+      var a = CT.feed.filter(function (r) { return r.q === Q && !have[r.s] && capOK(r.s); });
+      $('sm-await-n').textContent = a.length;
+      $('sm-await-list').innerHTML = a.length ? '<table class="mini"><tbody>' + a.slice(0, 300).map(function (r) {
+        return '<tr><td><b>' + esc(r.n) + '</b>' + PK.badges(r.s) + '<span class="qt">' + D(r.d) + (r.pend ? ' · transcript queued for tonight' : r.tu ? ' · transcript on NSE' : ' · recording only so far') + '</span></td><td class="r">' +
+          [r.tu ? '<a href="' + esc(r.tu) + '" target="_blank" rel="noopener">Transcript</a>' : '', r.au ? '<a href="' + esc(r.au) + '" target="_blank" rel="noopener">Recording filing</a>' : '', (r.al && r.al[0]) ? '<a href="' + esc(r.al[0]) + '" target="_blank" rel="noopener">Audio</a>' : ''].filter(Boolean).join(' · ') + '</td></tr>'; }).join('') + '</tbody></table>' : '<div class="unavail">None.</div>';
+    });
+  }
+  redraw.summ = function () { redo(); awaiting(); };
+  run(); awaiting();
+}
+
+/* ============================================================ GUIDANCE VS DELIVERY */
+function buildGtrack() {
+  var G = null, tbl = null, SN = ['Ahead', 'On track', 'Behind', 'Way behind'], SC = ['#39FF88', '#C8FF2E', '#FF9A2E', '#FF3D5E'];
+  var GN = ['Blockbuster', 'Great', 'Good', 'Bad', 'Terrible'], RX = ['Rewarded', 'Ignored', 'Punished'];
+  function pct(v, sg) { return num(v) ? (sg && v > 0 ? '+' : '') + (Math.round(v * 10) / 10) + '%' : '–'; }
+  function rng(g) { return g.lo === g.hi ? pct(g.lo) : pct(g.lo) + '–' + pct(g.hi); }
+  function badge(st, pace) { return num(st) ? '<span class="gs s' + st + (pace ? ' pc' : '') + '" title="' + (pace ? 'Pace check: guidance is not for FY27 alone' : '') + '">' + SN[st] + '</span>' : '<span class="sub">no H1 data</span>'; }
+  function rcTxt(rc, u) { if (!rc) return ''; return '<span class="' + (rc[0] > 0 ? 'up' : 'dn') + '">' + (rc[0] > 0 ? '▲ raised ' : '▼ cut ') + rc[1] + '→' + rc[2] + (u || '') + '</span><span class="sub">' + esc(rc[3]) + ' → ' + esc(rc[4]) + '</span>'; }
+  function data() {
+    var hq = $('gt-hq').value, st = $('gt-st').value, gg = $('gt-g').value, pp = $('gt-p').value;
+    return G.rows.filter(function (r) {
+      var g = r.rev; if (!g) return false;
+      if (hq && !g.hq) return false;
+      if (st !== '' && g.st !== +st) return false;
+      if (gg && !(g.lo >= +gg)) return false;
+      if (pp && r.p !== pp) return false;
+      return true;
+    }).map(function (r) { var g = r.rev, m = r.mg || {};
+      return { s: r.s, n: r.n, p: r.p, b: r.b, lo: g.lo, hi: g.hi, u: g.u, abs: g.abs, per: g.per, pace: g.pace, h1: r.h1, gap: num(r.h1) ? Math.round((r.h1 - g.lo) * 10) / 10 : null,
+        st: num(g.st) ? g.st : 9, need: g.need, rc: g.rc, cq: g.cq, cd: g.cd, url: g.url, pg: g.pg, quote: g.q,
+        mlo: m.lo, mhi: m.hi, mh1: m.h1, mst: m.st, mq: m.q, grade: num(r.g) ? r.g : 9, rx: num(r.rx) ? r.rx : 9, x0: r.x0, stage: r.st }; });
+  }
+  function draw() {
+    var rows = data(), vis = rows.filter(function (r) { return capOK(r.s); });
+    capNote($('gt-cap'), rows.length - vis.length);
+    var c = [0, 0, 0, 0], ch = 0; vis.forEach(function (r) { if (r.st < 4) { c[r.st]++; ch++; } });
+    $('gt-bar').innerHTML = ch ? c.map(function (k, i) { return k ? '<i style="width:' + (k / ch * 100) + '%;background:' + SC[i] + ';box-shadow:0 0 10px ' + SC[i] + '80"></i>' : ''; }).join('') : '';
+    $('gt-key').innerHTML = c.map(function (k, i) { return '<span><b style="color:' + SC[i] + '">' + SN[i] + '</b> ' + k + (ch ? ' (' + Math.round(k / ch * 100) + '%)' : '') + '</span>'; }).join('');
+    var rs = vis.filter(function (r) { return r.rc && r.rc[0] > 0; }).length, ct = vis.filter(function (r) { return r.rc && r.rc[0] < 0; }).length;
+    $('gt-verdict').innerHTML = '<b>' + vis.length + '</b> companies with a revenue guidance line · <b>' + ch + '</b> checked against H1FY27 sales: <b style="color:#39FF88">' + (c[0] + c[1]) + '</b> at or above guidance, <b style="color:#FF3D5E">' + (c[2] + c[3]) + '</b> below' + (rs + ct ? ' · ' + rs + ' raised, ' + ct + ' cut since the previous call' : '') + '.';
+    var cols = [
+      { key: 'n', label: 'Company', fmt: function (v, r) { return nameCell(r.s, v); }, csvVal: function (r) { return r.n; } },
+      { key: 'lo', label: 'Revenue guidance', num: true, fmt: function (v, r) { return '<b class="up">' + rng(r) + '</b>' + (r.abs ? '<span class="sub">₹' + fmtN(r.abs) + ' Cr target</span>' : '') + '<span class="sub">' + esc(r.per || 'no period') + ' · ' + esc(r.cq) + ' call</span>'; }, csvVal: function (r) { return rng(r); } },
+      { key: 'h1', label: 'H1FY27 sales YoY', num: true, fmt: function (v, r) { return '<b class="' + (num(v) && v >= r.lo ? 'up' : 'dn') + '">' + pct(v, 1) + '</b>' + (num(r.gap) ? '<span class="sub">' + (r.gap >= 0 ? '+' : '') + r.gap + ' pts vs low end</span>' : ''); } },
+      { key: 'st', label: 'Status', num: true, fmt: function (v, r) { return badge(v < 4 ? v : null, r.pace); }, csvVal: function (r) { return r.st < 4 ? SN[r.st] : ''; } },
+      { key: 'need', label: 'Needs in H2', num: true, fmt: function (v, r) { return num(v) ? '<b>' + pct(v, 1) + '</b><span class="sub">' + (num(r.h1) ? (v > r.h1 + 10 ? 'back-ended' : v <= r.h1 ? 'cushion' : 'steady') : '') + '</span>' : '<span class="sub">–</span>'; } },
+      { key: 'rc', label: 'Since last call', sortable: false, fmt: function (v, r) { return v ? rcTxt(v, '%') : '<span class="sub">unchanged / single call</span>'; }, csvVal: function (r) { return r.rc ? (r.rc[0] > 0 ? 'raised ' : 'cut ') + r.rc[1] + '->' + r.rc[2] : ''; } },
+      { key: 'mlo', label: 'EBITDA margin guide', num: true, fmt: function (v, r) { return num(v) ? '<b>' + (r.mlo === r.mhi ? r.mlo : r.mlo + '–' + r.mhi) + '%</b><span class="sub">H1 ' + (num(r.mh1) ? r.mh1 + '%' : '–') + '</span>' + (num(r.mst) ? badge(r.mst) : '') : '<span class="sub">–</span>'; }, csvVal: function (r) { return num(r.mlo) ? r.mlo + '-' + r.mhi : ''; } },
+      { key: 'grade', label: 'Q2 result', num: true, fmt: function (v, r) { return v < 9 ? '<b class="gg' + v + '">' + GN[v] + '</b><span class="sub">' + (r.rx < 9 ? RX[r.rx] + (num(r.x0) ? ' ' + pct(r.x0, 1) : '') : '') + '</span>' : '<span class="sub">–</span>'; }, csvVal: function (r) { return r.grade < 9 ? GN[r.grade] : ''; } },
+      { key: 'stage', label: 'Stage', num: true, fmt: function (v) { return num(v) ? 'Stage ' + v : '–'; } },
+      { key: 'quote', label: 'What was said (page)', sortable: false, fmt: function (v, r) { return '<span class="sub qt">“' + esc(v) + '” · ' + (r.url ? '<a href="' + pdfPage(r.url, r.pg) + '" target="_blank" rel="noopener">p.' + r.pg + '</a>' : 'p.' + r.pg) + '</span>'; } }
+    ];
+    if (tbl && tbl.update) tbl.update(rows); else tbl = PK.table($('gt-table'), { columns: cols, rows: rows, sortKey: 'lo', sortDir: 'desc', search: true, pageSize: 60, csvName: 'guidance_vs_delivery', tvExport: true, symbolKey: 's', capKey: 's', countLabel: 'companies', placeholder: 'Search company, sector or words…',
+      presets: [
+        { label: '20%+ guided & on track', filter: function (r) { return r.lo >= 20 && r.st <= 1; } },
+        { label: 'Ahead of guidance', filter: function (r) { return r.st === 0; } },
+        { label: 'Way behind', filter: function (r) { return r.st === 3; } },
+        { label: 'Back-ended H2', filter: function (r) { return num(r.need) && num(r.h1) && r.need > r.h1 + 10; } },
+        { label: 'Raised', filter: function (r) { return r.rc && r.rc[0] > 0; } },
+        { label: 'Cut', filter: function (r) { return r.rc && r.rc[0] < 0; } },
+        { label: 'Delivering but punished', filter: function (r) { return r.st <= 1 && r.rx === 2; } }],
+      empty: 'No company for this selection.' });
+    $('gt-src').textContent = 'Source: con-call transcripts filed on NSE · actuals: NSE XBRL results via Earnings Centre · grade / reaction: Result Stars · built ' + G.built + ' · educational only, not investment advice';
+  }
+  loadScript('gtrack.js', 'CT_GTRACK').then(function (g) {
+    if (!g) { unavailable($('gt-table'), 'Guidance tracker file did not load.'); return; }
+    G = g; var ps = {}; G.rows.forEach(function (r) { if (r.rev) ps[r.p] = 1; });
+    Object.keys(ps).sort().forEach(function (p) { $('gt-p').insertAdjacentHTML('beforeend', '<option>' + esc(p) + '</option>'); });
+    draw();
+  });
+  ['gt-hq', 'gt-st', 'gt-g', 'gt-p'].forEach(function (id) { $(id).addEventListener('change', function () { if (G) { tbl && tbl.destroy && tbl.destroy(); tbl = null; draw(); PK.haptic && PK.haptic('select'); } }); });
+  redraw.gtrack = function () { if (G) draw(); };
+  $('gt-view').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; [].forEach.call($('gt-view').children, function (x) { x.classList.toggle('on', x === b); });
+    var l = b.dataset.v === 'l'; $('gt-main').hidden = l; $('gt-ledger').hidden = !l; if (l && !built.ledger) { built.ledger = true; buildLedger(); } PK.haptic && PK.haptic('select'); });
+}
+
+/* ============================================================ SEARCH */
+function buildSearch() {
+  var IDX = {}, Qs = CT.quarters.slice(), shown = 20, res = [];
+  $('sr-qs').innerHTML = CT.quarters.map(function (q) { return '<button class="chip on" data-q="' + q + '">' + q + '</button>'; }).join('');
+  $('sr-try').innerHTML = ['price hike', '"order inflow"', 'data centre', 'monsoon', 'tariff', 'capacity expansion', 'GLP-1', 'working capital'].map(function (t) { return '<button class="chip" data-t="' + esc(t) + '">' + esc(t) + '</button>'; }).join('');
+  $('sr-qs').addEventListener('click', function (e) { var b = e.target.closest('[data-q]'); if (!b) return; b.classList.toggle('on'); PK.haptic('select'); Qs = [].slice.call($('sr-qs').querySelectorAll('.chip.on')).map(function (x) { return x.dataset.q; }); run(); });
+  $('sr-try').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; $('sr-q').value = b.dataset.t; PK.haptic('select'); run(); });
+  function load(q) { if (!IDX[q]) IDX[q] = loadScript('idx_' + q + '.js', 'CT_IDX', q); return IDX[q]; }
+  function terms(s) { var out = [], m, re = /"([^"]+)"|(\S+)/g; while ((m = re.exec(s))) { var t = (m[1] || m[2]).toLowerCase().replace(/[^\w₹%&\-\s.]/g, ''); if (t.length >= 2) out.push(t); } return out; }
+  function rx(t) { return new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'), 'gi'); }
+  function hl(text, ts) { var h = esc(text); ts.forEach(function (t) { h = h.replace(rx(esc(t)), function (m) { return '<mark>' + m + '</mark>'; }); }); return h; }
+  var seq = 0;
+  function run() {
+    var q = $('sr-q').value.trim(), ts = terms(q), my = ++seq;
+    if (!ts.length) { $('sr-out').innerHTML = ''; $('sr-more').hidden = true; $('sr-verdict').textContent = 'Search what managements said on their calls.'; capNote($('sr-cap')); return; }
+    if (!Qs.length) { $('sr-out').innerHTML = '<div class="unavail">Pick at least one quarter.</div>'; return; }
+    $('sr-out').innerHTML = '<div class="skel s"></div>';
+    Promise.all(Qs.map(load)).then(function (parts) {
+      if (my !== seq) return;
+      var res2 = {}, t0 = performance.now(), failed = 0;
+      parts.forEach(function (rows) { if (!rows) { failed++; return; }
+        for (var i = 0; i < rows.length; i++) { var r = rows[i], low = r[2].toLowerCase(), ok = true;
+          for (var j = 0; j < ts.length; j++) { if (low.indexOf(ts[j]) < 0 && !(ts[j].indexOf(' ') > 0 && rx(ts[j]).test(r[2]))) { ok = false; break; } }
+          if (!ok) continue;
+          var o = res2[r[0]] || (res2[r[0]] = { id: r[0], n: 0, hits: [] }); o.n++; if (o.hits.length < 3) o.hits.push(r); } });
+      var all = Object.keys(res2).map(function (k) { return res2[k]; });
+      res = all.filter(function (o) { return capOK(DOCS[o.id][0]); });
+      capNote($('sr-cap'), all.length - res.length);
+      res.sort(function (a, b) { return b.n - a.n || (DOCS[b.id][3] > DOCS[a.id][3] ? 1 : -1); });
+      var tot = res.reduce(function (a, o) { return a + o.n; }, 0);
+      $('sr-verdict').innerHTML = res.length ? '<b>' + esc(q) + '</b> appears in <b>' + res.length + '</b> calls (' + tot + ' sentences)' + '; most: <b>' + esc(DOCS[res[0].id][1]) + '</b> (' + res[0].n + ').' : 'No call mentions <b>' + esc(q) + '</b> in the indexed text.';
+      if (failed) $('sr-verdict').innerHTML += ' <span class="am">(' + failed + ' quarter index did not load)</span>';
+      shown = 20; paint(ts);
+      $('sr-src').textContent = 'Index: ' + Qs.join(', ') + ' · searched in ' + Math.round(performance.now() - t0) + ' ms in your browser · source: exchange-filed transcripts (NSE, BSE via vault)';
+    });
+  }
+  function paint(ts) {
+    ts = ts || terms($('sr-q').value);
+    $('sr-out').innerHTML = res.slice(0, shown).map(function (o) { var d = DOCS[o.id];
+      return '<div class="hit"><div class="h1"><span><b>' + esc(d[1]) + '</b>' + PK.badges(d[0]) + ' <span class="dimc">' + esc(d[0]) + ' · ' + esc(d[2]) + ' · ' + D(d[3]) + '</span></span><span class="pg">' + o.n + ' matching sentence' + (o.n > 1 ? 's' : '') + '</span></div>' +
+        o.hits.map(function (h) { return '<div class="sn">' + hl(h[2], ts) + ' <span class="pg">' + (d[4] ? '<a href="' + pdfPage(d[4], h[1]) + '" target="_blank" rel="noopener">p.' + h[1] + '</a>' : 'p.' + h[1]) + '</span></div>'; }).join('') + '</div>'; }).join('');
+    $('sr-more').hidden = res.length <= shown; $('sr-more').textContent = 'Show more (' + (res.length - shown) + ' left)';
+  }
+  var tm; $('sr-q').addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(run, 300); });
+  $('sr-more').addEventListener('click', function () { shown += 20; paint(); });
+  redraw.search = function () { if ($('sr-q').value.trim()) run(); };
+  $('sr-src').textContent = 'Index files load per quarter on your first search · source: exchange-filed transcripts (NSE, BSE via vault)';
+  setTimeout(function () { load(CT.quarters[0]); }, 400);
+}
+
+/* ============================================================ UPCOMING */
+function buildUpcoming() {
+  function draw() {
+    var k = onv('up-k'), q = $('up-find').value.trim().toLowerCase();
+    var pre = CT.cal.filter(function (c) { return c.d >= TODAY && (!k || c.e) && (!q || (c.n + ' ' + c.s).toLowerCase().indexOf(q) >= 0); });
+    var rows = pre.filter(function (c) { return capOK(c.s); });
+    capNote($('up-cap'), pre.length - rows.length);
+    var wk = new Date(pd(TODAY).getTime() + 7 * 864e5).toISOString().slice(0, 10);
+    var n7 = rows.filter(function (c) { return c.d <= wk; }).length;
+    var by = {}; rows.forEach(function (c) { (by[c.d] = by[c.d] || []).push(c); });
+    var days = Object.keys(by).sort();
+    var busiest = days.slice().sort(function (a, b) { return by[b].length - by[a].length; })[0];
+    $('up-verdict').innerHTML = rows.length ? '<b>' + n7 + '</b> ' + (k ? 'earnings calls' : 'meets') + ' in the next 7 days, ' + rows.length + ' scheduled in all' + (busiest ? '; busiest day <b>' + D(busiest) + '</b> (' + by[busiest].length + ').' : '.') : 'No upcoming ' + (k ? 'earnings call' : 'meet') + ' found in recent intimations.';
+    $('up-list').innerHTML = days.slice(0, 60).map(function (d) { var x = by[d].sort(function (a, b) { return (b.mc || 0) - (a.mc || 0); }), dd = pd(d);
+      return '<div class="cday"><h4>' + DOW[dd.getDay()] + ', ' + D(d) + ' · ' + x.length + '</h4>' + x.map(function (c) { return '<div class="ce"><span><b>' + esc(c.n) + '</b>' + PK.badges(c.s) + ' <span class="dimc">' + esc(c.s) + (num(c.mc) ? ' · ₹' + fmtN(c.mc) + ' Cr' : '') + '</span></span><span>' + esc(c.tm) + ' <a href="' + esc(c.u) + '" target="_blank" rel="noopener">filing ' + Ds(c.f) + '</a></span><span class="x">' + esc(c.x) + '</span></div>'; }).join('') + '</div>'; }).join('') || '<div class="unavail">Nothing scheduled for this selection.</div>';
+    $('up-src').textContent = 'Source: NSE "Schedule of meet" intimations filed up to ' + D(src.annTo) + ' · dates parsed from the filing text';
+  }
+  chips('up-k', draw);
+  var tm; $('up-find').addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(draw, 180); });
+  redraw.upcoming = draw; draw();
+}
+})();
+</script>
+</body>
+</html>

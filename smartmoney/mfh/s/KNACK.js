@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["KNACK"]={"s":"KNACK","n":"Knack Packaging Limited","so":122365164.0,"px":186.05,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",805592,14.99,0.04,-399694,"T",1205286]]],["Quantum","2026-10",0,[["Quantum Diversified Equity All Cap Active FOF","P","Passive",5659,0.1,0.08,1869,"A",3790]]]]};

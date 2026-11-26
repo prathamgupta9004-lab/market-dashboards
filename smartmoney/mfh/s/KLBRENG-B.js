@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["KLBRENG-B"]={"s":"KLBRENG-B","n":"Kilburn Engineering Limited","so":52312858.0,"px":424.2,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",2523426,107.04,0.3,30901,"A",2492525],["Bandhan Infrastructure Fund","A","Thematic",115571,4.9,0.37,-41062,"T",156633]]]]};

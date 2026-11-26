@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["THEMISMED"]={"s":"THEMISMED","n":"Themis Medicare Limited","so":92100120.0,"px":94.85,"a":[["Bandhan","2026-10",0,[["Bandhan BSE Healthcare Index Fund","P","Passive",367,0.0,0.02,4,"A",363]]],["Motilal Oswal","2026-10",0,[["Motilal OswalBSE Healthcare ETF","P","Passive",767,0.01,0.02,-3,"S",770]]]]};

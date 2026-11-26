@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["TREL"]={"s":"TREL","n":"Transindia Real Estate Limited","so":245695524.0,"px":23.7,"a":[["Tata","2026-10",0,[["TATA SMALL CAP FUND","A","Small",3095712,7.34,0.06,0,"S",3095712]]]]};

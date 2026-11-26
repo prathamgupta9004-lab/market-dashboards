@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["DLINKINDIA"]={"s":"DLINKINDIA","n":"D-Link (India) Limited","so":35504850.0,"px":396.25,"a":[["Mirae Asset","2026-10",0,[["Mirae Asset BSE Information Technology Index Fund","P","Passive",158,0.01,0.04,26,"A",132]]]]};

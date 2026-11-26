@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["BUILDPRO"]={"s":"BUILDPRO","n":"Shankara Buildpro Limited","so":121246630.0,"px":175.2,"a":[["Franklin Templeton","2026-10",0,[["Franklin India Small Cap Fund","A","Small",5651865,99.02,0.74,0,"S",5651865]]]]};

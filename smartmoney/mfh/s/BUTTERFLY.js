@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["BUTTERFLY"]={"s":"BUTTERFLY","n":"Butterfly Gandhimathi Appliances Limited","so":17879551.0,"px":561.35,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",51013,2.86,0.01,0,"S",51013]]]]};

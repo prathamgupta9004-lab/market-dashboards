@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["TCPLPACK"]={"s":"TCPLPACK","n":"TCPL Packaging Limited","so":9100000.0,"px":4401.4,"a":[["DSP","2026-10",0,[["DSP Small Cap Fund","A","Small",642415,282.75,1.4,0,"S",642415]]],["HDFC","2026-10",0,[["HDFC Multi Asset Allocation Fund","A","Hybrid",75000,33.01,0.58,0,"S",75000]]]]};

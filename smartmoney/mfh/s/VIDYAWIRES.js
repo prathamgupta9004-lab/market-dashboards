@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["VIDYAWIRES"]={"s":"VIDYAWIRES","n":"Vidya Wires Limited","so":212692307.0,"px":81.25,"a":[["LIC","2026-10",0,[["LIC MF Small Cap Fund","A","Small",1143035,9.29,1.15,-327751,"T",1470786]]],["Quantum","2026-10",0,[["Quantum Diversified Equity All Cap Active FOF","P","Passive",3098,0.03,0.02,-226,"T",3324]]]]};

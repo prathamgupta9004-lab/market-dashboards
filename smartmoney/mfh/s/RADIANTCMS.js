@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["RADIANTCMS"]={"s":"RADIANTCMS","n":"Radiant Cash Management Services Limited","so":106707906.0,"px":31.25,"a":[["UTI","2026-10",0,[["UTI Infrastructure Fund","A","Thematic",492985,1.54,0.08,0,"S",492985],["UTI Transportation and Logistics Fund","A","Thematic",173010,0.54,0.01,-14530,"T",187540]]]]};

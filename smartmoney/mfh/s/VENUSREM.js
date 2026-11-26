@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["VENUSREM"]={"s":"VENUSREM","n":"Venus Remedies Limited","so":13366988.0,"px":1238.6,"a":[["Bandhan","2026-10",0,[["Bandhan BSE Healthcare Index Fund","P","Passive",101,0.01,0.06,1,"A",100]]],["Motilal Oswal","2026-10",0,[["Motilal OswalBSE Healthcare ETF","P","Passive",211,0.03,0.06,-1,"S",212]]]]};

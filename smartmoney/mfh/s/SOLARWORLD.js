@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["SOLARWORLD"]={"s":"SOLARWORLD","n":"Solarworld Energy Solutions Limited","so":86672654.0,"px":105.15,"a":[["Motilal Oswal","2026-10",0,[["Motilal Oswal Large Cap Fund","A","Large",1800000,18.93,0.64,0,"S",1800000]]]]};

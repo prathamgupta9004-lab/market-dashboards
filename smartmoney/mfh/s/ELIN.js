@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ELIN"]={"s":"ELIN","n":"Elin Electronics Limited","so":49709220.0,"px":72.05,"a":[["SBI","2026-10",0,[["SBI Multi Asset Allocation Fund","A","Hybrid",658724,4.75,0.02,0,"S",658724]]]]};

@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["MANGLMCEM"]={"s":"MANGLMCEM","n":"Mangalam Cement Limited","so":27497298.0,"px":877.65,"a":[["Quant","2026-10",0,[["quant Infrastructure Fund","A","Thematic",869494,76.31,2.6,0,"S",869494],["quant Value Fund","A","Flexi/Multi",288813,25.35,1.4,0,"S",288813]]]]};

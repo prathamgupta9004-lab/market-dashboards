@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["GHCLTEXTIL"]={"s":"GHCLTEXTIL","n":"GHCL Textiles Limited","so":95585786.0,"px":118.25,"a":[["HDFC","2026-10",0,[["HDFC Dividend Yield Fund","A","Flexi/Multi",400000,4.73,0.09,0,"S",400000]]]]};

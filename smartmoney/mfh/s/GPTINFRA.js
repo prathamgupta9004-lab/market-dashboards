@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["GPTINFRA"]={"s":"GPTINFRA","n":"GPT Infraprojects Limited","so":126364600.0,"px":112.2,"a":[["Bandhan","2026-10",0,[["Bandhan Infrastructure Fund","A","Thematic",4733244,53.1,4.0,0,"S",4733244],["Bandhan Business Cycle Fund","A","Thematic",403987,4.53,0.46,0,"S",403987]]]]};

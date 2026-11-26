@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["HEXAGON"]={"s":"HEXAGON","n":"Hexagon Nutrition Limited","so":122918109.0,"px":54.1,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",1740000,9.42,0.03,-727162,"T",2467162]]]]};

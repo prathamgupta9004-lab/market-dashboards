@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["COSMOFIRST"]={"s":"COSMOFIRST","n":"COSMO FIRST LIMITED","so":26249727.0,"px":713.85,"a":[["Groww","2026-10",0,[["Groww Small Cap Fund","A","Small",120072,8.57,0.84,16035,"A",104037],["Groww Multicap Fund","A","Flexi/Multi",37906,2.71,0.14,0,"S",37906]]]]};

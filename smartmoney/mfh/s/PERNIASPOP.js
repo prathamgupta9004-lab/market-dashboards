@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["PERNIASPOP"]={"s":"PERNIASPOP","n":"Purple Style Labs Limited","so":80061086.0,"px":501.05,"a":[["ICICI Prudential","2026-10",1,[["ICICI Prudential Small Cap Fund","A","Small",1984968,99.46,1.09,null,"",1769173]]]]};

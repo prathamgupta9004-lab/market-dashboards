@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["INDNIPPON"]={"s":"INDNIPPON","n":"India Nippon Electricals Limited","so":22621424.0,"px":1121.9,"a":[["Groww","2026-10",0,[["Groww Small Cap Fund","A","Small",47243,5.3,0.52,35496,"A",11747],["Groww Multicap Fund","A","Flexi/Multi",149,0.02,0.0,0,"S",149]]]]};

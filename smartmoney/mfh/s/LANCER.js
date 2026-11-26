@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["LANCER"]={"s":"LANCER","n":"Lancer Container Lines Limited","so":371782236.0,"px":9.95,"a":[["Quant","2026-10",0,[["quant Multi Cap Fund","A","Flexi/Multi",5780096,5.75,0.08,0,"S",5780096]]]]};

@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["AWHCL"]={"s":"AWHCL","n":"Antony Waste Handling Cell Limited","so":28382100.0,"px":276.6,"a":[["Old Bridge","2026-10",0,[["Old Bridge Focused Fund","A","Flexi/Multi",662555,18.33,0.41,0,"S",662555]]]]};

@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["MANIKA"]={"s":"MANIKA","n":"Manika Plastech Limited","so":116511627.0,"px":46.1,"a":[["Trust","2026-10",0,[["TRUSTMF Multi Cap Fund","A","Flexi/Multi",1395480,6.43,0.66,0,"S",1395480],["TRUSTMF Large & Mid Cap Fund","A","Large & Mid",930552,4.29,0.93,0,"S",930552]]]]};

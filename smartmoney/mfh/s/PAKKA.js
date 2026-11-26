@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["PAKKA"]={"s":"PAKKA","n":"PAKKA LIMITED","so":47668100.0,"px":71.4,"a":[["SBI","2026-10",0,[["SBI Children's Fund - Investment Plan","A","Hybrid",1993043,14.23,0.18,-235687,"T",2228730]]]]};

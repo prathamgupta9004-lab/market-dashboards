@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["SHANTIGOLD"]={"s":"SHANTIGOLD","n":"Shanti Gold International Limited","so":76739471.0,"px":295.3,"a":[["Navi","2026-10",0,[["Navi Flexi Cap Fund","A","Flexi/Multi",193500,5.71,2.04,0,"S",193500],["Navi Large & Midcap Fund","A","Large & Mid",72500,2.14,0.75,0,"S",72500],["Navi Aggressive Hybrid Fund","A","Hybrid",52500,1.55,1.38,0,"S",52500]]]]};

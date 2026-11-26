@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ALLTIME"]={"s":"ALLTIME","n":"All Time Plastics Limited","so":65507778.0,"px":196.35,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",616034,12.1,0.03,16300,"A",599734]]],["Canara Robeco","2026-10",0,[["CANARA ROBECO MANUFACTURING FUND","A","Thematic",714802,14.04,0.88,0,"S",714802]]]]};

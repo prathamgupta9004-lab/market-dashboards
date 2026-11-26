@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["MANINDS"]={"s":"MANINDS","n":"Man Industries (India) Limited","so":75009571.0,"px":725.7,"a":[["Union","2026-10",0,[["Union Active Momentum Fund","A","Thematic",146284,10.62,1.99,146284,"N",0]]]]};

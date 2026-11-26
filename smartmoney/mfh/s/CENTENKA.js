@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["CENTENKA"]={"s":"CENTENKA","n":"Century Enka Limited","so":21850589.0,"px":455.3,"a":[["Quant","2026-10",0,[["quant Multi Cap Fund","A","Flexi/Multi",1720053,78.31,1.09,0,"S",1720053]]]]};

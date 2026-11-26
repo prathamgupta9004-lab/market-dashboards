@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["SETL"]={"s":"SETL","n":"Standard Engineering Technology Limited","so":199491662.0,"px":395.85,"a":[["ICICI Prudential","2026-10",1,[["ICICI Prudential Small Cap Fund","A","Small",2973495,117.71,1.29,null,"",2501066],["ICICI Prudential Life Cycle Fund 2036","A","Other",22712,0.9,3.02,null,"",0]]]]};

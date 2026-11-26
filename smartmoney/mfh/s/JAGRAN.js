@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["JAGRAN"]={"s":"JAGRAN","n":"Jagran Prakashan Limited","so":217654272.0,"px":61.95,"a":[["HDFC","2026-10",0,[["HDFC Mid Cap Fund","A","Mid",3989462,24.72,0.02,-122287,"T",4111749],["HDFC Aggressive Hybrid Fund","A","Hybrid",2453094,15.2,0.07,0,"S",2453094]]]]};

@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["OMINFRAL"]={"s":"OMINFRAL","n":"OM INFRA LIMITED","so":96303809.0,"px":63.85,"a":[["Quant","2026-10",0,[["quant Infrastructure Fund","A","Thematic",3772048,24.09,0.82,0,"S",3772048],["quant Small Cap Fund","A","Small",140571,0.9,0.0,0,"S",140571]]]]};

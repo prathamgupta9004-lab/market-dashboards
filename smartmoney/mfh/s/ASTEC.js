@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ASTEC"]={"s":"ASTEC","n":"Astec LifeSciences Limited","so":22282820.0,"px":545.55,"a":[["Nippon India","2026-10",0,[["Nippon India Small Cap Fund","A","Small",526867,28.74,0.04,0,"S",526867]]]]};

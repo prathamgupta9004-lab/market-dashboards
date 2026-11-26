@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["MEDICAMEQ"]={"s":"MEDICAMEQ","n":"Medicamen Biotech Limited","so":13562815.0,"px":256.2,"a":[["Bandhan","2026-10",0,[["Bandhan BSE Healthcare Index Fund","P","Passive",101,0.0,0.01,1,"A",100]]],["Motilal Oswal","2026-10",0,[["Motilal OswalBSE Healthcare ETF","P","Passive",211,0.01,0.01,-1,"S",212]]]]};

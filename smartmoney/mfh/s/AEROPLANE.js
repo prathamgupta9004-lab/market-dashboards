@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["AEROPLANE"]={"s":"AEROPLANE","n":"Amir Chand Jagdish Kumar (Exports) Limited","so":103551556.0,"px":217.85,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",1530000,33.33,0.09,-870000,"T",2400000]]]]};

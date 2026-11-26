@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["SPANDANA"]={"s":"SPANDANA","n":"Spandana Sphoorty Financial Limited","so":88065603.0,"px":189.05,"a":[["Bandhan","2026-10",0,[["Bandhan Financial Services Fund","A","Thematic",0,0.0,0.0,-31983,"X",31983]]]]};

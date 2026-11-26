@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["EUROPRATIK"]={"s":"EUROPRATIK","n":"Euro Pratik Sales Limited","so":102200000.0,"px":169.85,"a":[["Motilal Oswal","2026-10",0,[["Motilal Oswal Large Cap Fund","A","Large",1000000,16.99,0.58,0,"S",1000000]]]]};

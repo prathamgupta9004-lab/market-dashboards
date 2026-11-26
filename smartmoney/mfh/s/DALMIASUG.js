@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["DALMIASUG"]={"s":"DALMIASUG","n":"Dalmia Bharat Sugar and Industries Limited","so":80939303.0,"px":395.5,"a":[["Quantum","2026-10",0,[["Quantum Small Cap Fund","A","Small",81065,3.21,1.3,81065,"N",0]]]]};

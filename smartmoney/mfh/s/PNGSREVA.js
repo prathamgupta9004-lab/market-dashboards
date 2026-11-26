@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["PNGSREVA"]={"s":"PNGSREVA","n":"PNGS Reva Diamond Jewellery Limited","so":31698400.0,"px":623.05,"a":[["Tata","2026-10",0,[["TATA INDIA CONSUMER FUND","A","Thematic",1036288,64.57,2.42,0,"S",1036288],["TATA VALUE FUND","A","Flexi/Multi",349500,21.78,0.27,0,"S",349500]]]]};

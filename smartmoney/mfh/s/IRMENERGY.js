@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["IRMENERGY"]={"s":"IRMENERGY","n":"IRM Energy Limited","so":41059677.0,"px":240.65,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",393969,9.48,0.03,0,"S",393969]]],["DSP","2026-10",0,[["DSP Natural Resources & New Energy Fund","A","Thematic",169930,4.09,0.17,0,"S",169930]]]]};

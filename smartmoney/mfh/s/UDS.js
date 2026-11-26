@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["UDS"]={"s":"UDS","n":"Updater Services Limited","so":66953241.0,"px":202.8,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",4141366,83.98,0.24,0,"S",4141366]]],["Samco","2026-10",0,[["Samco Flexicap Fund","A","Thematic",356882,7.24,3.23,261916,"A",94966],["Samco Small Cap Fund","A","Small",30000,0.61,0.22,30000,"N",0]]]]};

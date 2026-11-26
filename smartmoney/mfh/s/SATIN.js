@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["SATIN"]={"s":"SATIN","n":"Satin Creditcare Network Limited","so":110470965.0,"px":238.9,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",2026800,48.42,0.14,136800,"A",1890000]]]]};

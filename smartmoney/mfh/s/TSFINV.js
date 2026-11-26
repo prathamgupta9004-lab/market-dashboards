@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["TSFINV"]={"s":"TSFINV","n":"TSF INVESTMENTS LIMITED","so":222103860.0,"px":397.5,"a":[["Nippon India","2026-10",0,[["Nippon India Small Cap Fund","A","Small",8201672,326.02,0.42,0,"S",8201672]]],["Quant","2026-10",0,[["quant BFSI Fund","A","Thematic",1058716,42.08,5.11,0,"S",1058716]]]]};

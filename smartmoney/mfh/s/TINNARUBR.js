@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["TINNARUBR"]={"s":"TINNARUBR","n":"Tinna Rubber and Infrastructure Limited","so":18015757.0,"px":796.95,"a":[["Quantum","2026-10",0,[["Quantum Diversified Equity All Cap Active FOF","P","Passive",509,0.04,0.03,-52,"T",562]]]]};

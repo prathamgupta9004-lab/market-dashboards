@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["WCIL"]={"s":"WCIL","n":"Western Carriers (India) Limited","so":101955213.0,"px":94.15,"a":[["Kotak Mahindra","2026-10",0,[["Kotak Business Cycle Fund","A","Thematic",998238,9.4,0.28,0,"S",998238]]]]};

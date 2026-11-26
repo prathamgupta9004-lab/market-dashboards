@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ONEGLOBAL"]={"s":"ONEGLOBAL","n":"One Global Service Provider Limited","so":19543003.0,"px":438.8,"a":[["Bandhan","2026-10",0,[["Bandhan BSE Healthcare Index Fund","P","Passive",67,0.0,0.01,0,"S",67]]],["Motilal Oswal","2026-10",0,[["Motilal OswalBSE Healthcare ETF","P","Passive",141,0.01,0.01,-1,"T",142]]]]};

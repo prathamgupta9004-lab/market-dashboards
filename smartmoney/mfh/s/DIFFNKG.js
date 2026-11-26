@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["DIFFNKG"]={"s":"DIFFNKG","n":"Diffusion Engineers Limited","so":37426259.0,"px":396.3,"a":[["HDFC","2026-10",0,[["HDFC Defence Fund","A","Thematic",565442,22.41,0.2,0,"S",565442],["HDFC Dividend Yield Fund","A","Flexi/Multi",353712,14.02,0.27,0,"S",353712]]]]};

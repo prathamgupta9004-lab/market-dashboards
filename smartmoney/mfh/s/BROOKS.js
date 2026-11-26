@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["BROOKS"]={"s":"BROOKS","n":"Brooks Laboratories Limited","so":29457248.0,"px":60.55,"a":[["Quant","2026-10",0,[["quant Business Cycle Fund","A","Thematic",2916111,17.66,1.98,0,"S",2916111]]]]};

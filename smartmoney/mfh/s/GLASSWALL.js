@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["GLASSWALL"]={"s":"GLASSWALL","n":"Glass Wall Systems (India) Limited","so":87935253.0,"px":211.85,"a":[["HDFC","2026-10",0,[["HDFC Business Cycle Fund","A","Thematic",549441,11.64,0.45,-549441,"T",1098882],["HDFC Infrastructure Fund","A","Thematic",300445,6.36,0.3,-249037,"T",549482]]]]};

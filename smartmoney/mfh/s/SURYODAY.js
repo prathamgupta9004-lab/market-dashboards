@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["SURYODAY"]={"s":"SURYODAY","n":"Suryoday Small Finance Bank Limited","so":106289824.0,"px":134.75,"a":[["Axis","2026-10",0,[["Axis Aggressive Hybrid Fund","A","Hybrid",45327,0.61,0.04,0,"S",45327]]],["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",1831316,24.67,0.07,96000,"A",1735316]]]]};

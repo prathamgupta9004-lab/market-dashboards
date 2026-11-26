@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["GKSL"]={"s":"GKSL","n":"Gujarat Kidney And Super Speciality Limited","so":78843250.0,"px":163.3,"a":[["Bandhan","2026-10",0,[["Bandhan BSE Healthcare Index Fund","P","Passive",294,0.0,0.02,4,"A",290]]],["Motilal Oswal","2026-10",0,[["Motilal OswalBSE Healthcare ETF","P","Passive",613,0.01,0.02,-2,"S",615]]]]};
