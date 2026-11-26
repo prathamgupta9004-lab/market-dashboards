@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["DISAQ"]={"s":"DISAQ","n":"Disa India Limited","so":1454205.0,"px":11201.0,"a":[["Groww","2026-10",0,[["Groww Small Cap Fund","A","Small",339,0.38,0.04,0,"S",339],["Groww Value Fund","A","Flexi/Multi",248,0.28,0.35,0,"S",248]]],["SBI","2026-10",0,[["SBI Contra Fund","A","Flexi/Multi",114711,128.49,0.29,0,"S",114711]]]]};

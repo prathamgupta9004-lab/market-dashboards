@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["KRYSTAL"]={"s":"KRYSTAL","n":"Krystal Integrated Services Limited","so":13971952.0,"px":565.9,"a":[["Quant","2026-10",0,[["quant ELSS Tax Saver Fund","A","Flexi/Multi",525704,29.75,0.23,0,"S",525704]]]]};

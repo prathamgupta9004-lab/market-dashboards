@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["GKWLIMITED"]={"s":"GKWLIMITED","n":"GKW Limited","so":5966500.0,"px":1590.7,"a":[["SBI","2026-10",0,[["SBI Long Term Advantage Fund - Series IV","A","Flexi/Multi",9191,1.46,0.83,-10725,"T",19916]]]]};

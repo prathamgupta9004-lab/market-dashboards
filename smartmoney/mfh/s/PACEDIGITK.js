@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["PACEDIGITK"]={"s":"PACEDIGITK","n":"Pace Digitek Limited","so":215851327.0,"px":139.65,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",7317550,102.19,0.29,0,"S",7317550],["Bandhan Infrastructure Fund","A","Thematic",183139,2.56,0.19,-441752,"T",624891]]]]};

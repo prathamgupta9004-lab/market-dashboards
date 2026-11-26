@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["RATNAVEER"]={"s":"RATNAVEER","n":"Ratnaveer Precision Engineering Limited","so":83926350.0,"px":360.25,"a":[["Union","2026-10",0,[["Union Active Momentum Fund","A","Thematic",396534,14.29,2.67,396534,"N",0]]]]};

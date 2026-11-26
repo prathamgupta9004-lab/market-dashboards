@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["MOBIKWIK"]={"s":"MOBIKWIK","n":"One Mobikwik Systems Limited","so":78746917.0,"px":214.1,"a":[["Quantum","2026-10",0,[["Quantum Diversified Equity All Cap Active FOF","P","Passive",1920,0.04,0.03,1920,"N",0]]],["Sundaram","2026-10",0,[["Sundaram Services Fund","A","Thematic",1500000,32.12,0.65,1500000,"N",0]]]]};

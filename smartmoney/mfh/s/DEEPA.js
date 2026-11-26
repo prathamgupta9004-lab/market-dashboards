@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["DEEPA"]={"s":"DEEPA","n":"Deepa Jewellers Limited","so":96124293.0,"px":201.15,"a":[["Tata","2026-10",0,[["TATA INDIA CONSUMER FUND","A","Thematic",539952,10.86,0.41,0,"S",539952],["TATA DIVIDEND YIELD FUND","A","Flexi/Multi",391860,7.88,0.73,0,"S",391860]]]]};

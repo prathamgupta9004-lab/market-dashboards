@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["VOEPL"]={"s":"VOEPL","n":"Virtuoso Optoelectronics Limited","so":34251071.0,"px":460.2,"a":[["ICICI Prudential","2026-10",1,[["ICICI Prudential Small Cap Fund","A","Small",1031015,47.45,0.52,null,"",0],["ICICI Prudential Retirement Fund - Hybrid Aggressive Plan","A","Hybrid",283250,13.04,1.07,null,"",0]]]]};

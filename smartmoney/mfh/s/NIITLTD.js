@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["NIITLTD"]={"s":"NIITLTD","n":"NIIT Limited","so":136993744.0,"px":66.75,"a":[["Nippon India","2026-10",0,[["Nippon India Small Cap Fund","A","Small",11111066,74.18,0.1,0,"S",11111066]]]]};

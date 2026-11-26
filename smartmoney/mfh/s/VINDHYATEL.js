@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["VINDHYATEL"]={"s":"VINDHYATEL","n":"Vindhya Telelinks Limited","so":11850863.0,"px":2703.6,"a":[["Nippon India","2026-10",0,[["Nippon India Small Cap Fund","A","Small",974673,263.51,0.34,0,"S",974673]]]]};

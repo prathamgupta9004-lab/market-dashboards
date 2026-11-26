@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["MUFIN"]={"s":"MUFIN","n":"Mufin Green Finance Limited","so":198162188.0,"px":132.8,"a":[["Tata","2026-10",0,[["TATA BANKING & FINANCIAL SERVICES FUND","A","Thematic",4650000,61.75,2.07,1350000,"A",3300000]]]]};

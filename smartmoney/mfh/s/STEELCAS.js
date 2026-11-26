@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["STEELCAS"]={"s":"STEELCAS","n":"Steelcast Limited","so":101200000.0,"px":348.05,"a":[["Quantum","2026-10",0,[["Quantum Diversified Equity All Cap Active FOF","P","Passive",1779,0.06,0.05,-170,"T",1949]]]]};

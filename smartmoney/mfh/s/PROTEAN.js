@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["PROTEAN"]={"s":"PROTEAN","n":"Protean eGov Technologies Limited","so":40779165.0,"px":630.75,"a":[["Mirae Asset","2026-10",0,[["Mirae Asset BSE Information Technology Index Fund","P","Passive",418,0.03,0.18,67,"A",351]]],["Nippon India","2026-10",0,[["Nippon India Small Cap Fund","A","Small",1439007,90.77,0.12,536124,"A",902883]]]]};

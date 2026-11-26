@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["TFCILTD"]={"s":"TFCILTD","n":"Tourism Finance Corporation of India Limited","so":462977240.0,"px":157.9,"a":[["Union","2026-10",0,[["Union Active Momentum Fund","A","Thematic",0,0.0,0.0,-1029900,"X",1029900]]]]};

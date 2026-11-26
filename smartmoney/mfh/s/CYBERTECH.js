@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["CYBERTECH"]={"s":"CYBERTECH","n":"Cybertech Systems And Software Limited","so":30380593.0,"px":122.45,"a":[["Mirae Asset","2026-10",0,[["Mirae Asset BSE Information Technology Index Fund","P","Passive",136,0.0,0.01,22,"A",114]]]]};

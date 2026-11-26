@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["RUNWALENTR"]={"s":"RUNWALENTR","n":"Runwal Enterprises Limited","so":147788829.0,"px":209.35,"a":[["Tata","2026-10",0,[["TATA DIVIDEND YIELD FUND","A","Flexi/Multi",819623,17.16,1.59,0,"S",819623],["TATA ELSS - TAX SAVER FUND","A","Flexi/Multi",797874,16.7,0.39,306061,"A",491813]]]]};

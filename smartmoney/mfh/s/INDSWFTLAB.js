@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["INDSWFTLAB"]={"s":"INDSWFTLAB","n":"Ind-Swift Laboratories Limited","so":86961558.0,"px":368.2,"a":[["Bandhan","2026-10",0,[["Bandhan BSE Healthcare Index Fund","P","Passive",648,0.02,0.11,8,"A",640]]],["Motilal Oswal","2026-10",0,[["Motilal OswalBSE Healthcare ETF","P","Passive",1352,0.05,0.11,-5,"S",1357]]]]};

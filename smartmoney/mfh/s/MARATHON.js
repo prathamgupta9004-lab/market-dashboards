@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["MARATHON"]={"s":"MARATHON","n":"Marathon Nextgen Realty Limited","so":67444551.0,"px":373.25,"a":[["Quant","2026-10",0,[["quant Small Cap Fund","A","Small",6699605,250.06,0.74,0,"S",6699605]]]]};

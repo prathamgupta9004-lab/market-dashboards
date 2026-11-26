@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["BPLPHARMA"]={"s":"BPLPHARMA","n":"Bharat Parenterals Limited","so":6891963.0,"px":2029.9,"a":[["WhiteOak Capital","2026-10",0,[["WhiteOak Capital Pharma and Healthcare Fund","A","Thematic",5045,1.02,0.11,0,"S",5045]]]]};

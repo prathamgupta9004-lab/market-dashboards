@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["GAUDIUMIVF"]={"s":"GAUDIUMIVF","n":"Gaudium IVF and Women Health Limited","so":72786884.0,"px":105.85,"a":[["Bandhan","2026-10",0,[["Bandhan BSE Healthcare Index Fund","P","Passive",281,0.0,0.01,4,"A",277]]],["Motilal Oswal","2026-10",0,[["Motilal OswalBSE Healthcare ETF","P","Passive",586,0.01,0.01,-2,"S",588]]]]};

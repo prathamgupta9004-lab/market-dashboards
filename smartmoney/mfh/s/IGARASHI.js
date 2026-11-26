@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["IGARASHI"]={"s":"IGARASHI","n":"Igarashi Motors India Limited","so":31475048.0,"px":353.4,"a":[["Kotak Mahindra","2026-10",0,[["Kotak MNC Fund","A","Thematic",650000,22.97,1.09,0,"S",650000],["Kotak Transportation and Logistics Fund","A","Thematic",314000,11.1,2.14,0,"S",314000]]]]};

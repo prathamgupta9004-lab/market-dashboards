@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["STYLEBAAZA"]={"s":"STYLEBAAZA","n":"Baazar Style Retail Limited","so":76117353.0,"px":352.75,"a":[["HDFC","2026-09",1,[["HDFC Value Fund","A","Flexi/Multi",981970,37.78,0.47,null,"",989811]]]]};

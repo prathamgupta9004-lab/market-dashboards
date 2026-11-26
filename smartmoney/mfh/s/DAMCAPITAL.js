@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["DAMCAPITAL"]={"s":"DAMCAPITAL","n":"Dam Capital Advisors Limited","so":70686000.0,"px":127.95,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",172927,2.21,0.01,0,"S",172927]]],["HDFC","2026-09",1,[["HDFC Dividend Yield Fund","A","Flexi/Multi",488695,7.38,0.14,null,"",461610]]]]};

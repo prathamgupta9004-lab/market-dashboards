@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["KMCSHIL"]={"s":"KMCSHIL","n":"K M C Speciality Hospitals (India) Limited","so":163085000.0,"px":148.4,"a":[["Bandhan","2026-10",0,[["Bandhan BSE Healthcare Index Fund","P","Passive",521,0.01,0.04,7,"A",514]]],["Motilal Oswal","2026-10",0,[["Motilal OswalBSE Healthcare ETF","P","Passive",1086,0.02,0.04,-5,"S",1091]]]]};

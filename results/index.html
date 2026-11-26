@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Result Stars · Pratham Gupta</title>
+<meta name="description" content="Every NSE-listed company's latest quarterly results screened for explosive sales growth, profit growth and margin expansion, by sector, index and market cap. By Pratham Gupta · Finance enthusiast &amp; creator.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css?v=202612051916">
+<style>
+:root{--bg:#030806;--card:#0A1713;--card2:#0E1F19;--line:#16302A;--line2:#21443A;--text:#EEF5F2;--muted:rgba(238,245,242,.62);--dim:rgba(238,245,242,.42);
+--acc:#2FE3B5;--acc2:#6EE7B7;--up:#2FE3B5;--dn:#FF5C6C;--amber:#E0A64A;--sky:#5AA9F0;--font:Inter,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:13.5px/1.45 var(--font);font-feature-settings:"tnum" 1,"cv11" 1;background:var(--bg);min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(900px 520px at 12% 108%,rgba(5,150,105,.32),transparent 70%),radial-gradient(700px 420px at 100% -10%,rgba(47,227,181,.10),transparent 70%),
+ linear-gradient(rgba(47,227,181,.035) 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,rgba(47,227,181,.035) 1px,transparent 1px) 0 0/72px 72px,var(--bg)}
+::selection{background:rgba(47,227,181,.3)}
+header{display:flex;align-items:center;gap:16px;padding:12px 24px;border-bottom:1px solid var(--line);background:rgba(3,8,6,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+.back{color:var(--muted);text-decoration:none;font-size:13px;border:1px solid var(--line2);border-radius:999px;padding:5px 11px;transition:all .2s;white-space:nowrap}
+.back:hover{color:var(--acc);border-color:var(--acc)}
+.me{display:flex;align-items:center;gap:10px;min-width:0}
+.me img{width:36px;height:36px;border-radius:50%;border:2px solid var(--acc);object-fit:cover}
+.me .t{font-weight:700;font-size:16px;letter-spacing:-.2px}.me .h{font-size:12px;color:var(--acc)}
+.hsel{margin-left:auto;display:flex;align-items:center;gap:8px}
+main{padding:22px 24px 48px;max-width:1500px;margin:0 auto}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:6px 0 16px;animation:rise .6s ease both}
+.eb{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.hero h1{margin:6px 0 4px;font-size:clamp(24px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;font-weight:700}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#2FE3B5,#6EE7B7 60%,#C8FFE9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.asof{color:var(--muted);font-size:12.5px}.asof b{color:var(--text)}
+select,input,button{font:inherit;color:var(--text)}
+select,input{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:7px 11px;min-height:40px;transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(47,227,181,.15)}
+button{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:7px 12px;cursor:pointer;min-height:40px}
+.tabbar{display:flex;gap:4px;padding:4px;margin:0 0 16px;background:rgba(10,23,19,.78);border:1px solid var(--line);border-radius:999px;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:100%}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar button{padding:8px 16px;font-weight:600;font-size:13.5px;border-color:transparent;background:transparent;flex:0 0 auto;border-radius:999px}
+.tabbar button.on{background:linear-gradient(135deg,#2FE3B5,#10B981);color:#03140E}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.pk{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:14px 16px;animation:rise .6s ease both}
+.pk::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(47,227,181,.16),transparent 70%)}
+.pk .l{font-size:11.5px;color:var(--muted)}.pk .v{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:2px;white-space:nowrap}
+.pk .s{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;background:rgba(10,23,19,.78);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;background:rgba(47,227,181,.06);border-color:var(--line2)}
+.chip small{display:block;font-weight:500;font-size:10.5px;color:var(--muted)}
+.chip.on{background:linear-gradient(135deg,#2FE3B5,#10B981);color:#03140E;border-color:transparent}.chip.on small{color:rgba(3,20,14,.7)}
+.box{background:linear-gradient(170deg,var(--card2),var(--card) 60%);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;animation:rise .55s ease both}
+.box h3{margin:0 0 2px;font-size:15px;letter-spacing:-.01em}
+.box .sub{color:var(--muted);font-size:12px;margin-bottom:10px}
+details.how{margin:6px 0 0;color:var(--muted);font-size:12.5px}
+details.how summary{cursor:pointer;color:var(--acc);font-size:12px;min-height:32px;display:flex;align-items:center}
+details.how ul{margin:6px 0 0 18px;padding:0}details.how li{margin:3px 0}
+.note{color:var(--muted);font-size:12px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.msel{position:relative;display:inline-block}
+.msel summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);width:220px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msel summary::-webkit-details-marker{display:none}
+.msel summary::after{content:"▾";margin-left:auto;opacity:.6}
+.msel .mpanel{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:min(320px,86vw);background:var(--card);border:1px solid var(--line2);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.45);padding:8px}
+.msel .mtop{display:flex;gap:6px;margin-bottom:6px}.msel .mtop input{flex:1;min-width:0}
+.msel .mlist{max-height:320px;overflow:auto}
+.msel .mlist label{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:8px;cursor:pointer;font-size:13px}
+.msel .mlist label:hover{background:rgba(127,127,127,.12)}
+.msel .mlist label span{flex:1}.msel .mlist label em{font-style:normal;color:var(--muted);font-size:12px}
+.msel .mlist .gh{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:8px 6px 2px}
+.fl{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;margin:0 2px 0 0;border:1px solid;white-space:nowrap}
+.fl.oi{color:#E0A64A;border-color:rgba(224,166,74,.45)}.fl.ex{color:#FF5C6C;border-color:rgba(255,92,108,.45)}
+.fl.tr{color:#5AA9F0;border-color:rgba(90,169,240,.45)}.fl.tb{color:#A78BFA;border-color:rgba(167,139,250,.45)}.fl.ok{color:#2FE3B5;border-color:rgba(47,227,181,.4)}
+.sc{display:inline-block;min-width:34px;text-align:center;font-weight:700;border-radius:7px;padding:1px 6px;font-size:12.5px}
+.sc.a{color:#03140E;background:#2FE3B5}.sc.b{color:#2FE3B5;background:rgba(47,227,181,.14)}.sc.c{color:var(--muted);background:rgba(238,245,242,.06)}.sc.d{color:#FF5C6C;background:rgba(255,92,108,.12)}
+.gr{display:inline-block;min-width:86px;text-align:center;font-weight:700;font-size:12px;border-radius:999px;padding:2px 9px;color:#1a1204}
+.gr.g0{background:#39FF88;color:#02150A;box-shadow:0 0 12px rgba(57,255,136,.55)}.gr.g1{background:#C8FF2E;color:#162200;box-shadow:0 0 12px rgba(200,255,46,.45)}.gr.g2{background:#FFE23D;color:#221A00;box-shadow:0 0 12px rgba(255,226,61,.4)}.gr.g3{background:#FF9A2E;color:#2A1300;box-shadow:0 0 12px rgba(255,154,46,.45)}.gr.g4{background:#FF3D5E;color:#fff;box-shadow:0 0 12px rgba(255,61,94,.55)}.gr.gn{background:rgba(238,245,242,.08);color:var(--muted);font-weight:600}
+.gdist{display:flex;height:40px;border-radius:12px;overflow:hidden;gap:2px;margin:4px 0 8px}
+.gdist button{display:flex;align-items:center;justify-content:center;line-height:1;border:0;border-radius:0;min-height:40px;padding:0 6px;font-weight:700;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:filter .2s,opacity .2s,flex-grow .8s cubic-bezier(.2,.8,.2,1)}
+.gdist button:hover{filter:brightness(1.12)}.gdist.sel button:not(.on){opacity:.35}
+.gdist{box-shadow:0 0 22px rgba(57,255,136,.12)}.gdist .g0{background:linear-gradient(180deg,#5CFFA0,#2AE878);color:#02150A;box-shadow:inset 0 0 14px rgba(255,255,255,.25)}.gdist .g1{background:linear-gradient(180deg,#D6FF5C,#B4F012);color:#162200;box-shadow:inset 0 0 14px rgba(255,255,255,.25)}.gdist .g2{background:linear-gradient(180deg,#FFEA70,#FFD60A);color:#221A00;box-shadow:inset 0 0 14px rgba(255,255,255,.25)}.gdist .g3{background:linear-gradient(180deg,#FFB25C,#FF8A10);color:#2A1300;box-shadow:inset 0 0 14px rgba(255,255,255,.2)}.gdist .g4{background:linear-gradient(180deg,#FF6680,#FF2449);color:#fff;box-shadow:inset 0 0 14px rgba(255,255,255,.2)}
+.gkey{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:12px;color:var(--muted);align-items:center}.gkey>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.gkey .gr{min-width:0!important;padding:2px 10px}.gkey b{color:var(--text)}
+.stg{display:inline-block;font-weight:700;font-size:11.5px;border-radius:7px;padding:1px 7px;white-space:nowrap}
+.stg.s1{color:#8A9690;background:rgba(138,150,144,.14)}.stg.s2{color:#2FE3B5;background:rgba(47,227,181,.14)}.stg.s3{color:#E0A64A;background:rgba(224,166,74,.14)}.stg.s4{color:#FF5C6C;background:rgba(255,92,108,.14)}
+.tg{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:1px 2px 1px 0;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.rx{display:inline-block;font-weight:700;font-size:11.5px;border-radius:999px;padding:2px 8px;white-space:nowrap}.rx.r0{color:#39FF88;background:rgba(57,255,136,.14)}.rx.r1{color:var(--muted);background:rgba(238,245,242,.07)}.rx.r2{color:#FF3D5E;background:rgba(255,61,94,.14)}
+.why{font-size:13px;color:var(--text);background:rgba(47,227,181,.06);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin:10px 0}
+.nm{font-weight:600}.nm .sym{color:var(--muted);font-weight:500;font-size:11.5px;margin-left:4px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.modal{position:fixed;inset:0;background:rgba(2,6,4,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:30px 14px;overflow:auto}
+.modal.open{display:flex}
+.mbox{background:linear-gradient(170deg,#0E1F19,#08130F 50%);border:1px solid var(--line2);border-radius:20px;width:min(860px,100%);padding:18px 20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);animation:rise .3s ease both}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.mhead h2{margin:0;font-size:21px;letter-spacing:-.02em}
+.x{font-size:18px;background:none;border:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stats .k{font-size:11px;color:var(--muted)}.stats .v{font-size:18px;font-weight:700;margin-top:2px}
+.cmp{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 10px}
+.cmp th,.cmp td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp th{color:var(--muted);font-weight:600;font-size:11.5px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.links a{color:var(--acc);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:12.5px}
+.skel{height:160px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(100deg,var(--card) 30%,#12291F 50%,var(--card) 70%) 0 0/300% 100%;animation:shimmer 1.4s linear infinite;margin-bottom:12px}
+footer.ft{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer.ft b{color:var(--text);font-weight:600}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:-300% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){header{padding:10px 16px;gap:10px;flex-wrap:wrap}.me .h{display:none}main{padding:16px 16px 40px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pk .v{font-size:21px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fld{flex:1 1 calc(50% - 14px)}.msel .mpanel{position:fixed;left:16px;right:16px;top:auto;width:auto;margin-top:6px}.fld select,.msel,.msel summary{width:100%}.bar{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../">← All dashboards</a>
+  <div class="me"><img src="../assets/pratham.webp" alt="" onerror="this.remove()"><div><div class="t">Result Stars</div><div class="h">Pratham Gupta · @imprathamgupta</div></div></div>
+  <div class="hsel"><div id="pkcap"></div></div>
+</header>
+<main>
+<div class="hero">
+  <div><div class="eb">Quarterly results screener · all NSE-listed companies</div>
+  <h1>Who delivered <em>blockbuster results</em> this quarter.</h1>
+  <div class="asof" id="asof">Loading…</div></div>
+</div>
+<nav class="tabbar" id="tabs" role="tablist" aria-label="Views">
+  <button data-tab="scr" class="on" role="tab">Screener</button><button data-tab="sec" role="tab">Sectors</button><button data-tab="two" role="tab">Two in a row</button>
+</nav>
+
+<div class="bar" id="fbar">
+  <div class="fld"><span class="lbl">Quarter</span><select id="fq"></select></div>
+  <div class="fld"><span class="lbl">Sector</span><div class="msel" id="fsec"></div></div>
+  <div class="fld"><span class="lbl">Sub-sector</span><div class="msel" id="fsub"></div></div>
+  <div class="fld"><span class="lbl">Index</span><select id="fidx"></select></div>
+  <div class="fld"><span class="lbl">Market cap</span><select id="fcap"></select></div>
+  <div class="fld"><span class="lbl">Result grade</span><div class="msel" id="fgr"></div></div>
+  <div class="fld"><span class="lbl">Market reaction</span><select id="frx"><option value="">Any reaction</option><option value="0">Rewarded</option><option value="1">Ignored</option><option value="2">Punished</option></select></div>
+  <div class="fld"><span class="lbl">Tag</span><select id="ftag"><option value="">Any tag</option></select></div>
+  <div class="fld"><span class="lbl">Stage (technical)</span><select id="fstg"><option value="">Any stage</option><option value="1">Stage 1 · Basing</option><option value="2">Stage 2 · Advancing</option><option value="3">Stage 3 · Topping</option><option value="4">Stage 4 · Declining</option><option value="12">Stage 1 or 2</option></select></div>
+  <div class="fld"><span class="lbl">Sales growth YoY</span><select id="fs">
+    <option value="">Any</option><option value="0">Positive</option><option value="15">15%+</option><option value="25">25%+</option><option value="50">50%+</option><option value="100">100%+</option></select></div>
+  <div class="fld"><span class="lbl">Profit (PAT) growth YoY</span><select id="fp">
+    <option value="">Any</option><option value="0">Positive</option><option value="20">20%+</option><option value="30">30%+</option><option value="50">50%+</option><option value="100">100%+</option><option value="tr">Turnaround (loss → profit)</option></select></div>
+  <div class="fld"><span class="lbl">Margin change YoY</span><select id="fm">
+    <option value="">Any</option><option value="0">Expanded</option><option value="1">+1 pp or more</option><option value="2">+2 pp or more</option><option value="3">+3 pp or more</option><option value="5">+5 pp or more</option></select></div>
+  <div class="fld"><span class="lbl">Quarterly sales</span><select id="fz">
+    <option value="">Any size</option><option value="10">₹10 Cr+</option><option value="50">₹50 Cr+</option><option value="100">₹100 Cr+</option><option value="500">₹500 Cr+</option><option value="2000">₹2,000 Cr+</option></select></div>
+  <div class="fld"><span class="lbl">Profit quality</span><select id="fqq">
+    <option value="">Show all</option><option value="clean">Exclude one-offs &amp; tiny base</option><option value="noone">Exclude one-offs only</option></select></div>
+  <div class="fld"><span class="lbl">&nbsp;</span><button id="freset" type="button">Reset</button></div>
+</div>
+<div class="chips" id="presets"></div>
+
+<section data-panel="scr">
+  <div class="box"><h3 id="gT">Result grades</h3><div class="sub" id="gS">How every company in this view graded · tap a colour to see only that grade (clears the growth tiers)</div>
+    <div class="gdist" id="gdist"></div><div class="gkey" id="gkey"></div>
+    <details class="how"><summary>How grades work</summary><ul>
+      <li>The grade judges <b>core profit</b>, not reported PAT. That is EBITDA for operating companies (it leaves out other income, tax and one-offs) and pre-tax profit less exceptional items for banks, NBFCs and insurers. PAT growth is still shown, but tax swings and one-off gains no longer decide the grade.</li>
+      <li>Growth blends three views of the company's own history: <b>YoY</b> (40%), the <b>last 12 months vs the 12 before</b> (35%) and <b>two-year growth</b> per year (25%). If last year's quarter was abnormal (more than 35% away from its neighbouring quarters), the weights move to 15 / 55 / 30% and the result gets a <span class="tg">Base effect</span> tag.</li>
+      <li>Score 0–100 = 30 pts sales growth + 45 pts core-profit growth + 25 pts margin change (vs a year ago and vs the last 4 quarters' average). −6 for heavy other income or one-offs, +3 if core profit grew in each of the last 4 quarters.</li>
+      <li><b style="color:#39FF88">Blockbuster</b> 80+ · <b style="color:#C8FF2E">Great</b> 65–79 · <b style="color:#FFE23D">Good</b> 47–64 · <b style="color:#FF9A2E">Bad</b> 34–46 · <b style="color:#FF3D5E">Terrible</b> under 34. Cut-offs were set so roughly the top 12% are Blockbusters.</li>
+      <li>Guard rails: Blockbuster needs a growing top line; sales and core profit both growing on steady margins is at least Good; Terrible needs real damage (core profit down 20%+ blended, sales down 10%+, or a loss); profit → loss or a widening loss is always Terrible, a narrowing loss is Bad.</li>
+      <li>Tags: <span class="tg">Margin-led</span> profit up on wider margins while sales were flat or down · <span class="tg">Base effect</span> · <span class="tg">Tax / other-income driven</span> PAT moved far more than core profit · <span class="tg">Recovery</span> big jump but still below two years ago · <span class="tg">Consistent</span> core profit up YoY 4 quarters running · <span class="tg">Short history</span> under 2 years of results in the data, so 12-month and two-year views are partial.</li>
+      <li>Not graded: no year-ago quarter to compare.</li></ul></details></div>
+  <div class="kpis" id="kpi"><div class="skel" style="grid-column:1/-1;height:84px"></div></div>
+  <div class="box">
+    <h3 id="scrT">Loading results…</h3>
+    <div class="sub" id="scrS"></div>
+    <div id="tbl"><div class="skel"></div></div>
+    <details class="how"><summary>How to read this</summary><ul>
+      <li><b>Sales / PAT YoY</b>: this quarter vs the same quarter last year (e.g. Q2FY27 vs Q2FY26). PAT is profit attributable to shareholders.</li>
+      <li><b>Margin</b>: operating (EBITDA) margin for most companies; net margin for banks, NBFCs and insurers. <b>Δ pp</b> = change in percentage points vs a year ago.</li>
+      <li><b>Result score</b> (0–100): 35 pts sales growth (capped at 100%), 40 pts profit growth (capped at 150%), 25 pts margin change (−5 to +5 pp). One-offs lose 15 pts. A quick sort key, not a rating.</li>
+      <li><b>Flags</b>: <span class="fl oi">OI</span> other income over 40% of pre-tax profit · <span class="fl ex">One-off</span> exceptional item over 25% of pre-tax profit · <span class="fl tr">Turnaround</span> loss a year ago, profit now · <span class="fl tb">Tiny base</span> under ₹1 Cr profit a year ago, so % growth looks huge.</li>
+      <li><b>Result day</b>: the stock's move on the first session after the filing, minus the Nifty 500's move. <b>Since</b>: price change from the day before the result to the latest close.</li>
+      <li>Tap any row for the company's result card.</li></ul></details>
+  </div>
+</section>
+
+<section data-panel="sec" hidden>
+  <div class="box">
+    <h3 id="secT">…</h3>
+    <div class="sub">Share of each sector's reporting companies that pass your current filters · tap a bar to filter the screener to that sector</div>
+    <div id="secBars"></div>
+    <details class="how"><summary>How to read this</summary><ul>
+      <li>Hit rate = companies passing the filters above ÷ companies in that sector that reported the quarter. Sector and sub-sector filters are ignored here so every sector can be compared.</li>
+      <li>Medians use every reporting company in the sector (not only the hits), so they show how the whole sector's quarter went.</li></ul></details>
+  </div>
+  <div class="box"><h3>Sector scorecard</h3><div class="sub">Median growth across all reporting companies · hits = companies passing your filters</div><div id="secTbl"></div></div>
+</section>
+
+<section data-panel="two" hidden>
+  <div class="box">
+    <h3 id="twoT">…</h3>
+    <div class="sub">Companies that pass your filters in <b>both</b> Q1FY27 and Q2FY27, so the strong result is a run, not a one-off quarter</div>
+    <div id="twoTbl"></div>
+  </div>
+</section>
+
+<footer class="ft"><span><b>Pratham Gupta · Finance enthusiast &amp; creator</b> &nbsp;|&nbsp; For educational purposes only · Not investment advice</span>
+<span id="src">Source: quarterly results filed by companies on NSE (XBRL) · NSE end-of-day prices · NSE index constituent lists</span></footer>
+</main>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+
+<script src="../assets/universe.js?v=202612051916"></script>
+<script src="../assets/badges.js?v=202612051916"></script>
+<script src="../assets/kit.js?v=202612051916"></script>
+<script src="data.js?v=202612051916"></script>
+<script>
+(function () {
+"use strict";
+const $ = s => document.querySelector(s);
+const D = window.RS;
+if (!D) { $("#asof").textContent = "Data unavailable right now. Please try again later."; return; }
+const HAS_PK = !!window.PK;
+const hap = k => { try { HAS_PK && PK.haptic && PK.haptic(k || "select"); } catch (e) {} };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = (v, d = 1) => v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : "") + v.toFixed(d) + "%";
+const pp = v => v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : "") + v.toFixed(1) + " pp";
+const cr = v => v == null ? "–" : "₹" + (Math.abs(v) >= 100 ? Math.round(v).toLocaleString("en-IN") : v.toLocaleString("en-IN", { maximumFractionDigits: 1 })) + " Cr";
+const cls = v => v == null ? "" : v >= 0 ? "up" : "dn";
+const capOK = k => { try { return !(HAS_PK && PK.capOK) || PK.capOK(k) !== false; } catch (e) { return true; } };
+const capDefault = () => { try { return !HAS_PK || !PK.capIsDefault || PK.capIsDefault(); } catch (e) { return true; } };
+const badges = k => { try { const h = HAS_PK && PK.badges ? PK.badges(k, { max: 3 }) : ""; return h || ""; } catch (e) { return ""; } };
+const median = a => { const b = a.filter(v => v != null && isFinite(v)).sort((x, y) => x - y); if (!b.length) return null; const m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+const prettyDate = s => { const d = new Date(s + "T00:00:00"); return d.getDate() + " " + d.toLocaleString("en-GB", { month: "short" }) + " " + d.getFullYear(); };
+const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem("rs_" + k)); localStorage.setItem("rs_" + k, JSON.stringify(v)); } catch (e) { return null; } };
+
+// field positions in each quarter array (see build.py)
+const F = { sales: 0, pat: 1, mg: 2, sy: 3, py: 4, dm: 5, sq: 6, pq: 7, dmq: 8, opm: 9, fl: 10, d0: 11, x0: 12, x20: 13, since: 14, lys: 15, lyp: 16, lym: 17, ebitda: 18, eps: 19, gr: 20, cy: 21, sT: 22, cT: 23, s2: 24, c2: 25, dmA: 26, tags: 27, cE: 28, gsc: 29, tN: 30, tL: 31, cN: 32, cL: 33, gap: 34, x5: 35, tov: 36, sb: 37, rv: 38, sB: 39, cB: 40 };
+const QS = D.qs;
+const ROWS = D.rows;
+
+// ---------- state
+const DEF = { q: 0, sec: [], sub: [], idx: "", s: "15", p: "20", m: "2", z: "", qq: "", g: [], stg: "", rx: "", tag: "" };   // default = Triple play
+const st = Object.assign({}, JSON.parse(JSON.stringify(DEF)), LS("state") || {});
+const GN = D.grades || ["Blockbuster", "Great", "Good", "Bad", "Terrible"];
+const grHtml = g => g == null ? '<span class="gr gn" title="No year-ago quarter to compare">Not graded</span>' : `<span class="gr g${g}">${GN[g]}</span>`;
+const SN = { 1: "Stage 1", 2: "Stage 2", 3: "Stage 3", 4: "Stage 4" }, STIP = { 1: "Basing", 2: "Advancing", 3: "Topping", 4: "Declining" };
+const stgHtml = (v, wk) => v ? `<span class="stg s${v}" title="${STIP[v]}${wk ? " · " + wk + " weeks in this stage" : ""} (weekly Weinstein stage, from Stage 2 Scanner)">${SN[v]}</span>` : '<span class="note">–</span>';
+const save = () => LS("state", st);
+const PRESETS = [
+  { k: "bb", l: "Blockbusters", d: "Grade = Blockbuster (no growth tiers)", v: {}, g: [0] },
+  { k: "bbr", l: "Blockbuster & rewarded", d: "Blockbuster grade · market rewarded it", v: {}, g: [0], rx: "0" },
+  { k: "gp", l: "Strong but punished", d: "Blockbuster/Great · market punished it", v: {}, g: [0, 1], rx: "2" },
+  { k: "triple", l: "Triple play", d: "Sales 15%+ · PAT 20%+ · margin +2 pp", v: { s: "15", p: "20", m: "2" } },
+  { k: "explosive", l: "Explosive", d: "Sales 25%+ · PAT 50%+ · margin +3 pp", v: { s: "25", p: "50", m: "3" } },
+  { k: "hyper", l: "Hyper growth", d: "Sales 50%+ · PAT 100%+", v: { s: "50", p: "100", m: "" } },
+  { k: "quality", l: "Clean compounders", d: "Sales 15%+ · PAT 20%+ · no one-offs · ₹100 Cr+ sales", v: { s: "15", p: "20", m: "0", z: "100", qq: "clean" } },
+  { k: "margin", l: "Margin expanders", d: "Sales 10%+ positive · margin +3 pp", v: { s: "0", p: "0", m: "3" } },
+  { k: "turn", l: "Turnarounds", d: "Loss a year ago → profit now · sales growing", v: { s: "0", p: "tr", m: "" } },
+];
+const PKEYS = ["s", "p", "m", "z", "qq"];
+
+// ---------- filter logic
+function qv(r, qi) { return r.q[qi]; }
+function passMetrics(q) {
+  if (!q) return false;
+  if (st.s !== "" && !(q[F.sy] != null && q[F.sy] >= +st.s)) return false;
+  if (st.p === "tr") { if (!(q[F.fl] & 4)) return false; }
+  else if (st.p !== "" && !(q[F.py] != null && q[F.py] >= +st.p && q[F.pat] > 0)) return false;
+  if (st.m !== "" && !(q[F.dm] != null && (st.m === "0" ? q[F.dm] > 0 : q[F.dm] >= +st.m))) return false;
+  if (st.z !== "" && !(q[F.sales] != null && q[F.sales] >= +st.z)) return false;
+  if (st.qq === "clean" && (q[F.fl] & (1 | 2 | 8))) return false;
+  if (st.qq === "noone" && (q[F.fl] & (1 | 2))) return false;
+  if (st.g.length && !st.g.includes(q[F.gr] == null ? -1 : q[F.gr])) return false;
+  if (st.rx !== "" && q[F.rv] !== +st.rx) return false;
+  if (st.tag !== "" && !(q[F.tags] & (1 << +st.tag))) return false;
+  return true;
+}
+function passUniverse(r, ignoreSector) {
+  if (!capOK(r.s)) return false;
+  if (st.idx !== "" && !r.i.includes(+st.idx)) return false;
+  if (st.stg !== "" && !(st.stg === "12" ? (r.st === 1 || r.st === 2) : r.st === +st.stg)) return false;
+  if (!ignoreSector) {
+    if (st.sec.length && !st.sec.includes(r.p)) return false;
+    if (st.sub.length && !st.sub.includes(r.b)) return false;
+  }
+  return true;
+}
+function score(q) { return q ? q[F.gsc] : null; }
+const scHtml = v => v == null ? '<span class="note">–</span>' : `<span class="sc ${v >= 80 ? "a" : v >= 65 ? "b" : v >= 47 ? "c" : "d"}">${v}</span>`;
+const TG = D.tags || [];
+const tagHtml = t => TG.map((n, i) => (t & (1 << i)) && i !== 6 && i !== 7 ? `<span class="tg">${n}</span>` : "").join("");
+const RXN = ["Rewarded", "Ignored", "Punished"];
+const rxHtml = (v, x0) => v == null ? '<span class="note">–</span>' : `<span class="rx r${v}" title="First session after the result vs Nifty 500: ${pct(x0)}">${RXN[v]}</span>`;
+function whyLine(q, nm) {
+  if (!q) return "";
+  const core = q[F.cE] ? "Core profit (EBITDA)" : "Core profit (pre-tax)";
+  const p = [];
+  p.push(`${core} ${q[F.cy] == null ? ((q[F.fl] & 4) ? "turned positive" : "–") : pct(q[F.cy])} YoY` + (q[F.cT] != null ? `, ${pct(q[F.cT])} over 12 months` : ""));
+  p.push(`sales ${pct(q[F.sy])} YoY` + (q[F.sT] != null ? `, ${pct(q[F.sT])} over 12 months` : ""));
+  if (q[F.dm] != null) p.push(`margin ${pp(q[F.dm])} YoY`);
+  let w = p.join(" · ");
+  const t = q[F.tags];
+  if ((t & 4) && q[F.py] != null) w += ` · reported PAT ${pct(q[F.py])} is flattered/hurt by tax or other income` + (q[F.tL] != null && q[F.tN] != null ? ` (tax rate ${q[F.tL]}% a year ago vs ${q[F.tN]}% now)` : "");
+  if (t & 2) w += " · last year's quarter was abnormal, so the 12-month and two-year views carry more weight";
+  if (t & 1) w += " · margin-led: profit grew while sales did not";
+  if (t & 8) w += " · still below two years ago";
+  return w;
+}
+function flagHtml(f) {
+  const o = [];
+  if (f & 4) o.push('<span class="fl tr" title="Loss in the same quarter last year, profit now">Turnaround</span>');
+  if (f & 8) o.push('<span class="fl tb" title="Under ₹1 Cr profit a year ago: % growth looks huge">Tiny base</span>');
+  if (f & 1) o.push('<span class="fl oi" title="Other income is over 40% of pre-tax profit">OI</span>');
+  if (f & 2) o.push('<span class="fl ex" title="Exceptional item over 25% of pre-tax profit">One-off</span>');
+  return o.join("");
+}
+function rowObj(r, qi) {
+  const q = qv(r, qi);
+  return { s: r.s, n: r.n, p: r.p, b: r.b, mc: r.mc, sales: q[F.sales], sy: q[F.sy], sq: q[F.sq], pat: q[F.pat], py: q[F.py], pq: q[F.pq],
+    mg: q[F.mg], dm: q[F.dm], fl: q[F.fl], x0: q[F.x0], since: q[F.since], d0: q[F.d0], sc: score(q), opm: q[F.opm], gr: q[F.gr], st: r.st, wk: r.wk, cy: q[F.cy], cT: q[F.cT], sT: q[F.sT], tags: q[F.tags], rv: q[F.rv], cE: q[F.cE], tov: q[F.tov], why: whyLine(q), _r: r };
+}
+
+// ---------- controls
+const fq = $("#fq");
+fq.innerHTML = QS.map((q, i) => `<option value="${i}">${q.q} (vs ${q.ly})</option>`).join("");
+const idxSel = $("#fidx");
+const groups = {};
+D.idx.forEach((x, i) => (groups[x.g] = groups[x.g] || []).push([i, x.n]));
+idxSel.innerHTML = '<option value="">All NSE-listed</option>' + Object.entries(groups).map(([g, a]) => `<optgroup label="${esc(g)}">${a.map(([i, n]) => `<option value="${i}">${esc(n)}</option>`).join("")}</optgroup>`).join("");
+const SECS = [...new Set(ROWS.map(r => r.p))].sort();
+function mselRender(el, list, sel, counts, onChange, allTxt, noun, grouped) {
+  const set = new Set(sel), wasOpen = el.querySelector("details")?.open, q0 = el.querySelector("input[type=search]")?.value || "";
+  const sum = !set.size ? allTxt : set.size === 1 ? [...set][0] : set.size + " " + noun;
+  let body = "";
+  const item = s => `<label><input type="checkbox" value="${esc(s)}" ${set.has(s) ? "checked" : ""}><span>${esc(s)}</span>${counts && counts[s] != null ? `<em>${counts[s]}</em>` : ""}</label>`;
+  if (grouped) for (const [g, a] of grouped) body += `<div class="gh">${esc(g)}</div>` + a.map(item).join("");
+  else body = list.map(item).join("");
+  el.innerHTML = `<details${wasOpen ? " open" : ""}><summary title="${esc([...set].join(", ") || allTxt)}">${esc(sum)}</summary><div class="mpanel">
+    <div class="mtop"><input type="search" placeholder="Search ${noun}" value="${esc(q0)}" aria-label="Search ${noun}"><button type="button" data-clr>Clear</button></div>
+    <div class="mlist">${body}</div></div></details>`;
+  const inp = el.querySelector("input[type=search]"), filt = () => { const q = inp.value.toLowerCase(); el.querySelectorAll(".mlist label").forEach(l => l.style.display = l.textContent.toLowerCase().includes(q) ? "" : "none"); };
+  filt(); inp.oninput = filt;
+  el.querySelectorAll(".mlist input").forEach(c => c.onchange = () => { hap(); onChange([...el.querySelectorAll(".mlist input:checked")].map(x => x.value)); });
+  el.querySelector("[data-clr]").onclick = () => { hap(); onChange([]); };
+}
+document.addEventListener("click", e => document.querySelectorAll(".msel details[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+
+function drawSectorPickers() {
+  const base = ROWS.filter(r => r.q[st.q] && passUniverse(r, true));
+  const cs = {}, cb = {};
+  base.forEach(r => { cs[r.p] = (cs[r.p] || 0) + 1; });
+  base.filter(r => !st.sec.length || st.sec.includes(r.p)).forEach(r => { cb[r.b] = (cb[r.b] || 0) + 1; });
+  mselRender($("#fsec"), SECS, st.sec, cs, v => { st.sec = v; st.sub = st.sub.filter(b => ROWS.some(r => r.b === b && (!v.length || v.includes(r.p)))); render(); }, "All sectors", "sectors");
+  const subsBy = {};
+  ROWS.forEach(r => { if (!st.sec.length || st.sec.includes(r.p)) (subsBy[r.p] = subsBy[r.p] || new Set()).add(r.b); });
+  const grouped = Object.keys(subsBy).sort().map(p => [p, [...subsBy[p]].sort()]);
+  mselRender($("#fsub"), null, st.sub, cb, v => { st.sub = v; render(); }, "All sub-sectors", "sub-sectors", grouped);
+}
+function syncControls() {
+  fq.value = st.q; idxSel.value = st.idx;
+  $("#fstg").value = st.stg; $("#frx").value = st.rx; $("#ftag").value = st.tag;
+  $("#fs").value = st.s; $("#fp").value = st.p; $("#fm").value = st.m; $("#fz").value = st.z; $("#fqq").value = st.qq;
+  const on = PRESETS.find(P => PKEYS.every(k => (P.v[k] || "") === (st[k] || "")) && JSON.stringify(P.g || []) === JSON.stringify(st.g) && (P.rx || "") === st.rx);
+  $("#presets").innerHTML = PRESETS.map(P => `<button type="button" class="chip${on === P ? " on" : ""}" data-p="${P.k}">${P.l}<small>${P.d}</small></button>`).join("");
+}
+fq.onchange = () => { st.q = +fq.value; hap(); render(); };
+idxSel.onchange = () => { st.idx = idxSel.value; hap(); render(); };
+// market-cap dropdown: drives the site-wide filter (same as the header pill)
+const fcap = $("#fcap");
+const CPS = (HAS_PK && PK.CAP_PRESETS) || [];
+const capLbl = P => P.label + (P.sub ? " (" + P.sub + ")" : "");
+function syncCap() {
+  if (!CPS.length) { fcap.closest(".fld").remove(); return; }
+  const c = PK.cap || {};
+  const i = CPS.findIndex(P => (P.v.min ?? null) === (c.min ?? null) && (P.v.max ?? null) === (c.max ?? null) && (P.v.cat ?? null) === (c.cat ?? null));
+  fcap.innerHTML = CPS.map((P, k) => `<option value="${k}">${esc(capLbl(P))}</option>`).join("") + (i < 0 ? `<option value="c">Custom: ${esc(PK.capSummary())}</option>` : "");
+  fcap.value = i < 0 ? "c" : String(i);
+}
+fcap.onchange = () => { if (fcap.value === "c") return; hap(); PK.capSet(Object.assign({}, CPS[+fcap.value].v)); };
+document.addEventListener("pk:cap", syncCap);
+syncCap();
+$("#fstg").onchange = e => { st.stg = e.target.value; hap(); render(); };
+$("#ftag").innerHTML += TG.map((n, i) => i === 6 || i === 7 ? "" : `<option value="${i}">${n}</option>`).join("");
+$("#frx").onchange = e => { st.rx = e.target.value; hap(); render(); };
+$("#ftag").onchange = e => { st.tag = e.target.value; hap(); render(); };
+function pickGrades(g) { st.g = g; if (g.length) { st.s = ""; st.p = ""; st.m = ""; } render(); }
+[["#fs", "s"], ["#fp", "p"], ["#fm", "m"], ["#fz", "z"], ["#fqq", "qq"]].forEach(([id, k]) => $(id).onchange = e => { st[k] = e.target.value; hap(); render(); });
+$("#presets").onclick = e => {
+  const b = e.target.closest("[data-p]"); if (!b) return;
+  const P = PRESETS.find(x => x.k === b.dataset.p);
+  const isOn = b.classList.contains("on");
+  PKEYS.forEach(k => st[k] = isOn ? "" : (P.v[k] || "")); st.g = isOn ? [] : (P.g || []); st.rx = isOn ? "" : (P.rx || "");
+  hap(); render();
+};
+$("#freset").onclick = () => { Object.assign(st, JSON.parse(JSON.stringify(DEF))); try { HAS_PK && PK.capSet && !PK.capIsDefault() && PK.capSet(null); } catch (e) {} hap("success"); render(); };
+
+// ---------- tables
+let T1 = null, T2 = null, T3 = null;
+const COLS = [
+  { key: "n", label: "Company", align: "l", fmt: (v, r) => `<span class="nm">${esc(v)}<span class="sym">${esc(r.s)}</span></span> ${badges(r.s)}<span class="sub">${esc(r.b)}</span>`, csvVal: r => r.n },
+  { key: "gr", label: "Grade", align: "l", fmt: (v, r) => `<span title="${esc(r.why)}">${grHtml(v)}</span>${tagHtml(r.tags) ? `<span class="sub">${tagHtml(r.tags)}</span>` : ""}`, sortVal: r => r.gr == null ? null : 5 - r.gr, csvVal: r => r.gr == null ? "" : GN[r.gr], title: "Result grade (see How grades work)" },
+  { key: "p", label: "Sector", align: "l", fmt: v => `<span class="note">${esc(v)}</span>` },
+  { key: "mc", label: "Mcap", num: true, fmt: v => cr(v), title: "Market cap, latest close" },
+  { key: "st", label: "Stage", align: "c", fmt: (v, r) => stgHtml(v, r.wk), csvVal: r => r.st ? "Stage " + r.st : "", title: "Weekly Weinstein stage (the only technical column)" },
+  { key: "sc", label: "Score", num: true, fmt: v => scHtml(v), title: "Result score 0–100 (see How to read this)" },
+  { key: "sales", label: "Sales", num: true, fmt: v => cr(v) },
+  { key: "sy", label: "Sales YoY", num: true, fmt: v => pct(v), cls: v => cls(v) },
+  { key: "pat", label: "PAT", num: true, fmt: v => cr(v), cls: v => v != null && v < 0 ? "dn" : "" },
+  { key: "py", label: "PAT YoY", num: true, fmt: (v, r) => (r.fl & 4) ? '<span class="up">Turnaround</span>' : pct(v), cls: v => cls(v), sortVal: r => (r.fl & 4) ? 1e6 : r.py },
+  { key: "mg", label: "Margin", num: true, fmt: (v, r) => v == null ? "–" : v.toFixed(1) + "%" + `<span class="sub">${r.opm ? "EBITDA" : "Net"}</span>` },
+  { key: "dm", label: "Margin Δ", num: true, fmt: v => pp(v), cls: v => cls(v), title: "Change vs the same quarter last year, percentage points" },
+  { key: "cy", label: "Core profit YoY", num: true, fmt: (v, r) => pct(v) + `<span class="sub">${r.cE ? "EBITDA" : "pre-tax"}</span>`, cls: v => cls(v), title: "EBITDA (or pre-tax profit for lenders) vs a year ago: what the grade uses" },
+  { key: "cT", label: "12-month growth", num: true, fmt: (v, r) => `${pct(r.sT)}<span class="sub">core ${pct(v)}</span>`, cls: (v, r) => cls(v), sortVal: r => r.cT, csvVal: r => r.cT, title: "Last 4 quarters vs the 4 before: sales (top) and core profit" },
+  { key: "x0", label: "Reaction", num: true, fmt: (v, r) => rxHtml(r.rv, v) + `<span class="sub">${pct(v)} day 1${r.tov ? " · " + r.tov + "× volume" : ""}</span>`, cls: () => "", title: "First session after the result vs Nifty 500, and traded value vs the stock's usual day" },
+  { key: "since", label: "Since", num: true, fmt: v => pct(v), cls: v => cls(v), title: "Price change from the day before the result to the latest close" },
+  { key: "why", label: "Why", align: "l", fmt: v => `<span class="note" style="display:inline-block;min-width:260px;white-space:normal">${esc(v)}</span>`, sortable: false },
+  { key: "fl", label: "Flags", align: "l", fmt: v => flagHtml(v) || '<span class="fl ok">Clean</span>', sortVal: r => r.fl, csvVal: r => [(r.fl & 4) && "Turnaround", (r.fl & 8) && "Tiny base", (r.fl & 1) && "OI", (r.fl & 2) && "One-off"].filter(Boolean).join(" ") },
+];
+function mkTable(el, rows, name, sortKey, extraCols) {
+  const cols = extraCols ? [COLS[0], COLS[2], COLS[3], COLS[4], COLS[5]].concat(extraCols, COLS.slice(14)) : COLS;
+  if (!HAS_PK || !PK.table) { el.innerHTML = '<div class="note">Table could not load.</div>'; return null; }
+  return PK.table(el, { columns: cols, rows, sortKey, sortDir: "desc", search: true, pageSize: 100, csvName: name, tvExport: true, symbolKey: "s",
+    rowClick: r => openCard(r._r), countLabel: "companies", placeholder: "Search company, symbol or sector", empty: "No company passes these filters. Loosen a tier or clear the sector." });
+}
+
+// ---------- KPIs + verdict
+function kpi(list, all, qi) {
+  const n = list.length, rep = all.length, Q = QS[qi];
+  const ms = median(list.map(x => x.sy)), mp = median(list.map(x => x.py)), mx = median(list.map(x => x.x0));
+  const bySec = {};
+  list.forEach(x => bySec[x.p] = (bySec[x.p] || 0) + 1);
+  const top = Object.entries(bySec).sort((a, b) => b[1] - a[1])[0];
+  $("#kpi").innerHTML = [
+    ["Companies passing", n.toLocaleString("en-IN"), `of ${rep.toLocaleString("en-IN")} that reported ${Q.q}`],
+    ["Hit rate", rep ? (100 * n / rep).toFixed(1) + "%" : "–", "share of reporting companies"],
+    ["Median sales growth", pct(ms), "of the companies passing"],
+    ["Median PAT growth", pct(mp), "of the companies passing (turnarounds excluded)"],
+    ["Most hits", top ? esc(top[0]) : "–", top ? `${top[1]} companies · result-day move ${pct(mx)} vs Nifty 500 (median)` : ""],
+  ].map(([l, v, s]) => `<div class="pk"><div class="l">${l}</div><div class="v" style="${l === "Most hits" ? "font-size:18px;white-space:normal" : ""}">${v}</div><div class="s" title="${esc(s)}">${s}</div></div>`).join("");
+}
+function filterTxt() {
+  const t = [];
+  if (st.s !== "") t.push(st.s === "0" ? "sales growing" : `sales ${st.s}%+`);
+  if (st.p === "tr") t.push("loss → profit"); else if (st.p !== "") t.push(st.p === "0" ? "profit growing" : `PAT ${st.p}%+`);
+  if (st.m !== "") t.push(st.m === "0" ? "margins up" : `margin +${st.m} pp`);
+  if (st.z !== "") t.push(`sales ₹${(+st.z).toLocaleString("en-IN")} Cr+`);
+  if (st.qq) t.push(st.qq === "clean" ? "no one-offs or tiny bases" : "no one-offs");
+  if (st.g.length) t.push(st.g.map(g => g < 0 ? "not graded" : GN[g]).join(" / ") + " grade");
+  if (st.rx !== "") t.push("market " + RXN[+st.rx].toLowerCase() + " it");
+  if (st.tag !== "") t.push(TG[+st.tag] + " tag");
+  return t.length ? t.join(" · ") : "any result";
+}
+function scopeTxt() {
+  const t = [];
+  if (st.idx !== "") t.push(D.idx[+st.idx].n);
+  if (st.stg !== "") t.push(st.stg === "12" ? "Stage 1 or 2" : "Stage " + st.stg);
+  if (st.sec.length) t.push(st.sec.length === 1 ? st.sec[0] : st.sec.length + " sectors");
+  if (st.sub.length) t.push(st.sub.length === 1 ? st.sub[0] : st.sub.length + " sub-sectors");
+  if (!capDefault()) t.push("market cap: " + PK.capSummary());
+  return t.length ? t.join(" · ") : "all NSE-listed";
+}
+
+// ---------- grades
+function drawGrades(all, qi) {
+  const c = [0, 0, 0, 0, 0], tot = all.length; let ng = 0;
+  all.forEach(x => x.gr == null ? ng++ : c[x.gr]++);
+  const g = tot - ng;
+  $("#gT").textContent = g ? `${QS[qi].q}: ${c[0]} Blockbuster and ${c[1]} Great results out of ${g} graded (${(100 * (c[0] + c[1]) / g).toFixed(0)}%) · ${c[4]} Terrible` : "Result grades";
+  const el = $("#gdist");
+  el.className = "gdist" + (st.g.length ? " sel" : "");
+  el.innerHTML = c.map((n, i) => `<button type="button" class="g${i}${st.g.includes(i) ? " on" : ""}" data-g="${i}" style="flex-grow:${Math.max(n, g / 40)}" title="${GN[i]}: ${n} companies">${n ? GN[i] + " · " + n : ""}</button>`).join("");
+  $("#gkey").innerHTML = c.map((n, i) => `<span><b class="gr g${i}" style="min-width:0">${GN[i]}</b> ${n} (${g ? (100 * n / g).toFixed(0) : 0}%)</span>`).join("") + (ng ? `<span>Not graded ${ng}</span>` : "") + (st.g.length ? ` <button type="button" id="gclr" class="chip" style="min-height:32px;padding:3px 10px">Show all grades</button>` : "");
+  el.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { hap(); const i = +b.dataset.g; pickGrades(st.g.includes(i) ? st.g.filter(x => x !== i) : [...st.g, i]); });
+  const gc = $("#gclr"); if (gc) gc.onclick = () => { hap(); pickGrades([]); };
+  const cnt = {}; GN.forEach((n, i) => cnt[n] = c[i]); cnt["Not graded"] = ng;
+  mselRender($("#fgr"), GN.concat(["Not graded"]), st.g.map(i => i < 0 ? "Not graded" : GN[i]), cnt,
+    v => pickGrades(v.map(n => n === "Not graded" ? -1 : GN.indexOf(n))), "All grades", "grades");
+  $("#fgr .mlist").querySelectorAll("label").forEach((l, i) => { if (i < 5) l.querySelector("span").innerHTML = `<span class="gr g${i}" style="min-width:0">${GN[i]}</span>`; });
+}
+
+// ---------- sectors tab
+function drawSectors(qi) {
+  const base = ROWS.filter(r => r.q[qi] && passUniverse(r, true));
+  const by = {};
+  base.forEach(r => { const o = by[r.p] = by[r.p] || { n: 0, h: 0, sy: [], py: [], dm: [] }; const q = r.q[qi];
+    o.n++; if (passMetrics(q)) o.h++; if (q[F.gr] === 0 || q[F.gr] === 1) o.bg = (o.bg || 0) + 1; if (q[F.gr] === 4) o.tt = (o.tt || 0) + 1; o.sy.push(q[F.sy]); o.py.push(q[F.py]); o.dm.push(q[F.dm]); });
+  const arr = Object.entries(by).map(([p, o]) => ({ p, n: o.n, h: o.h, hr: o.n ? 100 * o.h / o.n : 0, bg: 100 * (o.bg || 0) / o.n, tt: 100 * (o.tt || 0) / o.n, sy: median(o.sy), py: median(o.py), dm: median(o.dm) })).filter(x => x.n >= 3);
+  arr.sort((a, b) => b.hr - a.hr);
+  const best = arr[0], worst = arr[arr.length - 1];
+  $("#secT").textContent = best ? `${best.p} had the highest hit rate in ${QS[qi].q}: ${best.h} of ${best.n} companies (${best.hr.toFixed(0)}%)` + (worst && worst !== best ? `; ${worst.p} the lowest (${worst.hr.toFixed(0)}%)` : "") : "No sector data";
+  const el = $("#secBars");
+  if (HAS_PK && PK.svgBars) {
+    el.innerHTML = "";
+    PK.svgBars(el, arr.map(x => ({ label: x.p, value: +x.hr.toFixed(1), tip: `<b>${esc(x.p)}</b><br>${x.h} of ${x.n} pass · median sales ${pct(x.sy)} · PAT ${pct(x.py)} · margin ${pp(x.dm)}` })),
+      { fmt: v => v.toFixed(0) + "%", labelW: 190, onClick: it => { st.sec = [it.label]; st.sub = []; tabs && tabs.set("scr"); render(); } });
+  }
+  const rows = arr.map(x => ({ s: x.p, p: x.p, n: x.n, h: x.h, hr: x.hr, bg: x.bg, tt: x.tt, sy: x.sy, py: x.py, dm: x.dm }));
+  const cols = [
+    { key: "p", label: "Sector", align: "l", fmt: v => `<b>${esc(v)}</b>` },
+    { key: "n", label: "Reported", num: true },
+    { key: "h", label: "Hits", num: true },
+    { key: "hr", label: "Hit rate", num: true, fmt: v => v.toFixed(1) + "%" },
+    { key: "bg", label: "Blockbuster + Great", num: true, fmt: v => `<span style="color:#39FF88;font-weight:700">${v.toFixed(0)}%</span>`, title: "Share of the sector's reporting companies graded Blockbuster or Great" },
+    { key: "tt", label: "Terrible", num: true, fmt: v => `<span style="color:#FF3D5E;font-weight:700">${v.toFixed(0)}%</span>` },
+    { key: "sy", label: "Median sales YoY", num: true, fmt: v => pct(v), cls: v => cls(v) },
+    { key: "py", label: "Median PAT YoY", num: true, fmt: v => pct(v), cls: v => cls(v) },
+    { key: "dm", label: "Median margin Δ", num: true, fmt: v => pp(v), cls: v => cls(v) },
+  ];
+  if (T2) T2.update(rows);
+  else if (HAS_PK && PK.table) T2 = PK.table($("#secTbl"), { columns: cols, rows, sortKey: "hr", sortDir: "desc", search: false, pageSize: 60, csvName: "result_stars_sectors", countLabel: "sectors",
+    rowClick: r => { st.sec = [r.p]; st.sub = []; tabs && tabs.set("scr"); render(); } });
+}
+
+// ---------- two in a row
+const TWO_COLS = [
+  { key: "g1", label: "Grade Q1", align: "c", fmt: v => grHtml(v), sortVal: r => r.g1 == null ? null : 5 - r.g1, csvVal: r => r.g1 == null ? "" : GN[r.g1] },
+  { key: "gr", label: "Grade Q2", align: "c", fmt: v => grHtml(v), sortVal: r => r.gr == null ? null : 5 - r.gr, csvVal: r => r.gr == null ? "" : GN[r.gr] },
+  { key: "sy1", label: "Sales YoY Q1", num: true, fmt: v => pct(v), cls: v => cls(v) },
+  { key: "sy", label: "Sales YoY Q2", num: true, fmt: v => pct(v), cls: v => cls(v) },
+  { key: "py1", label: "PAT YoY Q1", num: true, fmt: v => pct(v), cls: v => cls(v) },
+  { key: "py", label: "PAT YoY Q2", num: true, fmt: (v, r) => (r.fl & 4) ? '<span class="up">Turnaround</span>' : pct(v), cls: v => cls(v) },
+  { key: "dm1", label: "Margin Δ Q1", num: true, fmt: v => pp(v), cls: v => cls(v) },
+  { key: "dm", label: "Margin Δ Q2", num: true, fmt: v => pp(v), cls: v => cls(v) },
+];
+function drawTwo() {
+  const i2 = QS.findIndex(q => q.q === "Q2FY27"), i1 = QS.findIndex(q => q.q === "Q1FY27");
+  const list = ROWS.filter(r => passUniverse(r) && passMetrics(r.q[i2]) && passMetrics(r.q[i1])).map(r => {
+    const o = rowObj(r, i2), q1 = r.q[i1]; o.sy1 = q1[F.sy]; o.py1 = q1[F.py]; o.dm1 = q1[F.dm]; o.g1 = q1[F.gr]; o.sc = score(r.q[i2]) == null || score(q1) == null ? null : Math.round((score(r.q[i2]) + score(q1)) / 2); return o; });
+  $("#twoT").textContent = list.length ? `${list.length} companies passed ${filterTxt()} in both Q1FY27 and Q2FY27 (${scopeTxt()})` : `No company passed ${filterTxt()} in both quarters — loosen a tier`;
+  if (T3) T3.update(list); else T3 = mkTable($("#twoTbl"), list, "result_stars_two_in_a_row", "sc", TWO_COLS);
+}
+
+// ---------- render
+let tabs = null;
+function render() {
+  save(); syncControls(); drawSectorPickers();
+  const qi = st.q, Q = QS[qi];
+  const all = ROWS.filter(r => r.q[qi] && passUniverse(r)).map(r => rowObj(r, qi));
+  const list = all.filter(x => passMetrics(x._r.q[qi]));
+  kpi(list, all, qi);
+  drawGrades(all, qi);
+  $("#scrT").textContent = list.length
+    ? `${list.length.toLocaleString("en-IN")} companies posted ${filterTxt()} in ${Q.q} (${scopeTxt()})`
+    : `No company posted ${filterTxt()} in ${Q.q} — loosen a tier`;
+  const nores = ROWS.filter(r => !r.q[qi] && passUniverse(r)).length;
+  $("#scrS").textContent = `${Q.q} vs ${Q.ly} · ${all.length.toLocaleString("en-IN")} companies with results in this view` + (nores ? ` · ${nores.toLocaleString("en-IN")} without ${Q.q} results in the data yet (not filed yet, or no XBRL results on NSE)` : "");
+  if (T1) T1.update(list); else T1 = mkTable($("#tbl"), list, "result_stars_" + Q.q, "sc");
+  drawSectors(qi);
+  drawTwo();
+}
+
+// ---------- result card
+function openCard(r) {
+  const i2 = QS.findIndex(q => q.q === "Q2FY27"), i1 = QS.findIndex(q => q.q === "Q1FY27");
+  const col = (qi) => r.q[qi];
+  const line = (lab, f, fmt, lyf) => `<tr><td>${lab}</td>${[i1, i2].map(qi => { const q = col(qi); return q ? `<td>${lyf != null && q[lyf] != null ? `<span class="note">${fmt(q[lyf])} → </span>` : ""}${fmt(q[f])}</td>` : "<td>–</td>"; }).join("")}</tr>`;
+  const gl = (lab, f, fmt) => `<tr><td>${lab}</td>${[i1, i2].map(qi => { const q = col(qi); return q ? `<td class="${cls(q[f])}">${(f === F.py && (q[F.fl] & 4)) ? "Turnaround" : fmt(q[f])}</td>` : "<td>–</td>"; }).join("")}</tr>`;
+  const q = col(st.q) || col(i2) || col(i1);
+  const mgName = q && q[F.opm] ? "EBITDA margin" : "Net margin";
+  $("#mbox").innerHTML = `<div class="mhead"><div><h2>${esc(r.n)} <span class="note">${esc(r.s)}</span></h2>
+    <div class="note">${esc(r.p)} · ${esc(r.b)} · ${r.mc ? "Mcap " + cr(r.mc) : ""} · ${r.st ? stgHtml(r.st, r.wk) + " · " : ""}${r.bs === "C" ? "Consolidated" : r.bs === "S" ? "Standalone" : ""} results</div>${badges(r.s)}</div>
+    <button class="x" type="button" aria-label="Close" data-x>✕</button></div>
+    <div class="stats">
+      <div><div class="k">Grade (${QS[st.q].q}) · score</div><div class="v">${grHtml(q && q[F.gr])} ${scHtml(score(q))}</div></div>
+      <div><div class="k">Market reaction</div><div class="v">${q ? rxHtml(q[F.rv], q[F.x0]) : "–"}</div></div>
+      <div><div class="k">Core profit YoY</div><div class="v ${cls(q && q[F.cy])}">${pct(q && q[F.cy])}</div></div>
+      <div><div class="k">Since the result</div><div class="v ${cls(q && q[F.since])}">${pct(q && q[F.since])}</div></div>
+    </div>
+    <div class="why"><b>Why ${q && q[F.gr] != null ? GN[q[F.gr]] : "this grade"}:</b> ${esc(whyLine(q))}${q && tagHtml(q[F.tags]) ? "<br>" + tagHtml(q[F.tags]) : ""}</div>
+    <table class="cmp"><thead><tr><th>Growth (${QS[st.q].q})</th><th>YoY</th><th>Last 12 months</th><th>2-year, per year</th></tr></thead><tbody>
+      <tr><td>Sales</td><td class="${cls(q && q[F.sy])}">${pct(q && q[F.sy])}</td><td class="${cls(q && q[F.sT])}">${pct(q && q[F.sT])}</td><td class="${cls(q && q[F.s2])}">${pct(q && q[F.s2])}</td></tr>
+      <tr><td>Core profit (${q && q[F.cE] ? "EBITDA" : "pre-tax"})</td><td class="${cls(q && q[F.cy])}">${pct(q && q[F.cy])}</td><td class="${cls(q && q[F.cT])}">${pct(q && q[F.cT])}</td><td class="${cls(q && q[F.c2])}">${pct(q && q[F.c2])}</td></tr>
+      <tr><td>Reported PAT</td><td class="${cls(q && q[F.py])}">${pct(q && q[F.py])}</td><td colspan="2" class="note">tax rate ${q && q[F.tL] != null ? q[F.tL] + "%" : "–"} a year ago → ${q && q[F.tN] != null ? q[F.tN] + "%" : "–"} now</td></tr>
+      <tr><td>Margin</td><td class="${cls(q && q[F.dm])}">${pp(q && q[F.dm])}</td><td colspan="2" class="${cls(q && q[F.dmA])}">${pp(q && q[F.dmA])} vs last 4 quarters' average</td></tr>
+    </tbody></table>
+    <table class="cmp"><thead><tr><th>Market reaction</th><th>Gap at open</th><th>Day 1</th><th>5 days</th><th>20 days</th><th>Volume</th><th>Stage before → now</th></tr></thead><tbody>
+      <tr><td class="note">vs Nifty 500</td><td class="${cls(q && q[F.gap])}">${pct(q && q[F.gap])}</td><td class="${cls(q && q[F.x0])}">${pct(q && q[F.x0])}</td><td class="${cls(q && q[F.x5])}">${pct(q && q[F.x5])}</td><td class="${cls(q && q[F.x20])}">${pct(q && q[F.x20])}</td>
+      <td>${q && q[F.tov] ? q[F.tov] + "× usual" : "–"}</td><td>${q && q[F.sb] ? stgHtml(q[F.sb]) : "–"} → ${stgHtml(r.st, r.wk)}</td></tr></tbody></table>
+    <table class="cmp"><thead><tr><th></th><th>Q1FY27 <span class="note">(a year ago → now)</span></th><th>Q2FY27 <span class="note">(a year ago → now)</span></th></tr></thead><tbody>
+      ${line("Sales", F.sales, cr, F.lys)}${gl("Sales YoY", F.sy, pct)}${gl("Sales QoQ", F.sq, pct)}
+      ${line("PAT", F.pat, cr, F.lyp)}${gl("PAT YoY", F.py, pct)}${gl("PAT QoQ", F.pq, pct)}
+      ${line(mgName, F.mg, v => v == null ? "–" : v.toFixed(1) + "%", F.lym)}${gl("Margin Δ YoY", F.dm, pp)}
+      ${line("EPS (₹)", F.eps, v => v == null ? "–" : v.toFixed(2))}
+      <tr><td>Grade</td>${[i1, i2].map(qi => `<td>${col(qi) ? grHtml(col(qi)[F.gr]) : "–"}</td>`).join("")}</tr>
+      <tr><td>Flags</td>${[i1, i2].map(qi => `<td>${col(qi) ? (flagHtml(col(qi)[F.fl]) || '<span class="fl ok">Clean</span>') : "–"}</td>`).join("")}</tr>
+      <tr><td>Result date</td>${[i1, i2].map(qi => `<td class="note">${col(qi) && col(qi)[F.d0] ? prettyDate(col(qi)[F.d0]) : "–"}</td>`).join("")}</tr>
+    </tbody></table>
+    <div class="links"><a href="../stock/#${encodeURIComponent(r.s)}">Stock 360 →</a><a href="../earnings/">Earnings Centre →</a><a href="https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(r.s)}" target="_blank" rel="noopener">NSE filings ↗</a></div>
+    <p class="note">From the company's quarterly results filed on NSE. Educational only, not investment advice.</p>`;
+  $("#modal").classList.add("open"); hap("tap");
+}
+$("#modal").onclick = e => { if (e.target.id === "modal" || e.target.closest("[data-x]")) $("#modal").classList.remove("open"); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#modal").classList.remove("open"); });
+
+// ---------- boot
+const q0 = QS[0];
+$("#asof").innerHTML = `Results: <b>${QS.map(q => q.q).join(" & ")}</b> · ${D.universe.toLocaleString("en-IN")} NSE-listed companies · ${q0.n.toLocaleString("en-IN")} have ${q0.q} results in · updated <b>${prettyDate(D.asof)}</b>`;
+if (HAS_PK) {
+  try { PK.press(document); } catch (e) {}
+  try { tabs = PK.tabs($("#tabs"), { storeKey: "rs_tab" }); } catch (e) {}
+  if (PK.capFilter) { try { PK.capFilter($("#pkcap"), { onChange: render }); } catch (e) {} }
+  document.addEventListener("pk:cap", render);
+}
+render();
+window.RSX = { st, render, openCard };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["CAPITALSFB"]={"s":"CAPITALSFB","n":"Capital Small Finance Bank Limited","so":45465185.0,"px":271.6,"a":[["360 ONE","2026-10",0,[["360 ONE Flexicap Fund","A","Flexi/Multi",572169,15.54,0.71,0,"S",572169],["360 ONE Balanced Hybrid Fund","A","Hybrid",121461,3.3,0.51,0,"S",121461]]]]};

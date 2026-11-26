@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["IKIO"]={"s":"IKIO","n":"IKIO Technologies Limited","so":77280701.0,"px":161.0,"a":[["HDFC","2026-09",1,[["HDFC Large & Mid Cap Fund","A","Large & Mid",724986,14.27,0.05,null,"",702877]]]]};

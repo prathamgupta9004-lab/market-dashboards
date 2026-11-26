@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ORISSAMINE"]={"s":"ORISSAMINE","n":"The Orissa Minerals Development Company Limited","so":6000000.0,"px":3160.0,"a":[["Quant","2026-10",0,[["quant Small Cap Fund","A","Small",107059,33.83,0.1,0,"S",107059],["quant Infrastructure Fund","A","Thematic",46676,14.75,0.5,-1574,"T",48250]]]]};

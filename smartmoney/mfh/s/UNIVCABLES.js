@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["UNIVCABLES"]={"s":"UNIVCABLES","n":"Universal Cables Limited","so":31989828.0,"px":1203.7,"a":[["ICICI Prudential","2026-10",1,[["ICICI Prudential Housing Opportunities Fund","A","Thematic",169206,20.37,0.79,null,"",0]]]]};

@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["BLAL"]={"s":"BLAL","n":"BEML Land Assets Limited","so":41644500.0,"px":160.2,"a":[["HDFC","2026-09",1,[["HDFC Dividend Yield Fund","A","Flexi/Multi",1810253,29.01,0.55,null,"",1817591],["HDFC Balanced Advantage Fund","A","Hybrid",1279675,20.51,0.02,null,"",1292720]]]]};

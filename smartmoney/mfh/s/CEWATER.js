@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["CEWATER"]={"s":"CEWATER","n":"Concord Enviro Systems Limited","so":20696233.0,"px":224.65,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",403805,9.07,0.03,0,"S",403805]]],["Kotak Mahindra","2026-10",0,[["Kotak Infrastructure and Economic Reform Fund","A","Thematic",900000,20.22,0.9,0,"S",900000]]]]};

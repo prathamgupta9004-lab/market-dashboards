@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["AMANTA"]={"s":"AMANTA","n":"Amanta Healthcare Limited","so":38829351.0,"px":163.55,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",1987784,32.51,0.09,0,"S",1987784]]]]};

@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["MCLOUD"]={"s":"MCLOUD","n":"Magellanic Cloud Limited","so":589067120.0,"px":24.45,"a":[["Mirae Asset","2026-10",0,[["Mirae Asset BSE Information Technology Index Fund","P","Passive",2743,0.01,0.05,452,"A",2291]]]]};

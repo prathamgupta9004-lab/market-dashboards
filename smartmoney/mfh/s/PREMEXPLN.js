@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["PREMEXPLN"]={"s":"PREMEXPLN","n":"Premier Explosives Limited","so":53761195.0,"px":557.35,"a":[["HDFC","2026-09",1,[["HDFC Defence Fund","A","Thematic",4653807,318.37,2.77,null,"",4658225],["HDFC Infrastructure Fund","A","Thematic",243443,16.65,0.74,null,"",242003]]]]};

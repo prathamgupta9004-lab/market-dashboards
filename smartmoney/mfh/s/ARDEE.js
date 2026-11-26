@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ARDEE"]={"s":"ARDEE","n":"Ardee Industries Limited","so":315200950.0,"px":42.9,"a":[["Quantum","2026-10",0,[["Quantum Diversified Equity All Cap Active FOF","P","Passive",10031,0.04,0.03,-785,"T",10816]]]]};

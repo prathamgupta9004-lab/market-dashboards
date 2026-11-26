@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["TRACXN"]={"s":"TRACXN","n":"Tracxn Technologies Limited","so":106955079.0,"px":28.95,"a":[["Kotak Mahindra","2026-10",0,[["Kotak Pioneer Fund","A","Thematic",1210833,3.5,0.08,0,"S",1210833]]]]};

@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ZOTA"]={"s":"ZOTA","n":"Zota Health Care LImited","so":34632587.0,"px":1328.8,"a":[["WhiteOak Capital","2026-10",0,[["WhiteOak Capital Special Opportunities Fund","A","Thematic",82113,10.91,0.54,-15608,"T",97721],["WhiteOak Capital Pharma and Healthcare Fund","A","Thematic",28827,3.83,0.4,0,"S",28827]]]]};

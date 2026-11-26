@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["STLNETWORK"]={"s":"STLNETWORK","n":"STL Networks Limited","so":488108515.0,"px":37.2,"a":[["HDFC","2026-09",1,[["HDFC Dividend Yield Fund","A","Flexi/Multi",5064305,24.79,0.47,null,"",4962176],["HDFC Large & Mid Cap Fund","A","Large & Mid",3498594,17.13,0.06,null,"",3228492]]]]};

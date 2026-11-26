@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["MARINE"]={"s":"MARINE","n":"Marine Electricals (India) Limited","so":139944410.0,"px":399.65,"a":[["SBI","2026-10",0,[["SBI Infrastructure Fund","A","Thematic",47266,1.89,0.04,0,"S",47266]]]]};

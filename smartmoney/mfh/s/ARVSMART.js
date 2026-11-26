@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ARVSMART"]={"s":"ARVSMART","n":"Arvind SmartSpaces Limited","so":45916979.0,"px":563.85,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",3176570,179.11,0.51,139891,"A",3036679]]]]};

@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["PRIMO"]={"s":"PRIMO","n":"Primo Chemicals Limited","so":242343220.0,"px":22.65,"a":[["Quant","2026-10",0,[["quant Small Cap Fund","A","Small",4556962,10.31,0.03,0,"S",4556962]]]]};

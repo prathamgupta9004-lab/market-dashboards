@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["RELTD"]={"s":"RELTD","n":"Ravindra Energy Limited","so":198549404.0,"px":134.5,"a":[["Quant","2026-10",0,[["quant Manufacturing Fund","A","Thematic",2864864,38.53,5.81,0,"S",2864864],["quant Small Cap Fund","A","Small",2708888,36.43,0.11,0,"S",2708888],["quant Infrastructure Fund","A","Thematic",329507,4.43,0.15,0,"S",329507]]]]};

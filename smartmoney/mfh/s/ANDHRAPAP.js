@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ANDHRAPAP"]={"s":"ANDHRAPAP","n":"ANDHRA PAPER LIMITED","so":198850195.0,"px":66.8,"a":[["SBI","2026-10",0,[["SBI Conservative Hybrid Fund","A","Hybrid",6400000,42.75,0.43,0,"S",6400000]]]]};

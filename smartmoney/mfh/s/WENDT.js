@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["WENDT"]={"s":"WENDT","n":"Wendt (India) Limited","so":2000000.0,"px":6761.0,"a":[["Mirae Asset","2026-10",0,[["Mirae Asset Small Cap Fund","A","Small",54735,37.01,0.66,0,"S",54735]]],["SBI","2026-10",0,[["SBI Contra Fund","A","Flexi/Multi",166363,112.48,0.25,0,"S",166363]]]]};

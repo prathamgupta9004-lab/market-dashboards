@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ECOSMOBLTY"]={"s":"ECOSMOBLTY","n":"Ecos (India) Mobility & Hospitality Limited","so":60000000.0,"px":100.3,"a":[["Bandhan","2026-10",0,[["Bandhan Large and Mid Cap Fund","A","Large & Mid",4156330,41.7,0.2,0,"S",4156330],["Bandhan Small Cap Fund","A","Small",1797916,18.04,0.05,0,"S",1797916]]]]};

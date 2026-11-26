@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["ADOR"]={"s":"ADOR","n":"Ador Welding Limited","so":17402815.0,"px":1330.9,"a":[["Nippon India","2026-10",0,[["Nippon India Value Fund","A","Flexi/Multi",338377,45.03,0.55,0,"S",338377]]],["Quant","2026-10",0,[["quant Manufacturing Fund","A","Thematic",379436,50.5,7.61,0,"S",379436]]]]};

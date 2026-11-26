@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["SAMBHV"]={"s":"SAMBHV","n":"Sambhv Steel Tubes Limited","so":294671429.0,"px":152.25,"a":[["Motilal Oswal","2026-10",0,[["Motilal Oswal Large Cap Fund","A","Large",1270248,19.34,0.66,-1629752,"T",2900000]]],["WhiteOak Capital","2026-10",0,[["WhiteOak Capital Special Opportunities Fund","A","Thematic",1607725,24.48,1.21,70091,"A",1537634]]]]};

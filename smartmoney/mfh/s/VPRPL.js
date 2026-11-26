@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["VPRPL"]={"s":"VPRPL","n":"Vishnu Prakash R Punglia Limited","so":124644000.0,"px":24.35,"a":[["Quant","2026-10",0,[["quant Small Cap Fund","A","Small",5087689,12.39,0.04,0,"S",5087689]]]]};

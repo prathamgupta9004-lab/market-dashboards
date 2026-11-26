@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["CMLL"]={"s":"CMLL","n":"Caliber Mining and Logistics Limited","so":65375785.0,"px":529.1,"a":[["Helios","2026-10",0,[["Helios Small Cap Fund","A","Small",353780,18.72,0.99,0,"S",353780]]],["Quant","2026-10",0,[["quant Small Cap Fund","A","Small",44988,2.38,0.01,0,"S",44988]]]]};

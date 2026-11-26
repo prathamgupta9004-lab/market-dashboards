@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["PENIND"]={"s":"PENIND","n":"Pennar Industries Limited","so":135496231.0,"px":154.25,"a":[["Bandhan","2026-10",0,[["Bandhan Small Cap Fund","A","Small",7850589,121.1,0.34,0,"S",7850589]]]]};

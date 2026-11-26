@@ -1,0 +1,1 @@
+window.MFH=window.MFH||{};MFH["APOLLOPIPE"]={"s":"APOLLOPIPE","n":"Apollo Pipes Limited","so":44048206.0,"px":501.95,"a":[["Franklin Templeton","2026-10",0,[["Franklin India Small Cap Fund","A","Small",2023000,101.54,0.76,0,"S",2023000]]]]};
